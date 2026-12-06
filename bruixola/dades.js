@@ -1,9 +1,9 @@
-/* Dades de La Brúixola IA — revisades el 21 de novembre de 2026.
+/* Dades de La Brúixola IA — revisades el 6 de desembre de 2026.
    Cada ferramenta: id de categoria, nom, adreça, descripció i, si cal, un avís.
    Els avisos són el que fa útil el directori: diuen què ha canviat i què cal
    saber abans de recomanar-la a l'aula. */
 window.BRUIXOLA = {
-  revisio: "2026-11-21",
+  revisio: "2026-12-06",
   categories: [
     {id:"estrella", ca:"Ferramenta estrella", es:"Herramienta estrella", en:"Standout tool", fr:"Outil vedette"},
     {id:"debat",    ca:"Debat i oratòria", es:"Debate y oratoria", en:"Debate & public speaking", fr:"Débat et art oratoire"},
@@ -37,7 +37,7 @@ window.BRUIXOLA = {
 
     {c:"debat", n:"Debate Devil", u:"https://www.debate-devil.com/en",
      d:"Entrena l'oratòria i el pensament crític amb una IA que et porta la contrària de forma mordaç.",
-     avis:"El lloc no responia ni l'1 ni el 21 de novembre de 2026, i l'arxiu web no en té cap còpia des del 28 d'agost de 2026. Comprova que funcione abans de comptar amb ella en classe."},
+     avis:"Fora de servici. El 6 de desembre de 2026 tot el domini torna l'error «DEPLOYMENT_NOT_FOUND» de Vercel: el desplegament ja no existix. Tampoc responia l'1 ni el 21 de novembre, i l'arxiu web no en té cap còpia des del 28 d'agost de 2026. No comptes amb ella per a classe."},
     {c:"debat", n:"Kialo Edu", alies:"Kialo AI", u:"https://www.kialo-edu.com",
      d:"Plataforma per a estructurar debats complexos i visualitzar la jerarquia d'arguments.",
      avis:"El nom correcte és Kialo Edu: la plataforma és gratuïta però no anuncia funcions d'IA."},
@@ -130,7 +130,7 @@ window.BRUIXOLA = {
      avis:"Experiment de Google sense desenvolupament actiu. Funciona, però no el faces imprescindible."},
     {c:"pensa", n:"ML for Kids", u:"https://machinelearningforkids.co.uk",
      d:"Introducció al Machine Learning per a xiquets."},
-    {c:"pensa", n:"LearningML", u:"https://www.learningml.org",
+    {c:"pensa", n:"LearningML", u:"https://learningml.org",
      d:"Eina didàctica per a crear models de classificació."},
     {c:"pensa", n:"CodeAI", alies:"Code.org", u:"https://code.org/",
      d:"Plataforma líder per a l'aprenentatge de programació.",
