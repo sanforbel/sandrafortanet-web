@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daus d'històries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213d; --ink2:#46506a; --bg:#f7f3ea; --card:#ffffff; --line:#e6dfcf;
+  --gold:#e8a317; --blue:#2a3eb1; --red:#c0392b; --green:#2e7d5b;
+  --c-espai:#2a3eb1; --c-temps:#c47a0b; --c-accio:#2e7d5b; --c-personatge:#8a3fb0; --c-objecte:#0f7c8c; --c-problema:#c0392b;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --ink:#f2efe6; --ink2:#b9bfd0; --bg:#11182b; --card:#1b2440; --line:#2c3758;
+}}
+:root[data-theme="dark"]{ --ink:#f2efe6; --ink2:#b9bfd0; --bg:#11182b; --card:#1b2440; --line:#2c3758; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.45;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(30px,5vw,46px);margin:0;letter-spacing:-.5px}
+h1 span{color:var(--gold)}
+.tag{font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+:root[data-theme="dark"] .tag{color:#9fb0ff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag{color:#9fb0ff}}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sub{color:var(--ink2);margin:6px 0 18px;font-size:16px}
+
+/* Daus */
+.board{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:26px 18px 22px}
+.dice{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;perspective:900px}
+.die{display:flex;flex-direction:column;align-items:center;gap:10px}
+.face{position:relative;width:100%;max-width:170px;aspect-ratio:1;border-radius:26px;background:var(--card);
+  border:4px solid var(--k);box-shadow:0 10px 0 var(--k), 0 16px 26px rgba(0,0,0,.12);
+  display:flex;align-items:center;justify-content:center;font-size:clamp(54px,9vw,84px);transform-style:preserve-3d;
+  user-select:none;transition:transform .2s}
+.face.locked{box-shadow:0 10px 0 var(--k), 0 0 0 7px color-mix(in srgb,var(--k) 25%,transparent)}
+.face.rolling{animation:roll .9s cubic-bezier(.3,.6,.4,1)}
+@keyframes roll{0%{transform:rotate3d(1,1,0,0)}35%{transform:rotate3d(1,.4,.2,260deg) translateY(-18px)}70%{transform:rotate3d(.2,1,.3,520deg)}100%{transform:rotate3d(1,1,0,720deg)}}
+.lock{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--k) 12%,transparent);font-size:16px;display:flex;align-items:center;justify-content:center}
+.cat{font-size:13px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--k)}
+.word{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;text-align:center;min-height:28px}
+.hidewords .word{visibility:hidden}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.big{border:0;border-radius:16px;padding:14px 26px;font-weight:800;font-size:18px;background:var(--gold);color:#14213d;box-shadow:0 5px 0 #b57c0c}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b57c0c}
+.ghost{border:2px solid var(--line);background:transparent;border-radius:16px;padding:12px 20px;font-weight:700}
+.hint{text-align:center;color:var(--ink2);font-size:14px;margin-top:10px}
+
+/* Panells */
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:18px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.panel h2{font-family:Fraunces,Georgia,serif;font-size:24px;margin:0 0 4px}
+.panel p.d{margin:0 0 14px;color:var(--ink2);font-size:15px}
+.spine{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.spine li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--blue) 6%,transparent);font-size:17px}
+.spine b{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:14px;flex:none}
+.challenge{margin-top:16px;border-left:8px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:12px;padding:14px 16px;font-size:18px;font-weight:600;min-height:58px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.timer{display:flex;align-items:center;gap:18px;margin:6px 0 4px}
+.ring{width:110px;height:110px;flex:none}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:var(--line)}
+.ring .fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .25s linear;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{font:800 24px Inter,sans-serif;fill:var(--ink)}
+.ring.end .fg{stroke:var(--red)}
+hr{border:0;border-top:2px dashed var(--line);margin:20px 0}
+.rec{border:0;border-radius:14px;padding:12px 20px;font-weight:800;background:var(--red);color:#fff;display:inline-flex;align-items:center;gap:10px}
+.rec .dot{width:12px;height:12px;border-radius:50%;background:#fff}
+.rec.on .dot{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.meter{flex:1;min-width:120px;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .08s}
+.takes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.takes li{border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.takes .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.takes .em{font-size:22px;letter-spacing:2px}
+.takes audio{width:100%;height:36px}
+.small{font-size:13px;color:var(--ink2)}
+.mini{border:2px solid var(--line);background:transparent;border-radius:10px;padding:5px 10px;font-size:14px;font-weight:600;text-decoration:none;color:inherit}
+footer{margin-top:26px;text-align:center;font-size:13px;color:var(--ink2)}
+footer a{color:inherit}
+/* Mode projector */
+body.proj .grid, body.proj .sub, body.proj footer, body.proj .hint{display:none}
+body.proj .face{max-width:260px;font-size:clamp(80px,12vw,140px)}
+body.proj .word{font-size:30px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="tag" data-t="tag">Expressió oral · Llengües</div>
+      <h1 data-t="title">Daus <span>d'històries</span></h1>
+    </div>
+    <div class="tools">
+      <div class="tools" id="langs" role="group" aria-label="Llengua"></div>
+      <button class="pill" id="six" aria-pressed="false" data-t="six">6 daus</button>
+      <button class="pill" id="words" aria-pressed="true" data-t="words">Paraules</button>
+      <button class="pill" id="proj" aria-pressed="false" data-t="proj">Projector</button>
+    </div>
+  </header>
+  <p class="sub" data-t="sub">Llança els daus, inventa una història amb tots els elements i conta-la en veu alta.</p>
+
+  <section class="board" id="board">
+    <div class="dice" id="dice"></div>
+    <div class="actions">
+      <button class="big" id="roll" data-t="roll">🎲 Llança els daus</button>
+    </div>
+    <p class="hint" data-t="hint">Toca el cadenat per a guardar un dau i tornar a llançar els altres. També pots prémer la barra espaiadora.</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2 data-t="spineH">L'esquelet de la història</h2>
+      <p class="d" data-t="spineD">Seguix estos passos i no et perdràs.</p>
+      <ol class="spine" id="spine"></ol>
+      <div class="challenge" id="challenge" data-t="chEmpty">Vols posar-ho més difícil? Treu un repte.</div>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="chBtn" data-t="chBtn">⭐ Treu un repte</button></div>
+    </section>
+
+    <section class="panel">
+      <h2 data-t="timeH">Temps per a contar-la</h2>
+      <div class="timer">
+        <svg class="ring" id="ring" viewBox="0 0 120 120" aria-label="Temporitzador">
+          <circle class="bgc" cx="60" cy="60" r="50"/>
+          <circle class="fg" id="ringFg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="0"/>
+          <text id="ringTx" x="60" y="68" text-anchor="middle">1:00</text>
+        </svg>
+        <div>
+          <div class="row" id="durs"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="ghost" id="tStart" data-t="tStart">▶ Comença</button>
+            <button class="ghost" id="tReset" data-t="tReset">↺ Reinicia</button>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <h2 data-t="recH">Grava't</h2>
+      <p class="d" data-t="recD">Escolta't després: què milloraries? Les gravacions es queden en este dispositiu i no es pugen enlloc.</p>
+      <div class="row">
+        <button class="rec" id="recBtn"><span class="dot"></span><span id="recLbl" data-t="recStart">Comença a gravar</span></button>
+        <span id="recTime" class="small" style="font-weight:800;min-width:44px">0:00</span>
+        <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      </div>
+      <p class="small" id="recMsg" role="status"></p>
+      <ul class="takes" id="takes"></ul>
+    </section>
+  </div>
+
+  <footer>
+    <span data-t="foot">Una eina de</span> <a href="https://sandrafortanet.netlify.app/" target="_blank" rel="noopener">Sandra Fortanet</a> · <span data-t="ai">Millorada amb ajuda d'IA (Claude)</span>
+  </footer>
+</div>
+
+<script>
+const LANGS={va:{n:'Valencià',i:1,html:'ca-valencia'},es:{n:'Castellano',i:2,html:'es'},en:{n:'English',i:3,html:'en'},fr:{n:'Français',i:4,html:'fr'}};
+const DATA = {
+  espai:{k:'--c-espai', va:'Espai', es:'Espacio', en:'Place', fr:'Lieu', items:[
+    ['🏰','un castell','un castillo','a castle','un château'],['🏝️','una illa deserta','una isla desierta','a desert island','une île déserte'],
+    ['🚀','una nau espacial','una nave espacial','a spaceship','un vaisseau spatial'],['🏙️','una gran ciutat','una gran ciudad','a big city','une grande ville'],
+    ['🌋','un volcà','un volcán','a volcano','un volcan'],['🏛️','un museu','un museo','a museum','un musée'],
+    ['🏚️','una casa abandonada','una casa abandonada','an abandoned house','une maison abandonnée'],['🌲','un bosc','un bosque','a forest','une forêt'],
+    ['🏥','un hospital','un hospital','a hospital','un hôpital'],['🎪','un circ','un circo','a circus','un cirque'],
+    ['🏫','l\'institut','el instituto','the school','l\'école'],['🏖️','la platja','la playa','the beach','la plage'],
+    ['🚂','un tren','un tren','a train','un train'],['🏔️','una muntanya','una montaña','a mountain','une montagne'],
+    ['🛒','un supermercat','un supermercado','a supermarket','un supermarché']]},
+  temps:{k:'--c-temps', va:'Temps', es:'Tiempo', en:'Time', fr:'Moment', items:[
+    ['🌙','a mitjanit','a medianoche','at midnight','à minuit'],['☀️','un matí d\'estiu','una mañana de verano','one summer morning','un matin d\'été'],
+    ['🌄','a trenc d\'alba','al amanecer','at dawn','à l\'aube'],['🌆','al capvespre','al atardecer','at sunset','au coucher du soleil'],
+    ['❄️','un dia de neu','un día de nieve','on a snowy day','un jour de neige'],['🍂','a la tardor','en otoño','in autumn','en automne'],
+    ['🌸','a la primavera','en primavera','in spring','au printemps'],['🎂','el dia del seu aniversari','el día de su cumpleaños','on their birthday','le jour de son anniversaire'],
+    ['🦖','fa milions d\'anys','hace millones de años','millions of years ago','il y a des millions d\'années'],['🤖','l\'any 3000','en el año 3000','in the year 3000','en l\'an 3000'],
+    ['⛈️','una nit de tempesta','una noche de tormenta','on a stormy night','une nuit d\'orage'],['🎄','la nit de Nadal','la noche de Navidad','on Christmas Eve','la nuit de Noël'],
+    ['⏰','just abans d\'un examen','justo antes de un examen','just before an exam','juste avant un examen'],['🕰️','fa cent anys','hace cien años','a hundred years ago','il y a cent ans'],
+    ['🎆','la nit de Sant Joan','la noche de San Juan','on Midsummer Night','la nuit de la Saint-Jean']]},
+  accio:{k:'--c-accio', va:'Acció', es:'Acción', en:'Action', fr:'Action', items:[
+    ['🏃','fugir corrent','huir corriendo','run away','s\'enfuir en courant'],['🔍','buscar una pista','buscar una pista','look for a clue','chercher un indice'],
+    ['🗣️','convéncer algú','convencer a alguien','convince someone','convaincre quelqu\'un'],['🤝','fer les paus','hacer las paces','make peace','faire la paix'],
+    ['🧗','escalar','escalar','climb','grimper'],['🎵','cantar','cantar','sing','chanter'],
+    ['📝','escriure una carta','escribir una carta','write a letter','écrire une lettre'],['🎁','trobar un regal','encontrar un regalo','find a present','trouver un cadeau'],
+    ['🍳','cuinar','cocinar','cook','cuisiner'],['🗺️','seguir un mapa','seguir un mapa','follow a map','suivre une carte'],
+    ['🕳️','caure en un forat','caer en un agujero','fall into a hole','tomber dans un trou'],['🔑','obrir una porta secreta','abrir una puerta secreta','open a secret door','ouvrir une porte secrète'],
+    ['📞','rebre una telefonada','recibir una llamada','get a phone call','recevoir un appel'],['💤','quedar-se adormit','quedarse dormido','fall asleep','s\'endormir'],
+    ['🎭','disfressar-se','disfrazarse','dress up','se déguiser']]},
+  personatge:{k:'--c-personatge', va:'Personatge', es:'Personaje', en:'Character', fr:'Personnage', items:[
+    ['🧙','un mag','un mago','a wizard','un magicien'],['🦸‍♀️','una superheroïna','una superheroína','a superheroine','une super-héroïne'],
+    ['🕵️','un detectiu','un detective','a detective','un détective'],['👩‍🍳','una cuinera','una cocinera','a cook','une cuisinière'],
+    ['👩‍🏫','una mestra','una maestra','a teacher','une maîtresse'],['🧜‍♀️','una sirena','una sirena','a mermaid','une sirène'],
+    ['🧛','un vampir','un vampiro','a vampire','un vampire'],['🥷','una ninja','una ninja','a ninja','une ninja'],
+    ['👩‍🔬','una científica','una científica','a scientist','une scientifique'],['🤖','un robot','un robot','a robot','un robot'],
+    ['🐉','un drac','un dragón','a dragon','un dragon'],['👵','una iaia','una abuela','a grandma','une grand-mère'],
+    ['👨‍🚀','un astronauta','un astronauta','an astronaut','un astronaute'],['🐱','un gat que parla','un gato que habla','a talking cat','un chat qui parle'],
+    ['👻','un fantasma','un fantasma','a ghost','un fantôme']]},
+  objecte:{k:'--c-objecte', va:'Objecte', es:'Objeto', en:'Object', fr:'Objet', items:[
+    ['🗝️','una clau antiga','una llave antigua','an old key','une vieille clé'],['📱','un mòbil','un móvil','a mobile phone','un portable'],
+    ['📖','un llibre màgic','un libro mágico','a magic book','un livre magique'],['🎩','un barret','un sombrero','a hat','un chapeau'],
+    ['☂️','un paraigua','un paraguas','an umbrella','un parapluie'],['💎','un diamant','un diamante','a diamond','un diamant'],
+    ['🧭','una brúixola','una brújula','a compass','une boussole'],['🪞','un espill','un espejo','a mirror','un miroir'],
+    ['🎈','un globus','un globo','a balloon','un ballon'],['🕯️','una espelma','una vela','a candle','une bougie'],
+    ['📦','una caixa misteriosa','una caja misteriosa','a mystery box','une boîte mystérieuse'],['🪄','una vareta màgica','una varita mágica','a magic wand','une baguette magique'],
+    ['🎒','una motxilla','una mochila','a backpack','un sac à dos'],['🏴‍☠️','un mapa del tresor','un mapa del tesoro','a treasure map','une carte au trésor'],
+    ['⌛','un rellotge d\'arena','un reloj de arena','an hourglass','un sablier']]},
+  problema:{k:'--c-problema', va:'Problema', es:'Problema', en:'Problem', fr:'Problème', items:[
+    ['🌧️','es posa a ploure','se pone a llover','it starts to rain','il commence à pleuvoir'],['🔋','se li acaba la bateria','se le acaba la batería','the battery runs out','la batterie est à plat'],
+    ['🚪','es queda tancat','se queda encerrado','gets locked in','reste enfermé'],['🧭','es perd','se pierde','gets lost','se perd'],
+    ['🐕','un gos li roba alguna cosa','un perro le roba algo','a dog steals something','un chien vole quelque chose'],['🤐','ha de guardar un secret','tiene que guardar un secreto','has to keep a secret','doit garder un secret'],
+    ['🌪️','arriba un huracà','llega un huracán','a hurricane hits','un ouragan arrive'],['😨','té molta por','tiene mucho miedo','is very scared','a très peur'],
+    ['🧊','tot es congela','todo se congela','everything freezes','tout gèle'],['⏳','no té temps','no tiene tiempo','runs out of time','n\'a pas le temps'],
+    ['🙊','no pot parlar','no puede hablar','can\'t speak','ne peut pas parler'],['💔','es baralla amb un amic','se pelea con un amigo','falls out with a friend','se dispute avec un ami'],
+    ['🌑','s\'apaga la llum','se va la luz','the lights go out','la lumière s\'éteint'],['👟','perd una sabata','pierde un zapato','loses a shoe','perd une chaussure'],
+    ['🐝','l\'ataca un eixam d\'abelles','le ataca un enjambre de abejas','is attacked by bees','est attaqué par des abeilles']]}
+};
+const SPINE = {
+  va:['Hi havia una vegada…','Cada dia…','Però un dia…','Per culpa d\'això…','Fins que finalment…','I des d\'aleshores…'],
+  es:['Había una vez…','Todos los días…','Pero un día…','Por culpa de eso…','Hasta que finalmente…','Y desde entonces…'],
+  en:['Once upon a time…','Every day…','But one day…','Because of that…','Until finally…','And ever since then…'],
+  fr:['Il était une fois…','Tous les jours…','Mais un jour…','À cause de cela…','Jusqu\'à ce que finalement…','Et depuis ce jour…']
+};
+const CH = {
+  va:['Usa almenys tres connectors: primer, després, finalment.','Inclou un diàleg entre dos personatges.','Conta-la en primera persona, com si et passara a tu.',
+      'Comença pel final i torna enrere.','Afig un adjectiu a cada element dels daus.','Conta-la en 30 segons, sense parar.','Posa-hi un refrany o una frase feta.',
+      'El personatge ha de dir una mentida.','Conta-la com si fóra una notícia del telenotícies.','Fes que acabe amb una pregunta al públic.',
+      'Usa tres verbs en passat simple: va arribar, va obrir, va fugir…','Descriu una olor, un so i un color.'],
+  es:['Usa al menos tres conectores: primero, después, finalmente.','Incluye un diálogo entre dos personajes.','Cuéntala en primera persona, como si te pasara a ti.',
+      'Empieza por el final y vuelve atrás.','Añade un adjetivo a cada elemento de los dados.','Cuéntala en 30 segundos, sin parar.','Incluye un refrán o una frase hecha.',
+      'El personaje tiene que decir una mentira.','Cuéntala como si fuera una noticia del telediario.','Haz que acabe con una pregunta al público.',
+      'Usa tres verbos en pretérito perfecto simple: llegó, abrió, huyó…','Describe un olor, un sonido y un color.'],
+  en:['Use at least three connectors: first, then, finally.','Include a dialogue between two characters.','Tell it in the first person, as if it happened to you.',
+      'Start at the end and go back.','Add an adjective to every element on the dice.','Tell it in 30 seconds without stopping.','Include an idiom or a proverb.',
+      'The character has to tell a lie.','Tell it as if it were a TV news report.','End it with a question for the audience.',
+      'Use three verbs in the past simple: arrived, opened, ran away…','Describe a smell, a sound and a colour.'],
+  fr:['Utilise au moins trois connecteurs : d\'abord, ensuite, enfin.','Ajoute un dialogue entre deux personnages.','Raconte-la à la première personne, comme si ça t\'arrivait.',
+      'Commence par la fin et reviens en arrière.','Ajoute un adjectif à chaque élément des dés.','Raconte-la en 30 secondes, sans t\'arrêter.','Ajoute une expression ou un proverbe.',
+      'Le personnage doit dire un mensonge.','Raconte-la comme une info du journal télévisé.','Termine par une question au public.',
+      'Utilise trois verbes au passé composé : il est arrivé, il a ouvert, il s\'est enfui…','Décris une odeur, un son et une couleur.']
+};
+const T = {
+  va:{doc:'Daus d\'històries',tag:'Expressió oral · Llengües',title:'Daus <span>d\'històries</span>',six:'6 daus',words:'Paraules',proj:'Projector',
+      sub:'Llança els daus, inventa una història amb tots els elements i conta-la en veu alta.',roll:'🎲 Llança els daus',
+      hint:'Toca el cadenat per a guardar un dau i tornar a llançar els altres. També pots prémer la barra espaiadora.',
+      spineH:'L\'esquelet de la història',spineD:'Seguix estos passos i no et perdràs.',chEmpty:'Vols posar-ho més difícil? Treu un repte.',chBtn:'⭐ Treu un repte',
+      timeH:'Temps per a contar-la',tStart:'▶ Comença',tPause:'❚❚ Pausa',tReset:'↺ Reinicia',recH:'Grava\'t',
+      recD:'Escolta\'t després: què milloraries? Les gravacions es queden en este dispositiu i no es pugen enlloc.',
+      recStart:'Comença a gravar',recStop:'Para la gravació',take:'Presa',del:'Esborra',down:'Baixa',file:'historia',
+      noMic:'No s\'ha pogut accedir al micròfon. Comprova els permisos del navegador.',foot:'Una eina de',ai:'Millorada amb ajuda d\'IA (Claude)',
+      lock:'Guarda este dau',unlock:'Deixa anar este dau'},
+  es:{doc:'Dados de historias',tag:'Expresión oral · Lenguas',title:'Dados <span>de historias</span>',six:'6 dados',words:'Palabras',proj:'Proyector',
+      sub:'Lanza los dados, inventa una historia con todos los elementos y cuéntala en voz alta.',roll:'🎲 Lanza los dados',
+      hint:'Toca el candado para guardar un dado y volver a lanzar los demás. También puedes pulsar la barra espaciadora.',
+      spineH:'El esqueleto de la historia',spineD:'Sigue estos pasos y no te perderás.',chEmpty:'¿Quieres ponerlo más difícil? Saca un reto.',chBtn:'⭐ Saca un reto',
+      timeH:'Tiempo para contarla',tStart:'▶ Empieza',tPause:'❚❚ Pausa',tReset:'↺ Reinicia',recH:'Grábate',
+      recD:'Escúchate después: ¿qué mejorarías? Las grabaciones se quedan en este dispositivo y no se suben a ningún sitio.',
+      recStart:'Empieza a grabar',recStop:'Para la grabación',take:'Toma',del:'Borra',down:'Descarga',file:'historia',
+      noMic:'No se ha podido acceder al micrófono. Comprueba los permisos del navegador.',foot:'Una herramienta de',ai:'Mejorada con ayuda de IA (Claude)',
+      lock:'Guarda este dado',unlock:'Suelta este dado'},
+  en:{doc:'Story dice',tag:'Speaking · Languages',title:'Story <span>dice</span>',six:'6 dice',words:'Words',proj:'Projector',
+      sub:'Roll the dice, make up a story with all the elements and tell it out loud.',roll:'🎲 Roll the dice',
+      hint:'Tap the padlock to keep a die and roll the others again. You can also press the space bar.',
+      spineH:'The story spine',spineD:'Follow these steps and you won\'t get lost.',chEmpty:'Want to make it harder? Draw a challenge.',chBtn:'⭐ Draw a challenge',
+      timeH:'Time to tell it',tStart:'▶ Start',tPause:'❚❚ Pause',tReset:'↺ Reset',recH:'Record yourself',
+      recD:'Listen to yourself afterwards: what would you improve? Recordings stay on this device and are not uploaded anywhere.',
+      recStart:'Start recording',recStop:'Stop recording',take:'Take',del:'Delete',down:'Download',file:'story',
+      noMic:'The microphone could not be accessed. Check the browser permissions.',foot:'A tool by',ai:'Improved with the help of AI (Claude)',
+      lock:'Keep this die',unlock:'Release this die'},
+  fr:{doc:'Dés à histoires',tag:'Expression orale · Langues',title:'Dés <span>à histoires</span>',six:'6 dés',words:'Mots',proj:'Projecteur',
+      sub:'Lance les dés, invente une histoire avec tous les éléments et raconte-la à voix haute.',roll:'🎲 Lance les dés',
+      hint:'Touche le cadenas pour garder un dé et relancer les autres. Tu peux aussi appuyer sur la barre d\'espace.',
+      spineH:'Le squelette de l\'histoire',spineD:'Suis ces étapes et tu ne te perdras pas.',chEmpty:'Tu veux corser le jeu ? Tire un défi.',chBtn:'⭐ Tire un défi',
+      timeH:'Le temps pour la raconter',tStart:'▶ Démarrer',tPause:'❚❚ Pause',tReset:'↺ Recommencer',recH:'Enregistre-toi',
+      recD:'Écoute-toi ensuite : qu\'est-ce que tu améliorerais ? Les enregistrements restent sur cet appareil et ne sont envoyés nulle part.',
+      recStart:'Commencer l\'enregistrement',recStop:'Arrêter l\'enregistrement',take:'Prise',del:'Supprimer',down:'Télécharger',file:'histoire',
+      noMic:'Impossible d\'accéder au micro. Vérifie les autorisations du navigateur.',foot:'Un outil de',ai:'Amélioré avec l\'aide de l\'IA (Claude)',
+      lock:'Garder ce dé',unlock:'Libérer ce dé'}
+};
+
+let lang='va', six=false, state={}, locked={}, chIdx=-1;
+const $=s=>document.querySelector(s);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const cats=()=>six?['espai','temps','accio','personatge','objecte','problema']:['espai','temps','accio','personatge'];
+try{ const s=JSON.parse(localStorage.getItem('daus-pref')||'{}'); if(s.lang&&LANGS[s.lang])lang=s.lang; if(s.six)six=true; if(s.words===false)document.body.classList.add('hidewords'); }catch(e){}
+const save=()=>{try{localStorage.setItem('daus-pref',JSON.stringify({lang,six,words:!document.body.classList.contains('hidewords')}))}catch(e){}};
+
+function buildDice(){
+  const box=$('#dice'); box.innerHTML='';
+  cats().forEach(c=>{
+    if(!state[c]) state[c]=rnd(DATA[c].items);
+    const d=document.createElement('div'); d.className='die'; d.style.setProperty('--k',`var(${DATA[c].k})`);
+    d.innerHTML=`<div class="cat">${DATA[c][lang]}</div>
+      <div class="face ${locked[c]?'locked':''}" id="f-${c}"><span class="em">${state[c][0]}</span>
+      <button class="lock" data-c="${c}" aria-pressed="${!!locked[c]}" title="${locked[c]?T[lang].unlock:T[lang].lock}">${locked[c]?'🔒':'🔓'}</button></div>
+      <div class="word" id="w-${c}">${state[c][LANGS[lang].i]}</div>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll('.lock').forEach(b=>b.onclick=()=>{const c=b.dataset.c; locked[c]=!locked[c]; buildDice();});
+}
+function roll(){
+  cats().forEach((c,i)=>{
+    if(locked[c]) return;
+    const f=$('#f-'+c), em=f.querySelector('.em'), w=$('#w-'+c);
+    f.classList.remove('rolling'); void f.offsetWidth; f.classList.add('rolling');
+    let n=0; const iv=setInterval(()=>{em.textContent=rnd(DATA[c].items)[0]; if(++n>7){clearInterval(iv);
+      let pick; do{pick=rnd(DATA[c].items)}while(pick===state[c]); state[c]=pick;
+      em.textContent=pick[0]; w.textContent=pick[LANGS[lang].i];}},100+i*8);
+  });
+}
+function applyLang(){
+  document.documentElement.lang=LANGS[lang].html;
+  document.title=T[lang].doc;
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t; if(T[lang][k]!==undefined) el.innerHTML=T[lang][k];});
+  document.querySelectorAll('#langs .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('#spine').innerHTML=SPINE[lang].map((s,i)=>`<li><b>${i+1}</b>${s}</li>`).join('');
+  $('#challenge').textContent= chIdx<0?T[lang].chEmpty:CH[lang][chIdx];
+  $('#tStart').textContent= running?T[lang].tPause:T[lang].tStart;
+  $('#recLbl').textContent= recording?T[lang].recStop:T[lang].recStart;
+  buildDice(); renderTakes();
+}
+Object.keys(LANGS).forEach(l=>{const b=document.createElement('button');b.className='pill';b.dataset.l=l;b.textContent=LANGS[l].n;
+  b.onclick=()=>{lang=l;save();applyLang()}; $('#langs').appendChild(b);});
+$('#six').onclick=e=>{six=!six;e.currentTarget.setAttribute('aria-pressed',six);save();buildDice()};
+$('#words').onclick=e=>{const on=document.body.classList.toggle('hidewords');e.currentTarget.setAttribute('aria-pressed',!on);save()};
+$('#proj').onclick=e=>{const on=document.body.classList.toggle('proj');e.currentTarget.setAttribute('aria-pressed',on);
+  try{ if(on&&document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); else if(!on&&document.fullscreenElement) document.exitFullscreen(); }catch(err){}};
+$('#roll').onclick=roll;
+document.addEventListener('keydown',e=>{ if(e.code==='Space' && !['BUTTON','INPUT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();roll();} });
+$('#chBtn').onclick=()=>{let n; do{n=Math.floor(Math.random()*CH[lang].length)}while(n===chIdx); chIdx=n; $('#challenge').textContent=CH[lang][n];};
+
+/* Temporitzador */
+let total=60, left=60, running=false, tIv=null; const C=314.16;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function drawT(){ $('#ringTx').textContent=fmt(Math.ceil(left)); $('#ringFg').style.strokeDashoffset=C*(1-left/total); $('#ring').classList.toggle('end',left<=10); }
+[30,60,120,180].forEach(s=>{const b=document.createElement('button');b.className='mini';b.textContent=s<60?s+' s':(s/60)+' min';
+  b.onclick=()=>{total=left=s;stopT();drawT()}; $('#durs').appendChild(b);});
+function beep(){ try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.2);o.start(a.currentTime+t);o.stop(a.currentTime+t+.22)});}catch(e){} }
+function stopT(){running=false;clearInterval(tIv);$('#tStart').textContent=T[lang].tStart;}
+$('#tStart').onclick=()=>{ if(running){stopT();return;} if(left<=0) left=total; running=true; $('#tStart').textContent=T[lang].tPause;
+  let last=performance.now(); tIv=setInterval(()=>{const now=performance.now(); left-=(now-last)/1000; last=now; if(left<=0){left=0;stopT();beep();} drawT();},200); };
+$('#tReset').onclick=()=>{stopT();left=total;drawT()};
+drawT();
+
+/* Gravació */
+let recording=false, mr=null, chunks=[], stream=null, actx=null, an=null, raf=null, recStart=0, recIv=null; const takes=[];
+async function startRec(){
+  try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ $('#recMsg').textContent=T[lang].noMic; return; }
+  $('#recMsg').textContent='';
+  const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg']; const type=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+  mr=new MediaRecorder(stream, type?{mimeType:type}:undefined); chunks=[];
+  mr.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+  mr.onstop=()=>{ const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); const secs=(performance.now()-recStart)/1000;
+    takes.unshift({url:URL.createObjectURL(blob),blob,secs,em:cats().map(c=>state[c][0]).join(''),n:takes.length+1,ext:(mr.mimeType||'').includes('mp4')?'m4a':(mr.mimeType||'').includes('ogg')?'ogg':'webm'});
+    renderTakes(); stream.getTracks().forEach(t=>t.stop()); };
+  mr.start(); recording=true; recStart=performance.now();
+  $('#recBtn').classList.add('on'); $('#recLbl').textContent=T[lang].recStop;
+  recIv=setInterval(()=>$('#recTime').textContent=fmt((performance.now()-recStart)/1000),250);
+  try{ actx=new (window.AudioContext||window.webkitAudioContext)(); an=actx.createAnalyser(); an.fftSize=512; actx.createMediaStreamSource(stream).connect(an);
+    const buf=new Uint8Array(an.fftSize); const loop=()=>{an.getByteTimeDomainData(buf); let m=0; for(const v of buf) m=Math.max(m,Math.abs(v-128)); $('#meter').style.width=Math.min(100,m/1.1)+'%'; raf=requestAnimationFrame(loop)}; loop(); }catch(e){}
+}
+function stopRec(){ if(mr&&mr.state!=='inactive') mr.stop(); recording=false; clearInterval(recIv); cancelAnimationFrame(raf); $('#meter').style.width='0';
+  try{actx&&actx.close()}catch(e){} $('#recBtn').classList.remove('on'); $('#recLbl').textContent=T[lang].recStart; }
+$('#recBtn').onclick=()=>recording?stopRec():startRec();
+function renderTakes(){
+  $('#takes').innerHTML=takes.map((t,i)=>`<li><div class="top"><span>${T[lang].take} ${t.n} · ${fmt(t.secs)}</span><span class="em">${t.em}</span></div>
+    <audio controls src="${t.url}"></audio>
+    <div class="row"><a class="mini" href="${t.url}" download="${T[lang].file}-${T[lang].take.toLowerCase()}-${t.n}.${t.ext}">⬇ ${T[lang].down}</a>
+    <button class="mini" data-i="${i}">🗑 ${T[lang].del}</button></div></li>`).join('');
+  $('#takes').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{const t=takes.splice(+b.dataset.i,1)[0]; URL.revokeObjectURL(t.url); renderTakes();});
+}
+
+$('#six').setAttribute('aria-pressed',six); $('#words').setAttribute('aria-pressed',!document.body.classList.contains('hidewords'));
+applyLang();
+</script>
+</body>
+</html>
