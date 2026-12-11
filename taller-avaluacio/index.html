@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller d'avaluació amb IA</title>
+<meta name="description" content="Crea rúbriques, escales, llistes de control, autoavaluacions, coavaluacions i retroalimentació amb l'ajuda de la IA, sense pujar dades de l'alumnat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Gelasio:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b2340;--blue:#2a3bb0;--gold:#e19b16;--soft:#f3f5fb;--line:#dfe3ee;--txt:#2c3248;--grey:#5b6178;
+--green:#2e7d4f;--red:#c0392b;--purple:#7b3fb0;--orange:#d9771e;--teal:#1f7f86;--bg:#fff;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);background:var(--bg);line-height:1.45}
+header{background:var(--navy);color:#fff;padding:22px 20px 0}
+.wrap{max-width:1100px;margin:0 auto}
+header h1{font-family:Gelasio,Georgia,serif;font-size:clamp(26px,4vw,38px);margin:0}
+header h1 span{color:var(--gold)}
+header p{margin:6px 0 16px;color:#c9cfe4;font-size:15px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#c9cfe4;border:0;border-bottom:4px solid transparent;padding:12px 14px;font:600 15px Inter;cursor:pointer}
+nav button.on{color:#fff;border-color:var(--gold)}
+nav button .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#33406b;align-items:center;justify-content:center;font-size:13px;margin-right:6px}
+nav button.on .n{background:var(--gold);color:var(--navy)}
+main{padding:24px 16px 60px}
+section{display:none}section.on{display:block}
+h2{font-family:Gelasio,Georgia,serif;font-size:26px;margin:0 0 4px;color:var(--navy)}
+.lead{color:var(--grey);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--navy)}
+label small{font-weight:400;color:var(--grey)}
+input,select,textarea{width:100%;font:15px Inter;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--txt)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.f{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);border-radius:30px;padding:8px 14px;cursor:pointer;font-size:14px;background:#fff;user-select:none}
+.chip.on{border-color:var(--blue);background:#eef0ff;color:var(--blue);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font:700 15px Inter;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.small{padding:8px 12px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.box{border:2px solid var(--line);border-radius:14px;padding:18px;background:var(--card);margin:16px 0}
+.note{background:var(--soft);border-left:6px solid var(--gold);border-radius:10px;padding:12px 16px;font-size:14px;margin:14px 0}
+.note.green{border-color:var(--green)}.note.red{border-color:var(--red)}.note.blue{border-color:var(--blue)}
+pre.prompt{white-space:pre-wrap;background:#141c35;color:#e8ecf8;border-radius:12px;padding:18px;font:13.5px/1.5 'DejaVu Sans Mono',Consolas,monospace;max-height:420px;overflow:auto}
+.insg h4{margin:14px 0 8px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}
+.inslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ic{border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff}
+.ic b{display:block;font-size:14px;color:var(--navy)}.ic span{font-size:12.5px;color:var(--grey)}
+.ic.on{border-color:var(--blue);background:#eef0ff}.ic.sug{box-shadow:0 0 0 3px #ffe2a3}
+.ic.sug b::after{content:" ★";color:var(--gold)}
+.chip.off{opacity:.35;pointer-events:none}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.miae{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.miae div{border-radius:10px;padding:10px;color:#fff;font-size:13px;cursor:pointer;opacity:.55;border:3px solid transparent}
+.miae div.on{opacity:1;border-color:var(--navy)}
+.miae b{display:block;font-size:14px}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs2 button{border:2px solid var(--line);background:#fff;border-radius:30px;padding:8px 14px;font:600 14px Inter;cursor:pointer}
+.tabs2 button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+table.ins{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+table.ins th{background:var(--navy);color:#fff;padding:10px;text-align:left;font-size:13px}
+table.ins td{border:1px solid var(--line);padding:10px;vertical-align:top}
+table.ins td:first-child{font-weight:700;background:#fafbfe;width:18%}
+[contenteditable]:focus{outline:2px solid var(--gold);background:#fffbea}
+.sheet{overflow-x:auto}
+.sheet h3{font-family:Gelasio,Georgia,serif;margin:0 0 4px;font-size:22px}
+.sheet .meta{color:var(--grey);font-size:13px;margin-bottom:12px}
+.lines{border-bottom:1px solid #bbb;height:28px}
+.lv{display:inline-block;border:2px solid var(--line);border-radius:8px;padding:6px 10px;margin:3px;cursor:pointer;font-size:13px}
+.lv.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.crit{border-bottom:1px solid var(--line);padding:10px 0}
+.crit b{display:block;margin-bottom:4px}
+.lib{display:flex;gap:8px;flex-wrap:wrap}
+.lib .item{border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}
+.lib .item.on{border-color:var(--gold);background:#fff8e6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:18px;text-align:center;font-size:13px;color:var(--grey)}
+footer a{color:var(--blue)}
+.score{font-family:Gelasio,Georgia,serif;font-size:34px;color:var(--navy)}
+@media print{header,nav,footer,.noprint,.toast{display:none!important}main{padding:0}section{display:none!important}section.printme{display:block!important}.box{border:0;padding:0}table.ins{font-size:11px}}
+@media (max-width:600px){nav button{padding:10px 8px;font-size:13px}table.ins{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Taller <span>d'avaluació</span> amb IA</h1>
+<p>Dissenya l'instrument, deixa que la IA en faça l'esborrany i decidix tu. Les dades de l'alumnat no ixen del teu navegador.</p>
+<nav id="nav">
+<button data-s="s1" class="on"><span class="n">1</span>Què avalues</button>
+<button data-s="s2"><span class="n">2</span>Demana-ho a la IA</button>
+<button data-s="s3"><span class="n">3</span>Revisa</button>
+<button data-s="s4"><span class="n">4</span>Comenta</button>
+</nav></div></header>
+
+<main class="wrap">
+<!-- 1 DISSENYA -->
+<section id="s1" class="on">
+<h2>1 · Què vols avaluar?</h2>
+<p class="lead">Tres coses i ja està. <a href="#" onclick="demo();return false">O prova-ho primer amb un exemple →</a></p>
+<div class="grid" style="grid-template-columns:minmax(160px,240px) 1fr">
+ <div class="f"><label>Curs</label><input id="curs" placeholder="2n d'ESO" value="2n d'ESO"></div>
+ <div class="f"><label>Què fa l'alumnat?</label><input id="tasca" placeholder="Ex.: un text d'opinió de 150 paraules sobre els mòbils a l'aula" value="Un text d'opinió de 150 paraules sobre l'ús dels mòbils a l'aula, escrit a classe."></div>
+</div>
+<div class="f"><label>Quin instrument vols?</label><div id="ins" class="insg"></div>
+<a href="#" id="moreins" onclick="moreIns=!moreIns;renderIns();return false" style="display:inline-block;margin-top:10px;font-weight:600;color:var(--blue)"></a></div>
+
+<details class="box" id="adv"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">⚙️ Més opcions <small style="font-weight:400;color:var(--grey)">(matèria, llengua, criteris del decret, ús de la IA…)</small></summary>
+<div style="margin-top:16px">
+<div class="grid">
+ <div class="f"><label>Matèria</label><input id="mat" value="Valencià: llengua i literatura"></div>
+ <div class="f"><label>Llengua de l'instrument</label><select id="llengua"><option>valencià (normativa AVL)</option><option>castellà</option><option>anglés</option><option>francés</option></select></div>
+ <div class="f"><label id="nlab">Criteris i nivells</label>
+ <div class="row"><select id="ncrit" style="width:auto"><option>3</option><option selected>4</option><option>5</option><option>6</option></select><span>criteris ·</span>
+ <select id="nniv" style="width:auto"><option>3</option><option selected>4</option></select><span>nivells</span></div></div>
+</div>
+<div class="f"><label>Criteris d'avaluació <small>(enganxa'ls de l'annex del decret; si no, la IA els proposarà)</small></label>
+<textarea id="crit" style="min-height:80px" placeholder="Ex.: 4.1 Produir textos escrits i multimodals coherents, cohesionats i adequats…"></textarea></div>
+<div class="f"><label>Necessitats de l'aula <small>(sense noms ni diagnòstics)</small></label>
+<input id="nec" placeholder="Ex.: alumnat que s'incorpora al valencià; frases curtes"></div>
+<div class="f"><label>Versions per a l'alumnat</label><div class="chips" id="vers">
+<span class="chip on" data-v="auto">Autoavaluació</span><span class="chip on" data-v="co">Coavaluació</span><span class="chip on" data-v="retro">Comentaris de retroalimentació</span></div>
+<small id="versnote" style="color:var(--grey)"></small></div>
+<div class="f"><label>Quin ús de la IA permet esta tasca a l'alumnat? <small>(marc MIAE)</small></label>
+<div class="miae" id="miae"></div></div>
+</div></details>
+
+<div class="row" style="margin-top:18px"><button class="btn" onclick="go('s2')">Següent →</button></div>
+</section>
+
+<!-- 2 GENERA -->
+<section id="s2">
+<h2>2 · Demana-li-ho a la IA</h2>
+<p class="lead"><b>①</b> Tria la teua IA: el prompt es copia sol i s'obri en una pestanya nova. Allà, enganxa'l (Ctrl+V) i envia'l.</p>
+<div class="row noprint">
+<button class="btn gold" onclick="openAI('https://gemini.google.com/app')">Copia i obri Gemini</button>
+<button class="btn ghost" onclick="openAI('https://copilot.microsoft.com/')">Copilot</button>
+<button class="btn ghost" onclick="openAI('https://chatgpt.com/')">ChatGPT</button>
+<button class="btn ghost" onclick="openAI('https://claude.ai/new')">Claude</button></div>
+<details style="margin:12px 0"><summary style="cursor:pointer;color:var(--blue);font-weight:600">👀 Mira què li demanem</summary><pre class="prompt" id="prompt"></pre></details>
+<p class="lead" style="margin-top:22px"><b>②</b> Copia tota la resposta de la IA i enganxa-la ací. L'instrument apareixerà sol.</p>
+<textarea id="resp" style="min-height:140px" placeholder="Enganxa ací la resposta sencera, encara que hi haja text abans o després."></textarea>
+<div id="rmsg" style="margin-top:8px;font-size:14px"></div>
+<div class="note green">La IA només veu la descripció de la tasca. <b>No hi poses cap nom ni cap text de l'alumnat.</b></div>
+</section>
+
+<!-- 3 REVISA -->
+<section id="s3">
+<h2>3 · Revisa, edita i imprimix</h2>
+<p class="lead">Fes clic en qualsevol text per a corregir-lo: es guarda sol. L'instrument no està acabat fins que l'has revisat tu.</p>
+<div class="lib noprint" id="lib3"></div>
+<div class="tabs2 noprint" id="views">
+<button data-v="doc" class="on">Docent</button><button data-v="auto">Autoavaluació</button><button data-v="diana">Diana</button><button data-v="co">Coavaluació</button></div>
+<div class="box sheet" id="sheet"></div>
+<div class="row noprint"><button class="btn" onclick="imprimix()">🖨️ Imprimix o PDF</button>
+<button class="btn ghost" onclick="copiaTaula()">📋 Copia per a Docs o Word</button>
+<button class="btn ghost" onclick="go('s4')">Fes comentaris →</button></div>
+<details class="noprint" style="margin-top:12px"><summary style="cursor:pointer;color:var(--blue);font-weight:600">Més</summary>
+<div class="row" style="margin-top:10px">
+<button class="btn ghost small" onclick="exportaAvaluador()">Exporta a l'Avaluador de rúbriques</button>
+<button class="btn ghost small" onclick="baixaJSON()">Baixa el fitxer</button>
+<label class="btn ghost small" style="margin:0">Obri un fitxer<input type="file" accept=".json" onchange="obriJSON(this)" hidden></label>
+<button class="btn ghost small" onclick="esborra()" style="border-color:var(--red);color:var(--red)">Esborra</button></div></details>
+<div class="note">Revisa sobretot: que els descriptors siguen <b>conductes observables</b> (no adjectius com «bo» o «regular»), que cada nivell es diferencie del següent i que la llengua siga correcta.</div>
+</section>
+
+<!-- 4 RETRO -->
+<section id="s4">
+<h2>4 · Fes els comentaris</h2>
+<p class="lead">Tria el nivell de cada criteri i l'app compon un comentari: una fortalesa, dues millores com a màxim i un pas següent. Tot passa en el teu navegador.</p>
+<div class="lib" id="lib4"></div>
+<div class="grid" style="align-items:start">
+<div class="box">
+ <div class="f"><label>Alumne <small>(número, mai el nom)</small></label><input id="alu" value="A07" maxlength="8"></div>
+ <div id="levels"></div>
+</div>
+<div class="box">
+ <div class="row" style="justify-content:space-between"><label style="margin:0">Comentari</label>
+ <select id="to" style="width:auto"><option value="p">To proper (tu)</option><option value="f">To formal (vosté)</option></select></div>
+ <textarea id="fb" style="min-height:230px;margin-top:10px"></textarea>
+ <div class="row" style="margin-top:10px"><button class="btn gold" onclick="copy($('fb').value)">📋 Copia el comentari</button>
+ <button class="btn ghost small" onclick="copy(promptAfinar())">Copia un prompt per a afinar-lo</button></div>
+ <div style="margin-top:14px"><span class="score" id="nota">–</span> <small id="notatxt" style="color:var(--grey)"></small></div>
+ <div class="note red">La nota és orientativa, segons els pesos de cada criteri. <b>La qualificació la decidixes tu.</b></div>
+</div></div>
+</section>
+</main>
+<footer>Sandra Fortanet · <a href="https://sandrafortanet.netlify.app/" target="_blank" rel="noopener">sandrafortanet.netlify.app</a> · Creada amb ajuda d'IA · Marc MIAE de Juan José de Haro (CC BY-SA) · Llicència CC BY-NC-SA 4.0</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const MIAE=[["#c27c0e","0 · Treball humà","Sense IA"],["#3d8a4a","1 · Assistència tècnica","Corregir o traduir, sense aportar idees"],["#2f8f8a","2 · Planificació","La IA ajuda a planificar; l'alumne escriu"],["#2f6fb0","3 · Esborrany","La IA fa un esborrany; l'alumne el reescriu"],["#4b54c9","4 · Cocreació","Diàleg continu amb la IA"],["#8a3fb5","5 · Supervisió","La IA crea; l'alumne revisa i valida"]];
+let miae=1, cur=null, view='doc';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lib=store.get('taller_lib',[]), mem={};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function copy(t){navigator.clipboard.writeText(t).then(()=>toast('Copiat'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Copiat')})}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+// nav
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+function go(s){document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==s));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==s));
+ if(s=='s2')$('prompt').textContent=buildPrompt(); if(s=='s3'){renderLib('lib3');render()} if(s=='s4'){renderLib('lib4');renderLevels()} window.scrollTo(0,0)}
+// instruments
+const INS=[
+ {g:"Avaluar el producte",v:"rubrica",n:"Rúbrica analítica",d:"Criteris × nivells, amb descriptors",t:"crit",lv:{3:["Assolit","En procés","No assolit"],4:["Excel·lent","Notable","Suficient","En procés"]},f:["sumativa","formativa"],
+  how:"una rúbrica analítica: per a cada criteri, un descriptor per nivell"},
+ {g:"Avaluar el producte",v:"holistica",n:"Rúbrica holística",d:"Una descripció global per nivell",t:"crit",fix:1,lv:{3:["Assolit","En procés","No assolit"],4:["Excel·lent","Notable","Suficient","En procés"]},f:["sumativa"],
+  how:"una rúbrica holística: UN sol criteri anomenat «Valoració global», amb una descripció completa del producte per a cada nivell"},
+ {g:"Avaluar el producte",v:"escala",n:"Escala de valoració",d:"Graus de freqüència o qualitat",t:"crit",lv:{3:["Sempre","A vegades","Mai"],4:["Sempre","Sovint","A vegades","Mai"]},f:["formativa"],
+  how:"una escala de valoració: indicadors observables, i per a cada grau una definició concreta del que vol dir en aquell indicador"},
+ {g:"Avaluar el producte",v:"llista",n:"Llista de control",d:"Indicadors: sí o encara no",t:"crit",lv:{2:["Sí","Encara no"]},f:["formativa","diagnòstica"],
+  how:"una llista de control: indicadors observables, un sol comportament per indicador"},
+ {g:"Observar el procés",v:"observacio",n:"Guia d'observació",d:"Per a observar a l'aula mentre treballen",t:"crit",lv:{3:["Ho fa","Amb ajuda","Encara no"]},f:["formativa"],
+  how:"una guia d'observació per al docent: conductes que es poden observar a l'aula mentre l'alumnat treballa"},
+ {g:"Observar el procés",v:"anecdotic",n:"Registre anecdòtic",d:"Fitxa per a apuntar fets significatius",t:"sec",f:["formativa"],
+  how:"una fitxa de registre anecdòtic per al docent, amb seccions per a anotar fets observats (què ha passat, context, interpretació, actuació) i exemples de què val la pena registrar en aquesta tasca"},
+ {g:"Observar el procés",v:"diari",n:"Diari d'aprenentatge",d:"Preguntes per a cada sessió",t:"sec",f:["formativa"],
+  how:"un diari d'aprenentatge per a l'alumnat: una secció per sessió o fase de la tasca, amb 2 o 3 preguntes de reflexió cadascuna"},
+ {g:"Abans de començar",v:"kpsi",n:"KPSI",d:"Autoavaluació inicial: què en sé?",t:"crit",lv:{3:["Ho sé i ho puc explicar","Ho sé una mica","No ho sé"]},f:["diagnòstica"],
+  how:"un qüestionari KPSI (autoavaluació inicial de coneixements previs): enunciats que l'alumne valora sobre el que ja sap fer"},
+ {g:"Abans de començar",v:"diagnostic",n:"Prova inicial",d:"Activitats breus per a saber on són",t:"sec",f:["diagnòstica"],
+  how:"una prova inicial breu: seccions (comprensió, expressió escrita, etc.) amb activitats concretes i graduades"},
+ {g:"Per a l'alumnat",v:"autocorreccio",n:"Llista d'autocorrecció",d:"Abans d'entregar, l'alumne revisa",t:"crit",lv:{2:["Fet","Encara no"]},f:["formativa"],
+  how:"una llista d'autocorrecció en primera persona perquè l'alumne revise el seu treball abans d'entregar-lo (\"He revisat…\")"},
+ {g:"Per a l'alumnat",v:"equip",n:"Coavaluació en equip",d:"Cada membre valora la col·laboració",t:"crit",lv:{4:["Sempre","Sovint","A vegades","Mai"]},f:["formativa","sumativa"],
+  how:"una escala de coavaluació del treball en equip: conductes de col·laboració que cada membre valora dels companys"},
+ {g:"Per a l'alumnat",v:"tiquet",n:"Tiquet d'eixida",d:"3-2-1 al final de la sessió",t:"sec",fix:1,f:["formativa","diagnòstica"],
+  how:"un tiquet d'eixida 3-2-1: tres coses que he après, dues que m'han costat o dubtes, una pregunta o compromís, adaptat a la tasca"}];
+let insSel="rubrica",moreIns=false;const MAIN=['rubrica','escala','llista','autocorreccio','equip','tiquet'];
+const insOf=v=>INS.find(x=>x.v==v)||INS[0];
+function renderIns(){const L=moreIns?INS:INS.filter(x=>MAIN.includes(x.v)||x.v==insSel);
+ $('ins').innerHTML='<div class="inslist">'+L.map(x=>`<div class="ic ${x.v==insSel?'on':''}" data-v="${x.v}"><b>${x.n}</b><span>${x.d}</span></div>`).join('')+'</div>';
+ $('moreins').textContent=moreIns?'− Menys instruments':'+ Més instruments (rúbrica holística, KPSI, diari, guia d\'observació…)';updForm()}
+$('ins').onclick=e=>{const c=e.target.closest('.ic');if(!c)return;insSel=c.dataset.v;renderIns()};
+function updForm(){const I=insOf(insSel),crit=I.t=='crit';
+ document.querySelectorAll('#vers .chip').forEach(c=>c.classList.toggle('off',!crit));
+ $('versnote').textContent=crit?'':'Este instrument és una fitxa oberta: no té versions ni banc de retroalimentació.';
+ const ks=Object.keys(I.lv||{});$('nniv').innerHTML=crit?ks.map(k=>`<option ${k==ks[ks.length-1]?'selected':''}>${k}</option>`).join(''):'';
+ $('nniv').style.display=$('nniv').nextElementSibling.style.display=crit?'':'none';
+ $('nlab').textContent=crit?(I.fix?'Nivells':'Criteris i nivells'):(I.fix?'':'Seccions');
+ $('ncrit').style.display=$('ncrit').nextElementSibling.style.display=I.fix?'none':'';$('ncrit').nextElementSibling.textContent=crit?'criteris ·':'seccions'}
+// chips
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
+ if(g.dataset.one){g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')}else c.classList.toggle('on');
+ }));
+const val=id=>id=='fin'?[insOf(insSel).f[0]]:[...document.querySelectorAll('#'+id+' .chip.on')].map(c=>c.dataset.v);
+// miae
+$('miae').innerHTML=MIAE.map((m,i)=>`<div data-i="${i}" style="background:${m[0]}" class="${i==miae?'on':''}"><b>${m[1]}</b>${m[2]}</div>`).join('');
+$('miae').onclick=e=>{const d=e.target.closest('[data-i]');if(!d)return;miae=+d.dataset.i;[...$('miae').children].forEach((x,i)=>x.classList.toggle('on',i==miae))};
+renderIns();
+
+function buildPrompt(){
+ const I=insOf(insSel),crit=I.t=='crit',v=crit?val('vers'):[],nc=+$('ncrit').value,ll=$('llengua').value;
+ const niv=crit?JSON.stringify(I.lv[$('nniv').value]||Object.values(I.lv)[0]):'';
+ const c=$('crit').value.trim();let n=4;const st=[];
+ let p=`Ets un expert en avaluació competencial de llengües a l'educació secundària, i coneixes la normativa valenciana (Decret 107/2022).
+
+TASCA: crea ${I.how}.
+- Curs: ${$('curs').value}
+- Matèria: ${$('mat').value}
+- Tasca de l'alumnat: ${$('tasca').value.trim()}
+- Finalitat de l'avaluació: ${val('fin')[0]}
+- Ús de la IA permés a l'alumnat: nivell MIAE ${MIAE[miae][1]} (${MIAE[miae][2]})
+${c?"- Criteris d'avaluació oficials (usa'ls com a referent):\n"+c:"- Proposa criteris coherents amb el currículum valencià de la matèria."}
+${$('nec').value.trim()?"- Necessitats de l'aula: "+$('nec').value.trim():''}
+
+CONDICIONS
+`;
+ if(crit){st.push(I.fix?`Un sol criteri. Els nivells són exactament: ${niv}.`:`${nc} criteris o indicadors. Els nivells són exactament: ${niv}.`,
+  `Cada descriptor descriu una conducta observable, no un adjectiu ("bo", "regular"). Cada nivell s'ha de diferenciar clarament del següent.`,
+  `Assigna un pes (%) a cada criteri; la suma ha de ser 100.`)}
+ else st.push(`${I.fix?3:nc} seccions. Cada secció té un títol i entre 2 i 5 elements (preguntes, camps o activitats), concrets i adaptats a la tasca. Indica quantes línies d'espai cal deixar per a respondre (1 a 6).`);
+ st.push(`Escriu tot el contingut en ${ll}, amb correcció normativa i adequat a l'edat.`);
+ if(v.includes('auto'))st.push(`AUTOAVALUACIÓ: per a cada criteri i nivell, el descriptor en primera persona ("He…", "Encara no…"). Afig 3 preguntes metacognitives.`);
+ if(v.includes('co'))st.push(`COAVALUACIÓ: per a cada criteri, una pregunta que un company puga respondre observant el treball. Afig una pauta breu per si hi ha desacord.`);
+ if(v.includes('retro'))st.push(`RETROALIMENTACIÓ: per a cada criteri i nivell, una frase en segona persona (tu) que parle del treball i no de la persona; i un "pas següent" concret per a millorar el criteri.`);
+ p+=st.map((x,i)=>`${i+1}. ${x}`).join('\n');
+ const crJ=`  {"nom": "…", "referent": "criteri oficial o descripció breu", "pes": 25,
+   "descriptors": ["un per nivell, en el mateix ordre"]${v.includes('auto')?',\n   "auto": ["un per nivell, en primera persona"]':''}${v.includes('co')?',\n   "co": "pregunta per al company"':''}${v.includes('retro')?',\n   "retro": ["una per nivell"], "pas": "pas següent concret"':''}}`;
+ const body=crit?`"nivells": ${niv},
+ "criteris": [
+${crJ}
+ ]${v.includes('auto')?',\n "metacognitives": ["…","…","…"]':''}${v.includes('co')?',\n "pauta_desacord": "…"':''}`:`"seccions": [
+  {"titol": "…", "items": ["…","…"], "linies": 3}
+ ]`;
+ p+=`
+
+FORMAT DE RESPOSTA: respon NOMÉS amb un bloc de codi JSON vàlid amb aquesta estructura (sense comentaris):
+\`\`\`json
+{
+ "titol": "…",
+ "tipus": "${I.v}",
+ "curs": "…", "tasca": "…", "nivell_ia": "${MIAE[miae][1]}",
+ ${body}
+}
+\`\`\``;
+ return p.replace(/\n{3,}/g,'\n\n')}
+function copyPrompt(){copy($('prompt').textContent)}
+function openAI(u){const t=buildPrompt();$('prompt').textContent=t;copy(t);toast('Prompt copiat: enganxa\'l a la IA');setTimeout(()=>window.open(u,'_blank','noopener'),250)}
+let rt;$('resp').addEventListener('input',()=>{clearTimeout(rt);rt=setTimeout(()=>{const v=$('resp').value.trim();if(!v){$('rmsg').textContent='';return}
+ try{const o=valid(parse(v));$('rmsg').textContent='';add(o)}catch(e){$('rmsg').innerHTML='⏳ Encara no trobe l\'instrument. Comprova que has copiat <b>tota</b> la resposta. Si continua, demana-li a la IA: «Torna-m\'ho només com a bloc JSON».'}},500)});
+
+function parse(txt){let m=txt.match(/```(?:json)?\s*([\s\S]*?)```/i);let s=m?m[1]:txt;const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<0)throw 0;s=s.slice(a,b+1);
+ s=s.replace(/[“”]/g,'"').replace(/,\s*([}\]])/g,'$1');return JSON.parse(s)}
+function valid(o){if(o.seccions&&!o.criteris){o.id=o.id||Date.now();o.titol=o.titol||'Fitxa sense títol';return o}if(!o.criteris||!o.nivells)throw 0;o.criteris.forEach(c=>{c.descriptors=c.descriptors||[];c.pes=+c.pes||Math.round(100/o.criteris.length)});o.id=o.id||Date.now();o.titol=o.titol||'Instrument sense títol';return o}
+function importar(){try{const o=valid(parse($('resp').value));add(o)}catch(e){alert("No he trobat un JSON vàlid. Comprova que has copiat tota la resposta, o demana-li a la IA: «Torna-m'ho només com a bloc JSON».")}}
+function add(o){o.tipus=o.tipus||insSel;$('resp').value='';lib=lib.filter(x=>x.id!=o.id);lib.unshift(o);store.set('taller_lib',lib);cur=o;toast('Instrument importat');go('s3')}
+function renderLib(id){const L=id=='lib4'?lib.filter(o=>o.criteris):lib;if(id=='lib4'&&cur&&!cur.criteris)cur=null;if(!cur&&L.length)cur=L[0];$(id).innerHTML=L.length?L.map(o=>`<span class="item ${cur&&o.id==cur.id?'on':''}" data-id="${o.id}">${esc(o.titol)}</span>`).join(''):'<span class="note">Encara no tens cap instrument. Torna al pas 2 o carrega l\'exemple.</span>';
+ $(id).onclick=e=>{const it=e.target.closest('.item');if(!it)return;cur=lib.find(o=>o.id==it.dataset.id);mem={};renderLib(id);id=='lib3'?render():renderLevels()}}
+
+// views
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x==b));render()});
+function head(o,sub){return `<h3 contenteditable data-k="titol">${esc(o.titol)}</h3><div class="meta">${esc(o.curs||'')} · ${esc(o.tasca||'')}<br>Ús de la IA permés: <b>${esc(o.nivell_ia||'')}</b>${sub?' · '+sub:''}</div>`}
+function render(){const o=cur, el=$('sheet');if(!o){el.innerHTML='<p>Sense instrument.</p>';return}
+ $('views').style.display=o.seccions&&!o.criteris?'none':'';
+ if(o.seccions&&!o.criteris){el.innerHTML=head(o,(insOf(o.tipus)||{}).n||'')+'<p>Nom o número: ____________ &nbsp; Data: ________</p>'+o.seccions.map((x,i)=>`<h4 contenteditable data-s="${i}" data-k="titol">${esc(x.titol)}</h4>`+(x.items||[]).map((it,j)=>`<p contenteditable data-s="${i}" data-j="${j}">${esc(it)}</p>`+'<div class="lines"></div>'.repeat(Math.min(6,Math.max(0,+x.linies||2)))).join('')).join('');return}
+ const N=o.nivells;let h='';
+ if(view=='doc'){h=head(o,'Versió docent')+`<table class="ins"><tr><th>Criteri</th>${N.map((n,j)=>`<th contenteditable data-n="${j}">${esc(n)}</th>`).join('')}<th>Pes</th></tr>`+
+  o.criteris.map((c,i)=>`<tr><td><span contenteditable data-c="${i}" data-k="nom">${esc(c.nom)}</span><br><small style="font-weight:400;color:var(--grey)" contenteditable data-c="${i}" data-k="referent">${esc(c.referent||'')}</small></td>${N.map((n,j)=>`<td contenteditable data-c="${i}" data-a="descriptors" data-j="${j}">${esc(c.descriptors[j]||'')}</td>`).join('')}<td contenteditable data-c="${i}" data-k="pes">${c.pes}</td></tr>`).join('')+'</table>'}
+ else if(view=='auto'){const has=o.criteris.some(c=>c.auto);h=head(o,'Autoavaluació')+(has?`<p>Nom o número: ____________ &nbsp; Data: ________</p><table class="ins"><tr><th>Com ho he fet?</th>${N.map(n=>`<th>${esc(n)}</th>`).join('')}</tr>`+
+  o.criteris.map((c,i)=>`<tr><td>${esc(c.nom)}</td>${N.map((n,j)=>`<td contenteditable data-c="${i}" data-a="auto" data-j="${j}">☐ ${esc((c.auto||[])[j]||'')}</td>`).join('')}</tr>`).join('')+'</table>'+
+  (o.metacognitives?'<h4>Reflexiona</h4>'+o.metacognitives.map((q,i)=>`<p contenteditable data-m="${i}"><b>${i+1}.</b> ${esc(q)}</p><div class="lines"></div><div class="lines"></div>`).join(''):'')+'<p style="margin-top:16px"><b>El meu compromís per a la pròxima tasca:</b></p><div class="lines"></div><div class="lines"></div>':'<p>Esta versió no s\'ha generat. Marca «Autoavaluació» al pas 1 i torna a generar el prompt.</p>')}
+ else if(view=='co'){const has=o.criteris.some(c=>c.co);h=head(o,'Coavaluació')+(has?`<p>Avalue el treball de: ____________ &nbsp; Qui avalua: ____________</p><table class="ins"><tr><th>Criteri</th><th>Pregunta</th>${N.map(n=>`<th>${esc(n)}</th>`).join('')}</tr>`+
+  o.criteris.map((c,i)=>`<tr><td>${esc(c.nom)}</td><td contenteditable data-c="${i}" data-k="co">${esc(c.co||'')}</td>${N.map(()=>'<td style="text-align:center">☐</td>').join('')}</tr>`).join('')+'</table>'+
+  '<p style="margin-top:16px"><b>Una fortalesa del treball (obligatori):</b></p><div class="lines"></div><p><b>Una proposta de millora (obligatori):</b></p><div class="lines"></div>'+(o.pauta_desacord?`<div class="note"><b>Si no esteu d'acord:</b> <span contenteditable data-k="pauta_desacord">${esc(o.pauta_desacord)}</span></div>`:''):'<p>Esta versió no s\'ha generat. Marca «Coavaluació» al pas 1 i torna a generar el prompt.</p>')}
+ else if(view=='diana'){h=head(o,'Diana d\'autoavaluació')+'<p>Pinta fins on arribes en cada criteri. El centre és «'+esc(N[N.length-1])+'» i la vora, «'+esc(N[0])+'».</p>'+diana(o)}
+ el.innerHTML=h}
+function diana(o){const n=o.criteris.length,L=o.nivells.length,R=230,cx=400,cy=290;let s=`<svg viewBox="0 0 800 580" style="max-width:700px;width:100%;display:block;margin:auto" font-family="Inter" font-size="13">`;
+ for(let k=L;k>=1;k--){const r=R*k/L;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${k%2?'#f3f5fb':'#fff'}" stroke="#c9cfe0"/>`}
+ o.criteris.forEach((c,i)=>{const a=-Math.PI/2+2*Math.PI*i/n,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#8a93ad"/>`;
+  const tx=cx+(R+26)*Math.cos(a),ty=cy+(R+26)*Math.sin(a);const anc=Math.abs(Math.cos(a))<.2?'middle':(Math.cos(a)>0?'start':'end');
+  const words=String(c.nom).split(' ');let lines=[''];words.forEach(w=>{if((lines[lines.length-1]+' '+w).length>18)lines.push(w);else lines[lines.length-1]=(lines[lines.length-1]+' '+w).trim()});
+  s+=`<text x="${tx}" y="${ty-(lines.length-1)*8}" text-anchor="${anc}" font-weight="700" fill="#1b2340">${lines.map((l,j)=>`<tspan x="${tx}" dy="${j?16:0}">${esc(l)}</tspan>`).join('')}</text>`});
+ return s+'</svg>'}
+// save edits
+let st;$('sheet').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>guarda(true),600)});
+function guarda(silent){const o=cur;if(!o)return;$('sheet').querySelectorAll('[contenteditable]').forEach(e=>{const t=e.innerText.replace(/^☐\s*/,'').trim(),i=e.dataset.c;if(e.dataset.s!==undefined){const x=o.seccions[+e.dataset.s];if(e.dataset.k)x.titol=t;else x.items[+e.dataset.j]=t;return}
+ if(e.dataset.n!==undefined)o.nivells[+e.dataset.n]=t;else if(e.dataset.m!==undefined)o.metacognitives[+e.dataset.m]=t.replace(/^\d+\.\s*/,'');
+ else if(i!==undefined&&e.dataset.a){(o.criteris[i][e.dataset.a]=o.criteris[i][e.dataset.a]||[])[+e.dataset.j]=t}
+ else if(i!==undefined){o.criteris[i][e.dataset.k]=e.dataset.k=='pes'?(+t||0):t}else if(e.dataset.k)o[e.dataset.k]=t});
+ store.set('taller_lib',lib);const sum=o.criteris?o.criteris.reduce((a,c)=>a+c.pes,0):100;if(!silent||sum!=100)toast(sum==100?'Canvis guardats':'Compte: els pesos sumen '+sum+'%');if(!silent)renderLib('lib3')}
+function imprimix(){guarda();document.querySelectorAll('section').forEach(s=>s.classList.toggle('printme',s.id=='s3'));window.print()}
+function copiaTaula(){guarda();const h=$('sheet').innerHTML;try{navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([$('sheet').innerText],{type:'text/plain'})})]).then(()=>toast('Copiat: enganxa-ho a Docs o Word'))}catch(e){copy($('sheet').innerText)}}
+function exportaAvaluador(){const o=cur;if(!o||!o.criteris){toast('Només per a rúbriques, escales i llistes');return}guarda(true);
+ const L=o.nivells.length,vals=L==4?[10,7,5,2]:o.nivells.map((n,j)=>Math.round(100*(L-1-j)/(L-1))/10);
+ const r={meta:{titol:o.titol,descripcio:o.tasca||'',pesosMode:{hetero:60,co:25,auto:15}},criteris:o.criteris.map((c,i)=>({id:'c'+(i+1),nom:c.nom,pes:c.pes,nivells:o.nivells.map((n,j)=>({id:'n'+(j+1),etiqueta:n,valor:vals[j],descriptor:c.descriptors[j]||''}))}))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,1)],{type:'application/json'}));a.download='avaluador_'+(o.titol||'rubrica').replace(/[^\wÀ-ú]+/g,'_')+'.json';a.click();
+ toast('Carrega-ho a l\'Avaluador amb «Carregar rúbrica (JSON)»')}
+function baixaJSON(){if(!cur)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cur,null,1)],{type:'application/json'}));a.download=(cur.titol||'instrument').replace(/[^\wÀ-ú]+/g,'_')+'.json';a.click()}
+function obriJSON(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{add(valid(JSON.parse(t)))}catch(e){alert('El fitxer no és vàlid.')}})}
+function esborra(){if(!cur||!confirm('Vols esborrar «'+cur.titol+'» d\'este navegador?'))return;lib=lib.filter(x=>x.id!=cur.id);store.set('taller_lib',lib);cur=lib[0]||null;renderLib('lib3');render()}
+
+// feedback
+function renderLevels(){const o=cur,el=$('levels');if(!o||!o.criteris){el.innerHTML='';$('fb').value='';return}
+ el.innerHTML=o.criteris.map((c,i)=>`<div class="crit"><b>${esc(c.nom)} <small style="font-weight:400;color:var(--grey)">· ${c.pes}%</small></b>${o.nivells.map((n,j)=>`<span class="lv ${mem[i]===j?'on':''}" data-i="${i}" data-j="${j}">${esc(n)}</span>`).join('')}</div>`).join('');
+ el.onclick=e=>{const l=e.target.closest('.lv');if(!l)return;mem[+l.dataset.i]=+l.dataset.j;renderLevels()};compose()}
+$('to').onchange=compose;$('alu').oninput=compose;
+function compose(){const o=cur;if(!o)return;const L=o.nivells.length,f=$('to').value=='f';
+ const sel=o.criteris.map((c,i)=>({c,j:mem[i]})).filter(x=>x.j!==undefined);if(!sel.length){$('fb').value='';$('nota').textContent='–';$('notatxt').textContent='';return}
+ const best=[...sel].sort((a,b)=>a.j-b.j)[0], worst=[...sel].filter(x=>x.j>0).sort((a,b)=>b.j-a.j).slice(0,2);
+ const fr=(x)=>(x.c.retro&&x.c.retro[x.j])||x.c.descriptors[x.j]||'';
+ const tu=s=>f?s.replace(/\bHas\b/g,'Ha').replace(/\bhas\b/g,'ha').replace(/\bteua\b/g,'seua').replace(/\bteu\b/g,'seu').replace(/\bteus\b/g,'seus').replace(/\bteues\b/g,'seues'):s;
+ let t=`${$('alu').value||'Alumne'} · ${o.titol}\n\n`;
+ t+=`✅ ${f?'Punt fort':'El teu punt fort'} (${best.c.nom}): ${fr(best)}\n`;
+ if(worst.length&&!(worst.length==1&&worst[0]==best)){t+=`\n🔧 ${f?'Per a millorar':'Per a millorar'}:\n`+worst.filter(x=>x!=best).map(x=>`· ${x.c.nom}: ${fr(x)}`).join('\n')+'\n';
+  const w=worst[0];t+=`\n➡️ Pas següent: ${w.c.pas||'revisa el criteri «'+w.c.nom+'» abans de la pròxima entrega.'}\n`}
+ else t+=`\n➡️ Pas següent: ${best.c.pas||'continua així i ajuda un company a revisar el seu treball.'}\n`;
+ $('fb').value=tu(t);
+ if(sel.length==o.criteris.length){const tot=o.criteris.reduce((a,c)=>a+c.pes,0)||100;const sc=sel.reduce((a,x)=>a+x.c.pes*(L-1-x.j)/(L-1),0)/tot;const nota=Math.max(1,Math.round(sc*9+1));
+  $('nota').textContent=nota;$('notatxt').textContent='/10 · '+(nota<5?'Insuficient':nota<6?'Suficient':nota<7?'Bé':nota<9?'Notable':'Excel·lent')}else{$('nota').textContent='–';$('notatxt').textContent='Marca tots els criteris per a veure la nota orientativa'}}
+function promptAfinar(){return `Millora el to d'aquest comentari de retroalimentació per a un alumne de ${cur?cur.curs:''}. Mantín el contingut, una fortalesa, les millores i el pas següent. Fes-lo proper, breu (màxim 80 paraules) i en ${$('llengua').value}. No afegisques informació nova.\n\n${$('fb').value.replace(/^.*\n/,'')}`}
+
+// demo
+const DEMO={"titol":"Text d'opinió: els mòbils a l'aula","tipus":"rubrica","curs":"2n d'ESO","tasca":"Text d'opinió de 150 paraules escrit a classe","nivell_ia":"1 · Assistència tècnica","nivells":["Excel·lent","Notable","Suficient","En procés"],
+"criteris":[
+{"nom":"Opinió i arguments","referent":"Produir textos argumentatius adequats","pes":30,"descriptors":["Formula la tesi al principi i la defensa amb tres arguments raonats i un exemple.","Formula la tesi i la defensa amb dos arguments raonats.","Formula una opinió i aporta un argument.","L'opinió no es veu clara o no està argumentada."],
+"auto":["He dit clarament què pense i ho he defensat amb tres arguments i un exemple.","He dit què pense i he donat dos arguments.","He dit què pense i he donat un argument.","Encara no he deixat clar què pense o per què."],"co":"Pots dir en una frase quina és la seua opinió i quants arguments dona?",
+"retro":["Defenses la teua opinió amb arguments sòlids i un exemple que convenç.","Defenses la teua opinió amb dos arguments clars.","Has expressat la teua opinió, però només amb un argument.","Encara no queda clara la teua opinió ni per què la defenses."],"pas":"Afig un argument contrari i rebat-lo amb una frase que comence per «Tanmateix»."},
+{"nom":"Estructura","referent":"Coherència i organització del text","pes":25,"descriptors":["Introducció, desenvolupament i conclusió clars, amb un paràgraf per idea.","Té les tres parts, però algun paràgraf barreja idees.","Les parts es reconeixen amb dificultat.","No s'hi distingixen parts."],
+"auto":["El meu text té introducció, desenvolupament i conclusió, i cada paràgraf té una idea.","Té les tres parts, però algun paràgraf barreja idees.","Costa veure les parts del meu text.","Encara no he organitzat el text en parts."],"co":"Marca on comença i on acaba cada part. Les trobes totes?",
+"retro":["El text està ben organitzat: cada paràgraf té una idea.","Té les tres parts; revisa que cada paràgraf tinga una sola idea.","Les parts del text costen de reconéixer.","Encara cal organitzar el text en introducció, desenvolupament i conclusió."],"pas":"Abans d'escriure, fes un esquema de tres caixes: introducció, arguments i conclusió."},
+{"nom":"Connectors","referent":"Cohesió textual","pes":20,"descriptors":["Usa connectors variats i adequats (a més, tanmateix, per tant, en conclusió).","Usa connectors adequats, però poc variats.","Usa pocs connectors o en repetix algun.","Gairebé no usa connectors."],
+"auto":["He usat connectors variats i adequats.","He usat connectors, però sempre els mateixos.","He usat pocs connectors.","Quasi no he usat connectors."],"co":"Subratlla els connectors. N'hi ha almenys quatre de diferents?",
+"retro":["Els connectors variats fan que el text es llegisca molt bé.","Uses connectors adequats; prova de variar-los més.","Hi ha pocs connectors i alguns es repetixen.","Falten connectors que unisquen les idees."],"pas":"Tria tres connectors nous de la llista de classe i usa'ls en la pròxima versió."},
+{"nom":"Correcció lingüística","referent":"Normes ortogràfiques i gramaticals","pes":25,"descriptors":["Sense errors o amb algun error menor que no dificulta la lectura.","Pocs errors d'accentuació o d'ortografia.","Errors freqüents d'ortografia o castellanismes.","Els errors dificulten la comprensió."],
+"auto":["He revisat el text i quasi no té errors.","Té pocs errors d'accents o d'ortografia.","Té bastants errors o paraules en castellà.","Té molts errors i costa entendre'l."],"co":"Hi ha paraules que creus que estan mal escrites? Marca-les amb llapis.",
+"retro":["El text està molt ben escrit i revisat.","Hi ha pocs errors: una última revisió els eliminaria.","Hi ha errors freqüents, sobretot accents i castellanismes.","Els errors dificulten la lectura: cal revisar-lo amb calma."],"pas":"Revisa les parelles és/es i però/pero, i busca al diccionari les paraules de què dubtes."}],
+"metacognitives":["Què he après escrivint este text?","Què m'ha costat més i per què?","Què faré diferent en el pròxim text?"],"pauta_desacord":"Torneu a llegir junts el descriptor del criteri. Si encara no esteu d'acord, apunteu-ho i ho decidix el docent."};
+function demo(){add(valid(JSON.parse(JSON.stringify(Object.assign({},DEMO,{id:1})))))}
+if(lib.length)cur=lib[0];
+</script>
+</body>
+</html>
