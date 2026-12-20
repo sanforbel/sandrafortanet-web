@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Marca v2: Fraunces suau (eix SOFT) i cursiva real. Si este enllaç fallara, el web es veu amb la Fraunces de dalt. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&display=swap" rel="stylesheet">
 
 <!-- ============================================================
      COM MANTINDRE ESTA PÀGINA
@@ -17,24 +19,42 @@
      · Els enllaços marcats amb href="#" estan PENDENTS: substitueix-los
        per l'URL real (Google Sites, Netlify, Lovable...).
      · Per a canviar el nom o la presentació: busca "EDITA'M".
+     · La versió castellana (/es/index.html) es GENERA a partir d'esta pàgina:
+       després de canviar res ací, cal tornar-la a generar.
      ============================================================ -->
 
 <style>
   :root{
-    --paper:#F6F5F1;
-    --card:#FFFFFF;
-    --ink:#1E2126;
-    --muted:#6D6F76;
-    --line:#DEDCD4;
-    --blue:#2743C7;
+    /* MARCA SANDRA FORTANET · v2 (càlida i pròxima) */
+    --paper:#F8F3EA;      /* paper crema */
+    --band:#F1E8D9;       /* banda de secció */
+    --card:#FFFDF9;
+    --ink:#25211E;        /* tinta càlida */
+    --muted:#6E665D;
+    --line:#E3D9C8;
+    --blue:#2743C7;       /* blau tinta: enllaços i botons */
     --blue-dark:#1D33A0;
-    --marker:#FFE45C;
-    --marker-soft:#FFF3B8;
-    --red:#C6392C;
-    --radius:12px;
+    --marker:#FFE45C;     /* subratllat groc: la firma de la marca */
+    --marker-soft:#FFF1BE;
+    --terra:#A64B27;      /* terracota: accent xicotet */
+    --red:#A64B27;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(37,33,30,.05),0 10px 28px rgba(37,33,30,.07);
+    --serif:'Fraunces',Georgia,serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  /* Mòbil: les graelles llargues mostren 3 targetes i un botó per a veure la resta */
+  .btn.more{display:none;margin:-8px 0 26px;cursor:pointer}
+  @media (max-width:680px){
+    .grid.fold:not(.open)>article.card:nth-of-type(n+4){display:none}
+    .grid.fold:not(.open)+.btn.more{display:inline-block}
+  }
+  /* Accessibilitat: salt al contingut i focus visible amb teclat */
+  .skip{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink);color:#fff;
+    padding:10px 16px;border-radius:8px;font-size:14px;text-decoration:none;transition:top .15s}
+  .skip:focus{top:12px}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none!important}
@@ -152,7 +172,7 @@
   @media (max-width:800px){.ponent-grid{grid-template-columns:1fr}}
   .ponent-grid .txt p{margin-bottom:13px;max-width:640px}
   .photo-wide{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
-  .photo-wide img{width:100%;display:block}
+  .photo-wide img{width:100%;height:auto;display:block}
   .creds{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 26px}
   .cred{
     font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;
@@ -247,7 +267,7 @@
 
   /* ---------- Consultoria banner ---------- */
   .consult{
-    background:var(--ink);color:#F6F5F1;border-radius:var(--radius);
+    background:var(--ink);color:var(--paper);border-radius:var(--radius);
     padding:28px 26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
     margin-bottom:26px;
   }
@@ -367,6 +387,145 @@
   .langsw button{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;border:none;background:transparent;color:var(--muted);padding:6px 11px;cursor:pointer}
   .langsw button.on{background:var(--ink);color:var(--paper)}
   @media (max-width:820px){.nav-right{min-width:0}.nav-links{min-width:0}}
+
+  /* ============ MARCA v2: capa d'estil càlida i pròxima ============ */
+  h1,h2,h3,blockquote,.claim,.filosofia p,.stat b,.xifres-grid b,.passos b,.entitats li,.brand{
+    font-variation-settings:"SOFT" 100,"WONK" 0}
+  body{font-size:16px;line-height:1.65}
+  .wrap{max-width:1080px;padding:0 24px}
+  /* el subratllat groc, amb puntes redones com un retolador de veritat */
+  .hl{background:linear-gradient(transparent 56%,var(--marker) 56%,var(--marker) 93%,transparent 93%)!important;
+    border-radius:.12em .3em .2em .35em;padding:0 .1em!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  /* capçalera */
+  .navbar{background:rgba(248,243,234,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .nav{padding:14px 0}
+  .brand{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.01em;
+    display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+  .brand .mono{width:34px;height:34px;flex:0 0 auto}
+  .brand .nom{background:linear-gradient(transparent 62%,var(--marker) 62%,var(--marker) 92%,transparent 92%);
+    border-radius:.12em .3em .2em .35em;padding:0 .12em}
+  .nav-links a{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13.5px;letter-spacing:0;font-weight:500;
+    display:inline-block;text-transform:lowercase;padding:6px 8px}
+  .nav-links{gap:0;flex-wrap:nowrap;white-space:nowrap;min-width:0}
+  .nav-links a{font-size:13px}
+  .nav{flex-wrap:nowrap}
+  @media (max-width:1040px){.nav-links{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.nav-links a{white-space:nowrap}}
+  .nav-links a::first-letter{text-transform:uppercase}
+  .nav-links a:hover{background:var(--band)}
+  @media (max-width:520px){.brand .nom{display:none}}
+  /* portada */
+  .hero{padding:76px 0 64px;border-bottom:0}
+  .hero h1{font-weight:600;letter-spacing:-.022em;font-size:clamp(38px,6.6vw,68px);line-height:1.02}
+  .hero .claim{font-weight:500;font-size:clamp(19px,2.4vw,25px);margin-top:22px}
+  .hero p{font-size:17.5px;margin-top:20px}
+  .cta{margin-top:26px}
+  .role,.cred{border-color:var(--line);background:var(--card);color:var(--muted)}
+  .btn,.contact .mail,.featured > a,.consult a{padding:13px 22px;box-shadow:0 1px 2px rgba(37,33,30,.08)}
+  .btn.ghost{border-color:var(--ink);box-shadow:none}
+  .btn.ghost:hover,.featured > a{color:var(--paper)}
+  .featured > a:hover{background:#000}
+  /* cita */
+  .quoteband{border-top:1px solid var(--line);padding:34px 0}
+  .quoteband blockquote{font-weight:500;font-size:clamp(19px,2.8vw,24px);line-height:1.4}
+  /* seccions */
+  section{padding:58px 0 10px}
+  .sec-head{gap:12px;margin-bottom:24px}
+  .sec-num{font-family:var(--serif);font-style:italic;font-weight:500;font-size:17px;letter-spacing:0;color:var(--terra)}
+  h2{font-size:clamp(25px,3.8vw,35px);letter-spacing:-.018em}
+  .sec-desc{font-size:15.5px;max-width:640px}
+  .banda{background:var(--band);box-shadow:0 0 0 100vmax var(--band);padding-top:44px;margin-top:20px}
+  .banda .card{background:var(--card)}
+  /* targetes: vora fina, ombra suau, cantons amples */
+  .card,.stat,.contact{box-shadow:var(--shadow);border-color:transparent}
+  .card{padding:22px 22px 20px;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{border-color:transparent;transform:translateY(-3px);
+    box-shadow:0 2px 4px rgba(37,33,30,.06),0 18px 40px rgba(37,33,30,.11)}
+  .card h3{font-size:20.5px}
+  .card p{font-size:14.5px}
+  .card .mini{width:calc(100% + 44px);margin:-22px -22px 8px}
+  .card.info{border-left:3px solid var(--marker)}
+  .card.info .idx{color:var(--line);font-style:italic;font-weight:500}
+  .card .tag,.far .tag,.nota .tag{color:var(--terra)}
+  .featured{border:0;box-shadow:var(--shadow)}
+  .far{border-color:transparent}
+  .photo,.photo-wide{border:0;box-shadow:var(--shadow)}
+  .passos > div,.filosofia{border-top-width:1px}
+  .passos .p,.linia .n{color:var(--terra)}
+  /* bandes fosques */
+  .xifres,.consult{color:var(--paper)}
+  .xifres{padding:46px 0 42px}
+  .xifres-grid b{font-weight:600}
+  .xifres-grid span,.consult p{color:#CFC6B8}
+  .form input,.form textarea{border-radius:12px}
+  footer{margin-top:44px}
+  /* tres portes de la portada: cada visitant, al seu lloc */
+  .portes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:700px}
+  .porta{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 14px;
+    text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:7px;
+    transition:transform .2s ease,box-shadow .2s ease}
+  .porta:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(37,33,30,.06),0 18px 40px rgba(37,33,30,.11)}
+  .porta .et{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--terra)}
+  .porta b{font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.22;font-variation-settings:"SOFT" 100}
+  .porta .fl{margin-top:auto;color:var(--blue);font-size:18px;line-height:1}
+  @media (max-width:680px){
+    .portes{grid-template-columns:1fr}
+    .porta{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:3px}
+    .porta .et{grid-column:1}.porta b{grid-column:1}.porta .fl{grid-column:2;grid-row:1 / span 2;margin:0}
+  }
+  .nav-links a{padding:6px 12px;font-size:13.5px}
+  /* veus de participants */
+  .veus-t{font-family:var(--serif);font-weight:600;font-size:23px;margin:14px 0 10px}
+  .veus-xifres{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin:16px 0 10px}
+  .veus-xifres div{border-left:3px solid var(--marker);padding-left:16px}
+  .veus-xifres b{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1;letter-spacing:-.02em;display:block;font-variation-settings:"SOFT" 100}
+  .veus-xifres small{font-size:20px;color:var(--muted);font-weight:500;margin-left:2px}
+  .veus-xifres span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--muted);display:block;margin-top:9px;line-height:1.55}
+  .veus-nota{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+  .veus{columns:3 270px;column-gap:14px;padding-bottom:22px}
+  .veu{break-inside:avoid;margin:0 0 14px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);
+    padding:16px 18px 14px;border-left:3px solid var(--marker);display:flex;flex-direction:column;gap:9px}
+  .veu blockquote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;line-height:1.45;color:var(--ink)}
+  .veu figcaption{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--muted)}
+  #mes-veus{display:none;margin:-6px 0 28px}
+  @media (max-width:680px){
+    .veus:not(.open) .veu:nth-child(n+7){display:none}
+    .veus:not(.open)+#mes-veus{display:inline-block}
+  }
+  /* retrat de la portada */
+  .hero .hero-grid{grid-template-columns:1fr 300px;gap:44px}
+  .retrat{position:relative;width:280px;aspect-ratio:4/5}
+  .retrat::before{content:"";position:absolute;inset:16px -14px -14px 16px;background:var(--marker);border-radius:28px;transform:rotate(3deg)}
+  .retrat img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
+  @media (max-width:760px){
+    .hero .hero-grid{grid-template-columns:1fr;gap:22px}
+    .hero-art{display:block;order:-1;justify-self:start}
+    .retrat{width:104px;aspect-ratio:1}
+    .retrat::before{inset:6px -6px -6px 6px;border-radius:50%}
+    .retrat img{border-radius:50%}
+    .hero{padding-top:36px}
+  }
+  /* ferramentes: filtres i cercador */
+  [hidden]{display:none!important}
+  .filtres{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px}
+  .xip{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;
+    transition:background .15s ease,color .15s ease}
+  .xip:hover{border-color:var(--ink)}
+  .xip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .cerca{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:8px 16px;min-width:220px;margin-left:auto}
+  .cerca:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+  .buit{color:var(--muted);padding:6px 0 30px}
+  #mes-eines{margin:-8px 0 26px}
+  #nota-debat{margin:0 0 30px}
+  @media (max-width:680px){
+    .filtres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+    .filtres::-webkit-scrollbar{display:none}
+    .xip{white-space:nowrap;flex:0 0 auto}
+    .cerca{order:-1;flex:0 0 100%;min-width:0;margin:0}
+    .filtres{flex-wrap:wrap}
+    .filtres .xip{font-size:13px;padding:7px 12px}
+  }
 </style>
 
 <!-- Previsualitzacio en xarxes i missatgeria -->
@@ -384,9 +543,13 @@
 <meta name="twitter:title" content="Sandra Fortanet · Llengua, lectura i IA per a l'aula">
 <meta name="twitter:description" content="Formadora de professorat en IA educativa i did&agrave;ctica de les lleng&uuml;es. Ferramentes obertes per a l'aula.">
 <meta name="twitter:image" content="https://sandrafortanet.netlify.app/og.png">
+<meta name="theme-color" content="#F8F3EA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://sandrafortanet.netlify.app/">
+<link rel="alternate" hreflang="ca" href="https://sandrafortanet.netlify.app/">
+<link rel="alternate" hreflang="es" href="https://sandrafortanet.netlify.app/es/">
+<link rel="alternate" hreflang="x-default" href="https://sandrafortanet.netlify.app/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -410,28 +573,26 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#sobre-mi" data-i18n="skip">Ves al contingut</a>
 
 <div class="navbar">
 <div class="wrap">
   <nav class="nav" aria-label="Principal">
     <!-- EDITA'M: el teu nom o marca curta -->
-    <a class="brand" href="#">SANDRA FORTANET</a>
+    <a class="brand" href="#" aria-label="Sandra Fortanet, inici">
+      <svg class="mono" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#25211E"/><rect x="52" y="168" width="152" height="30" rx="15" fill="#FFE45C" transform="rotate(-3 128 183)"/><g transform="translate(65.5 170)"><path d="M33.983841552734376 1.4868187255859375Q29.322783935546873 1.4868187255859375 26.1544580078125 0.5250906372070313Q22.986132080078125 -0.43663745117187497 21.009635681152343 -1.3688655395507812Q19.03313928222656 -2.301093627929687 17.912168090820312 -2.301093627929687Q16.968189697265625 -2.301093627929687 16.407718505859375 -1.7346806640624997Q15.847247314453124 -1.1682677001953123 15.404776123046874 -0.4543511352539062Q14.962304931640624 0.25956542968749996 14.32512725830078 0.8259783935546874Q13.687949584960936 1.392391357421875 12.602355346679687 1.392391357421875Q10.903195678710937 1.392391357421875 9.912014404296874 0.33631512451171874Q8.920833129882812 -0.7197611083984374 8.460644653320312 -2.973500610351562L4.944210083007812 -19.045152465820312Q4.602014404296875 -20.756116455078125 5.315894958496093 -22.054087646484376Q6.029775512695312 -23.352058837890624 7.752529418945312 -23.80044299316406Q9.498884765625 -24.237030029296875 10.637555236816407 -23.61164227294922Q11.776225708007813 -22.986254516601562 12.967986816406249 -20.82690637207031Q15.174566650390624 -16.05966748046875 18.047870971679686 -12.96213507080078Q20.921175292968748 -9.864602661132812 24.661805541992187 -8.354182495117186Q28.402435791015623 -6.843762329101562 33.02809484863281 -6.843762329101562Q38.479761108398435 -6.843762329101562 41.94311584472656 -9.752512023925782Q45.406470581054684 -12.66126171875 45.43007202148437 -17.53475390625Q45.45367346191406 -20.732601440429686 44.073061218261714 -23.369945373535153Q42.69244897460937 -26.007289306640622 38.52702520751953 -28.54432891845703Q34.36160144042969 -31.081368530273437 26.07797119140625 -33.96060021972656Q17.7118115234375 -36.82800598144531 12.785325927734375 -40.59220526123046Q7.858840332031249 -44.35640454101562 5.699441772460937 -49.20619085693359Q3.540043212890625 -54.05597717285156 3.540043212890625 -60.097549804687496Q3.540043212890625 -66.96510803222655 6.708325927734375 -72.34587634277344Q9.876608642578125 -77.7266446533203 15.640869750976563 -80.83592736816405Q21.405130859375 -83.94521008300781 29.07506604003906 -83.94521008300781Q33.94848620605469 -83.9688115234375 37.163993408203126 -82.93630072021483Q40.37950061035156 -81.90378991699218 42.491689086914064 -80.87127911376953Q44.60387756347656 -79.83876831054687 45.98444299316406 -79.83876831054687Q47.28241418457031 -79.83876831054687 47.79568969726562 -80.86537335205077Q48.30896520996094 -81.89197839355468 48.96974432373047 -82.9185834350586Q49.630523437499996 -83.94518847656249 51.32970471191406 -83.94518847656249Q53.0524658203125 -83.94518847656249 53.996440612792966 -82.75932232666014Q54.940415405273434 -81.5734561767578 55.88438659667968 -78.41115124511718L60.805002441406245 -61.97369506835937Q61.45398803710937 -59.83794836425781 60.92300244140625 -58.463281494140624Q60.392016845703125 -57.088614624023435 58.480473022460934 -56.46323046875Q56.66332775878906 -55.87324487304687 55.29455944824218 -56.58122686767578Q53.92579113769531 -57.28920886230468 53.017218505859375 -59.18896276855468Q50.70443579101562 -64.84118725585937 47.294243713378904 -68.44610382080077Q43.88405163574218 -72.05102038574218 39.72453723144531 -73.76202758789063Q35.56502282714843 -75.47303479003907 30.915776733398435 -75.47303479003907Q25.5230888671875 -75.47303479003907 22.17182116699219 -72.31057501220704Q18.820553466796873 -69.148115234375 18.820553466796873 -64.18021008300781Q18.820553466796873 -60.98235534667968 20.236564270019528 -58.28600421142578Q21.652575073242186 -55.58965307617187 25.865176513671873 -52.92871850585937Q30.07777795410156 -50.26778393554687 38.45574914550781 -47.08178393554687Q46.84556066894531 -43.86036376953125 51.71306787109375 -40.166965209960935Q56.58057507324219 -36.47356665039062 58.63377795410156 -31.92467889404297Q60.686980834960934 -27.375791137695312 60.66337939453125 -21.42860266113281Q60.66337939453125 -14.89144299316406 57.406607482910154 -9.693584045410155Q54.14983557128906 -4.4957250976562495 48.1731939086914 -1.504453186035156Q42.196552246093745 1.4868187255859375 33.983841552734376 1.4868187255859375Z M107.5865654296875 -82.6Q109.62790637207031 -82.6 111.04387036132812 -83.16049999999998Q112.45983435058594 -83.72099999999999 113.73420770263672 -84.252Q115.0085810546875 -84.783 116.40095080566405 -84.783Q118.79627734375 -84.783 119.9939442138672 -83.4260396118164Q121.19161108398437 -82.06907922363281 122.00578515625 -79.16636853027343L125.80538659667968 -64.29833251953124Q126.31277795410156 -62.44576708984375 125.37470532226563 -61.18319805908203Q124.43663269042969 -59.920629028320306 122.71387878417968 -59.59023767089843Q121.33331335449219 -59.3660419921875 120.017646484375 -60.00323406982422Q118.70197961425781 -60.640426147460936 117.8406026611328 -62.752578613281244Q116.07061706542969 -67.86198437499999 114.42453002929688 -70.40489373779296Q112.77844299316406 -72.94780310058593 110.7606602783203 -73.80920886230467Q108.74287756347655 -74.67061462402343 105.80470349121094 -74.67061462402343H90.84192321777344V-13.498921997070312Q90.84192321777344 -11.575537841796875 91.50862609863282 -10.548943603515625Q92.17532897949218 -9.522349365234374 93.65032177734375 -9.085762329101563L98.32319091796876 -8.059182495117186Q99.83356787109375 -7.6107983398437495 100.57695922851562 -6.678620666503906Q101.32035058593749 -5.746442993164062 101.32035058593749 -3.964689086914062Q101.32035058593749 -2.0649423828124998 100.1875786743164 -1.0324711914062499Q99.0548067626953 0.0 96.84826293945312 0.0H69.88551501464843Q67.73797119140625 0.0 66.5875 -1.0324711914062499Q65.43702880859375 -2.0649423828124998 65.43702880859375 -3.964689086914062Q65.43702880859375 -6.997218505859375 68.41058703613281 -8.271573852539062L71.3370576171875 -9.085762329101563Q72.89465185546875 -9.722943603515624 73.53185473632813 -10.720037841796874Q74.1690576171875 -11.717132080078125 74.1690576171875 -13.498921997070312V-69.10107800292968Q74.1690576171875 -70.88286791992188 73.53185473632813 -71.87996215820313Q72.89465185546875 -72.87705639648438 71.3370576171875 -73.51423767089844L68.41058703613281 -74.32842614746093Q65.43702880859375 -75.60278149414061 65.43702880859375 -78.63531091308593Q65.43702880859375 -80.55865905761718 66.5875 -81.57932952880859Q67.73797119140625 -82.6 69.88551501464843 -82.6ZM83.21931335449219 -42.60970349121094H103.94028332519531Q106.45367468261719 -42.60970349121094 107.39176531982422 -43.783812133789056Q108.32985595703124 -44.95792077636718 108.68381274414062 -48.07312365722656Q109.04958825683593 -49.81949340820312 109.95226232910156 -50.70448620605468Q110.85493640136718 -51.58947900390625 112.2472989501953 -51.63668188476562Q115.07923413085938 -51.75468908691406 115.7872197265625 -48.356355346679685L119.40982836914063 -32.52076110839844Q119.87001684570312 -30.420412963867186 119.3744298095703 -29.116543212890626Q118.8788427734375 -27.812673461914063 117.32128454589844 -27.31708642578125Q115.98791479492186 -26.91589794921875 114.70765008544922 -27.482292907714843Q113.42738537597657 -28.048687866210937 112.60140698242188 -29.47646337890625Q111.63381994628907 -31.458876342773436 110.7193271484375 -32.60348858642578Q109.80483435058593 -33.74810083007812 108.50094659423829 -34.21420947265625Q107.19705883789062 -34.68031811523437 105.01408764648437 -34.68031811523437H83.21931335449219Z" fill="#FFFDF9"/></g></svg>
+      <span class="nom">Sandra Fortanet</span></a>
     <div class="nav-right">
       <div class="nav-links">
-        <a href="#sobre-mi" data-i18n="nav_sobremi">SOBRE MI</a>
+        <a href="#ferramentes" data-i18n="nav_eines">FERRAMENTES</a>
         <a href="#formacio" data-i18n="nav_formacions">FORMACIONS</a>
         <a href="#consultoria" data-i18n="nav_centres">CENTRES</a>
-        <a href="#trajectoria" data-i18n="nav_trajectoria">TRAJECTÒRIA</a>
-        <a href="#prompts" data-i18n="nav_prompts">PROMPTS</a>
-        <a href="#debat" data-i18n="nav_debat">DEBAT</a>
-        <a href="#ferramentes" data-i18n="nav_laboratori">LABORATORI</a>
-        <a href="#avaluacio" data-i18n="nav_avaluacio">AVALUACIÓ</a>
-        <a href="#recerca" data-i18n="nav_recerca">RECERCA</a>
+        <a href="#sobre-mi" data-i18n="nav_sobremi">SOBRE MI</a>
         <a href="#contacte" data-i18n="nav_contacte">CONTACTE</a>
       </div>
       <div class="langsw" role="group" aria-label="Idioma / Idioma">
-        <button type="button" data-lang="ca" class="on" onclick="setLang('ca')">VAL</button>
-        <button type="button" data-lang="es" onclick="setLang('es')">CAST</button>
+        <button type="button" data-lang="ca" class="on" onclick="location.href='/'">VAL</button>
+        <button type="button" data-lang="es" onclick="location.href='/es/'">CAST</button>
       </div>
     </div>
   </nav>
@@ -444,10 +605,11 @@
       <div>
         <h1 data-i18n="hero_h1">Hola, soc <span class="hl">Sandra Fortanet</span></h1>
         <p class="claim" data-i18n="hero_claim">Forme professorat en <span class="hl">intel·ligència artificial educativa</span> i en didàctica de les llengües, i cree ferramentes obertes per a l'aula.</p>
-        <div class="cta">
-          <a class="btn" href="#contacte" data-i18n="hero_cta1">VOLS UNA FORMACIÓ AL TEU CENTRE?</a>
-          <a class="btn ghost" href="#ferramentes" data-i18n="hero_cta2">MIRA LES FERRAMENTES</a>
-        </div>
+        <nav class="portes" aria-label="Accessos ràpids">
+          <a class="porta" href="#ferramentes"><span class="et" data-i18n="porta1_e">PER A DOCENTS</span><b data-i18n="porta1_t">Busque ferramentes per a l'aula</b><span class="fl" aria-hidden="true">→</span></a>
+          <a class="porta" href="#formacio"><span class="et" data-i18n="porta2_e">PER A CENTRES</span><b data-i18n="porta2_t">Vull una formació per al meu centre</b><span class="fl" aria-hidden="true">→</span></a>
+          <a class="porta" href="/prompts-aula"><span class="et" data-i18n="porta3_e">PARTICIPANTS</span><b data-i18n="porta3_t">Vinc d'una formació teua</b><span class="fl" aria-hidden="true">→</span></a>
+        </nav>
         <p data-i18n="hero_bio">Soc professora d'Educació Secundària Obligatòria, especialitzada en l'ensenyament de la llengua i la literatura, tant en valencià com en castellà. Entenc l'educació com una oportunitat per a despertar la curiositat, desenvolupar el pensament crític i ajudar cada alumne a descobrir la seua pròpia veu.</p>
         <div class="roles">
           <span class="role" data-i18n="hero_role1">PROFESSORA D'ESO</span>
@@ -455,28 +617,8 @@
           <span class="role" data-i18n="hero_role3">VALENCIÀ NORMATIU AVL</span>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg width="300" height="270" viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg" role="img">
-          <title>Full d'aula amb línies de text subratllades amb marcador i un bolígraf blau</title>
-          <rect x="26" y="18" width="216" height="234" rx="10" fill="#FFFFFF" stroke="#DEDCD4"/>
-          <rect x="50" y="46" width="120" height="12" rx="6" fill="#1E2126" opacity="0.85"/>
-          <rect x="50" y="78" width="168" height="9" rx="4.5" fill="#C9C7BE"/>
-          <rect x="50" y="98" width="150" height="9" rx="4.5" fill="#C9C7BE"/>
-          <rect x="46" y="116" width="130" height="15" rx="4" fill="#FFE45C"/>
-          <rect x="50" y="119" width="122" height="9" rx="4.5" fill="#8A8880"/>
-          <rect x="50" y="140" width="168" height="9" rx="4.5" fill="#C9C7BE"/>
-          <rect x="50" y="160" width="96" height="9" rx="4.5" fill="#C9C7BE"/>
-          <rect x="46" y="178" width="158" height="15" rx="4" fill="#FFE45C"/>
-          <rect x="50" y="181" width="150" height="9" rx="4.5" fill="#8A8880"/>
-          <rect x="50" y="202" width="140" height="9" rx="4.5" fill="#C9C7BE"/>
-          <circle cx="196" cy="164" r="22" fill="none" stroke="#C6392C" stroke-width="3" transform="rotate(-8 196 164)"/>
-          <g transform="rotate(32 236 148)">
-            <rect x="228" y="70" width="16" height="130" rx="7" fill="#2743C7"/>
-            <rect x="228" y="188" width="16" height="16" fill="#1D33A0"/>
-            <path d="M228 204 L244 204 L236 226 Z" fill="#1D33A0"/>
-            <circle cx="236" cy="222" r="2.6" fill="#1E2126"/>
-          </g>
-        </svg>
+      <div class="hero-art">
+        <div class="retrat"><img src="sandra.jpg" alt="Sandra Fortanet" width="900" height="1126" decoding="async" fetchpriority="high"></div>
       </div>
     </div>
   </div>
@@ -500,24 +642,198 @@
 </div>
 
 <main class="wrap">
-  <section id="sobre-mi">
-    <div class="sec-head"><span class="sec-num">01</span><h2 data-i18n="s01_h2">Sobre mi</h2></div>
-    <div class="about-grid">
-      <div class="photo">
-        <!-- FOTO: posa un fitxer anomenat sandra.jpg en la mateixa carpeta i apareixerà ací automàticament -->
-        <img src="sandra.jpg" alt="Sandra Fortanet, professora i formadora" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="photo-fallback" style="display:none">S</div>
-      </div>
-    <div class="about">
-      <p data-i18n="about_p1">Al llarg de la meua trajectòria professional he combinat la meua passió per les llengües amb un ferm compromís amb la innovació educativa. Dissenye situacions d'aprenentatge creatives, projectes interdisciplinaris i experiències que situen l'alumnat en el centre del procés educatiu, fent-lo protagonista del seu aprenentatge.</p>
-      <p data-i18n="about_p2">M'apassiona especialment la didàctica de l'oratòria i el debat acadèmic, ja que estic convençuda que aprendre a expressar-se, argumentar i escoltar és essencial per a formar ciutadans crítics, reflexius i compromesos amb la societat.</p>
-      <p data-i18n="about_p3">A més, soc formadora de professorat en l'àmbit de la intel·ligència artificial aplicada a l'educació. Investigue i compartisc maneres d'integrar la tecnologia de manera ètica, creativa i significativa per a enriquir els processos d'ensenyament i aprenentatge.</p>
-      <p data-i18n="about_p4">Aquest espai naix amb la voluntat de compartir recursos, idees i experiències que inspiren altres docents i que demostren que és possible construir una educació innovadora, humana i transformadora. Perquè educar no és només transmetre coneixements: és <span class="hl">acompanyar, inspirar i ajudar a créixer</span>.</p>
-    </div>
-    </div>
-  </section>
 
-  <section id="formacio">
+  <section id="ferramentes">
+    <span id="prompts"></span><span id="debat"></span><span id="avaluacio"></span><span id="pindoles"></span>
+    <div class="sec-head"><span class="sec-num">01</span><h2 data-i18n="eines_h2">Ferramentes per a l'aula</h2></div>
+    <p class="sec-desc" data-desc="totes" data-i18n="eines_desc">Tot el que he fet per a l'aula, en un sol lloc. Filtra per tema o busca pel nom.</p>
+    <p class="sec-desc" data-desc="prompts" hidden data-i18n="s05_desc">Biblioteques de prompts pensades perquè crear material didàctic amb IA coste minuts i tinga criteri pedagògic.</p>
+    <p class="sec-desc" data-desc="lab" hidden data-i18n="s07_desc">Aplicacions que he fet amb IA per a l'aula de llengua. Totes són obertes, funcionen des del navegador i no recullen dades de l'alumnat.</p>
+    <p class="sec-desc" data-desc="aval" hidden data-i18n="sav_desc">Ferramentes per a dissenyar instruments d'avaluació, fer retroalimentació i seguir el progrés. La IA prepara; el docent revisa i decidix. Cap d'elles envia dades de l'alumnat.</p>
+    <p class="sec-desc" data-desc="pindoles" hidden>Tutorials, la majoria de dos o tres minuts, per a aprendre a usar una eina d'IA pas a pas i amb un exemple d'aula. Són tutorials no oficials, fets amb captures reals i amb la meua veu.</p>
+    <div class="filtres" role="group" aria-label="Filtra les ferramentes">
+      <button type="button" class="xip on" data-f="totes" aria-pressed="true" data-i18n="f_totes">Totes</button>
+      <button type="button" class="xip" data-f="prompts" aria-pressed="false" data-i18n="f_prompts">Prompts i recursos</button>
+      <button type="button" class="xip" data-f="debat" aria-pressed="false" data-i18n="f_debat">Debat i oratòria</button>
+      <button type="button" class="xip" data-f="lab" aria-pressed="false" data-i18n="f_lab">Laboratori d'IA</button>
+      <button type="button" class="xip" data-f="pindoles" aria-pressed="false" data-i18n="f_pind">Píndoles d'IA</button>
+      <button type="button" class="xip" data-f="aval" aria-pressed="false" data-i18n="f_aval">Avaluació</button>
+      <input type="search" id="cerca-eines" class="cerca" placeholder="Busca una ferramenta…" aria-label="Busca una ferramenta" autocomplete="off">
+    </div>
+    <div class="grid nofold" id="grid-eines">
+      <article data-cat="prompts" class="card">
+        <img class="mini" src="img/prompts-lectura.jpg" alt="Captura de Prompts de Lectura: índex de generadors i prompt generat" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="pl_tag">Comprensió lectora</span>
+        <h3 data-i18n="pl_h3">Prompts de Lectura<span class="new">NOU</span></h3>
+        <p data-i18n="pl_p">Huit generadors basats en la ciència de la lectura, de la descodificació a l'avaluació estil PISA. Bilingüe valencià/castellà.</p>
+        <a class='go' href='/prompts-lectura' data-i18n="pl_go">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="prompts" class="card">
+        <img class="mini" src="img/prompts-aula.jpg" alt="Captura de Prompts d'Aula: apartats de la biblioteca i generador de prompts" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="pa_tag">Biblioteca general · Accés amb codi</span>
+        <h3>Prompts d'Aula</h3>
+        <p data-i18n="pa_p">Biblioteca bilingüe amb generador integrat: programació LOMLOE, materials, DUA, rúbriques, retroacció i tutoria.</p>
+        <a class="go" href="/prompts-aula" data-i18n="pa_go">ACCÉS PER A PARTICIPANTS DE LES FORMACIONS →</a>
+      </article>
+      <article data-cat="prompts" class="card">
+        <img class="mini" src="img/bruixola.jpg" alt="Captura de La Brúixola IA: fitxes de ferramentes amb els avisos en groc" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="br_tag">Directori de ferramentes</span>
+        <h3>La Brúixola IA</h3>
+        <p data-i18n="br_p">Directori curat de ferramentes d'IA per a l'aula. Cada fitxa porta un avís quan la ferramenta canvia de nom, de condicions o deixa de rebre manteniment.</p>
+        <a class="go" href="/bruixola" data-i18n="br_go">OBRI EL DIRECTORI →</a>
+      </article>
+      <article data-cat="lab prompts" class="card">
+        <img class="mini" src="img/generador-fitxes.jpg" alt="Captura del Generador de fitxes gamificades: temàtiques, activitats i prompt generat" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="gf_tag">Material d'aula · Fitxes</span>
+        <h3 data-i18n="gf_h3">Generador de fitxes<span class="new">NOU</span></h3>
+        <p data-i18n="gf_p">Crea prompts per a fitxes per a imprimir i colorejar amb temàtiques que motiven l'alumnat (arcade, espai, dinosaures…), adaptacions d'accessibilitat i en diverses llengües.</p>
+        <a class="go" href="https://sanforbel.github.io/generador-fitxes/" target="_blank" rel="noopener" data-i18n="gf_go">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="prompts" class="card">
+        <img class="mini" src="img/skills-docents.jpg" alt="Captura de Skills per a docents: les skills amb el botó de descàrrega" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="sk_tag">Skills d'IA · D'Infantil a FP</span>
+        <h3 data-i18n="sk_h3">Skills per a docents<span class="new">NOU</span></h3>
+        <p data-i18n="sk_p">Nou skills per a Claude, ChatGPT, Gemini i Copilot, fetes sobre la normativa valenciana vigent: programacions, situacions d'aprenentatge, DUA, materials en tres nivells, rúbriques, instruments d'avaluació, retroacció, jocs i comunicació amb les famílies.</p>
+        <a class="go" href="/skills-docents" data-i18n="sk_go">DESCARREGA LES SKILLS →</a>
+      </article>
+      <article class="card" data-cat="debat">
+        <span class="tag" data-i18n="feat_tag">RECURS PROPI · EXPRESSIÓ ORAL</span>
+        <h3 data-i18n="feat_h3">Portal de Debat i Oratòria</h3>
+        <p data-i18n="feat_p">Recursos, activitats i materials per a treballar el debat acadèmic, l'argumentació i l'expressió oral a Secundària: perquè aprendre a expressar-se, argumentar i escoltar forma ciutadans crítics i reflexius.</p>
+        <a class="go" href="https://sites.google.com/fundacionflors.es/debat-i-oratoria/p%C3%A0gina-principal" target="_blank" rel="noopener" data-i18n="feat_a">ENTRA AL PORTAL →</a>
+      </article>
+      <article data-cat="debat" class="card">
+        <img class="mini" src="img/entrenador-debat.jpg" alt="Captura de l'Entrenador de Debat: full de temporada amb l'ordre del dia, l'assistència i la credencial" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="ed_tag">Entrenament · Expressió oral</span>
+        <h3>Entrenador de Debat</h3>
+        <p data-i18n="ed_p">Una temporada d'entrenament de debat per a ESO i Batxillerat: jornades d'argumentació i fal·làcies, una moció diària amb papereta del jurat, sala de debat amb cronòmetre i micròfon, i panell docent. En valencià, castellà, anglés i francés.</p>
+        <a class="go" href="https://sanforbel.github.io/ENTRENADORDEBATE/" target="_blank" rel="noopener" data-i18n="ed_go">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="debat" class="card">
+        <img class="mini" src="img/simulador-debat.jpg" alt="Captura del Simulador de debat: rellotge del torn de refutació, ordre dels torns i comptador d'interpel·lacions" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="sd_tag">Lliga de Debat · Xarxa Vives</span>
+        <h3>Simulador de debat<span class="new">NOU</span></h3>
+        <p data-i18n="sd_p">Per a preparar la Lliga de Debat de Secundària i Batxillerat amb el format de 2027 i el tema «La IA perjudica l'aprenentatge?»: punts de partida per a les dos postures, pràctica de cada torn amb interpel·lacions simulades, rellotge del debat complet i fitxa del jurat amb els criteris oficials.</p>
+        <a class="go" href="/simulador-debat/" target="_blank" rel="noopener" data-i18n="sd_go">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="lab" class="card">
+        <img class="mini" src="img/daus-histories.jpg" alt="Captura de Daus d'històries: quatre daus amb espai, temps, acció i personatge, i el botó per a llançar-los" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="dh_tag">Expressió oral · Llengües</span>
+        <h3>Daus d'històries<span class="new">NOU</span></h3>
+        <p data-i18n="dh_p">Daus per a inventar i contar històries en veu alta, amb l'esquelet de la història, reptes, temporitzador i gravació per a escoltar-se. En valencià, castellà, anglés i francés. Les gravacions no ixen del dispositiu.</p>
+        <a class="go" href="/daus-histories/" target="_blank" rel="noopener" data-i18n="dh_go">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="lab" class="card">
+        <img class="mini" src="img/paraules-institut.jpg" alt="Captura de Paraules de l'institut: graella d'il·lustracions de l'institut amb la paraula en valencià i en castellà" loading="lazy" width="880" height="466">
+        <span class="tag">Vocabulari · Aula d'acollida · ESO</span>
+        <h3>Paraules de l'institut<span class="new">NOU</span></h3>
+        <p>App per a repassar a casa les 31 paraules dels primers dies a l'institut, en valencià i en castellà, amb veu gravada. L'alumnat escolta i repetix, tria la imatge que sent i juga a un Ull viu digital. Acompanya els jocs de taula imprimibles del mateix vocabulari.</p>
+        <a class="go" href="/paraules-institut/" target="_blank" rel="noopener">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="lab" class="card">
+        <img class="mini" src="img/resso.jpg" alt="Captura de Ressò: text llegit en veu alta amb els errors marcats i les paraules correctes per minut" loading="lazy" width="880" height="466">
+        <span class="tag">Lectura en veu alta · Primària i ESO</span>
+        <h3>Ressò<span class="new">NOU</span></h3>
+        <p>Tutor de lectura en veu alta en valencià i castellà, inspirat en Amira Learning i cocreat amb Claude. Escolta l'alumnat, marca els errors, calcula les paraules correctes per minut, ofereix pràctica immediata i agrupa la classe per nivells. Per a reconéixer la veu, el navegador envia l'àudio a un servei extern.</p>
+        <a class="go" href="/resso/" target="_blank" rel="noopener">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="lab" class="card">
+        <img class="mini" src="img/tria-i-temps.jpg" alt="Captura de Tria i Temps: el número triat a l'atzar i el cronòmetre" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="tt_tag">Gestió d'aula · Oralitat</span>
+        <h3>Tria i Temps</h3>
+        <p data-i18n="tt_p">Tria alumnat a l'atzar sense repetir i controla el temps de les intervencions orals amb un cronòmetre que avisa amb color. Va projectada, sense connexió i sense guardar cap dada.</p>
+        <a class="go" href="https://sanforbel.github.io/tria-i-temps/" target="_blank" rel="noopener" data-i18n="tt_go">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="lab" class="card">
+        <img class="mini" src="img/subordinades.jpg" alt="Captura de la Guía Interactiva de Oraciones Subordinadas: pestanyes i exercicis de pràctica" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="os_tag">Sintaxi · Castellà · 4t d'ESO</span>
+        <h3>Oraciones Subordinadas</h3>
+        <p data-i18n="os_p">Guia interactiva de subordinades substantives, adjectives i adverbials, amb exercicis de pràctica, joc i glossari. En castellà.</p>
+        <a class="go" href="https://sanforbel.github.io/SUBORDINADAS1/" target="_blank" rel="noopener" data-i18n="os_go">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="pindoles" class="card">
+        <div style="aspect-ratio:16/9;margin-bottom:14px;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/J7rdnxh2RXk" title="Prepara materials amb Brisk" style="width:100%;height:100%;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <span class="tag">Píndola · Brisk</span>
+        <h3>Prepara materials amb Brisk<span class="new">NOU</span></h3>
+        <p>Brisk és una extensió d'IA que convertix un vídeo, una web o un PDF en activitats, comentaris i recursos. Com obrir el panell, crear, usar el xat, Brisk Next i la biblioteca, i què passa amb les dades de l'alumnat.</p>
+        <a class="go" href="https://youtu.be/J7rdnxh2RXk" target="_blank" rel="noopener">MIRA-HO A YOUTUBE →</a>
+      </article>
+      <article data-cat="pindoles" class="card">
+        <div style="aspect-ratio:16/9;margin-bottom:14px;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/aR-mwUXFkZo" title="Claude en el aula de lenguas" style="width:100%;height:100%;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <span class="tag">Tutorial · Claude</span>
+        <h3>Claude en el aula de lenguas<span class="new">NOU</span></h3>
+        <p>Tutorial més llarg, d'onze minuts i en castellà, sobre Claude aplicat a la classe de llengua: com demanar bé, treballar amb fitxers, crear documents, presentacions i jocs, i usar projectes, memòria, skills i connectors amb responsabilitat.</p>
+        <a class="go" href="https://youtu.be/aR-mwUXFkZo" target="_blank" rel="noopener">MIRA-HO A YOUTUBE →</a>
+      </article>
+      <article data-cat="pindoles" class="card">
+        <div style="aspect-ratio:16/9;margin-bottom:14px;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/Wiq5TaIIjHo" title="Crea el teu primer joc amb Canva IA" style="width:100%;height:100%;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <span class="tag">Píndola · Canva IA</span>
+        <h3>Crea el teu primer joc amb Canva IA<span class="new">NOU</span></h3>
+        <p>Com obrir Canva IA 2.1, preparar una bona petició amb tres dades, demanar només els canvis i publicar el resultat. L'exemple és un joc interactiu per a una formació de professorat.</p>
+        <a class="go" href="https://youtu.be/Wiq5TaIIjHo" target="_blank" rel="noopener">MIRA-HO A YOUTUBE →</a>
+      </article>
+      <article data-cat="pindoles" class="card">
+        <div style="aspect-ratio:16/9;margin-bottom:14px;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/Rcnxb1qPWpk" title="Tutorial de Google Vids" style="width:100%;height:100%;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <span class="tag">Píndola · Google Vids</span>
+        <h3>Crea un vídeo amb Google Vids<span class="new">NOU</span></h3>
+        <p>Com crear un vídeo amb Google Vids, l'eina de vídeo amb IA de Google, pas a pas i amb un exemple per a l'aula de llengua.</p>
+        <a class="go" href="https://youtu.be/Rcnxb1qPWpk" target="_blank" rel="noopener">MIRA-HO A YOUTUBE →</a>
+      </article>
+      <article data-cat="aval" class="card">
+        <img class="mini" src="img/taller-avaluacio.jpg" alt="Captura del Taller d'avaluació: tria del curs, la tasca i l'instrument d'avaluació" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="ta_tag">Avaluació · Instruments i retroalimentació</span>
+        <h3>Taller d'avaluació<span class="new">NOU</span></h3>
+        <p data-i18n="ta_p">Crea amb la IA que ja uses rúbriques, escales, llistes de control, KPSI, diaris o tiquets d'eixida, amb les versions d'autoavaluació, coavaluació i diana. Després compon comentaris de retroalimentació per a cada alumne, identificat per número. Les dades de l'alumnat no ixen del navegador.</p>
+        <a class="go" href="/taller-avaluacio/" target="_blank" rel="noopener" data-i18n="ta_go">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="aval" class="card">
+        <img class="mini" src="img/skills-docents.jpg" alt="Captura de la pàgina Skills per a docents, on es descarrega la skill Taller d'avaluació" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="tas_tag">Skill d'IA · Claude, ChatGPT, Gemini i Copilot</span>
+        <h3>Skill «Taller d'avaluació»<span class="new">NOU</span></h3>
+        <p data-i18n="tas_p">El mateix que l'app, però en una conversa amb el teu assistent: crea l'instrument amb les versions d'autoavaluació i coavaluació, redacta els comentaris de cada alumne a partir dels nivells i l'exporta a l'app o a l'Avaluador de rúbriques.</p>
+        <a class="go" href="/skills-docents/taller-avaluacio.zip" download data-i18n="tas_go">DESCARREGA LA SKILL →</a>
+      </article>
+      <article data-cat="aval" class="card">
+        <img class="mini" src="img/avaluador-obert.jpg" alt="Captura de l'Avaluador de rúbriques: tria del tipus d'avaluació i identificació per número" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="av_tag">Avaluació · Rúbriques</span>
+        <h3>Avaluador de rúbriques</h3>
+        <p data-i18n="av_p">Autoavaluació, coavaluació i heteroavaluació amb l'alumnat identificat només per número. Calcula la nota ponderada i deixa descarregar els resultats. Les dades no ixen del navegador.</p>
+        <a class="go" href="/avaluador-rubriques/" data-i18n="av_go1">VERSIÓ COMPLETA · RÚBRICA, ALUMNAT I INFORMES →</a>
+        <a class="go" href="https://sanforbel.github.io/avaluador-rubriques/" target="_blank" rel="noopener" data-i18n="av_go2">VERSIÓ BREU · AVALUAR I DESCARREGAR →</a>
+      </article>
+      <article data-cat="aval" class="card">
+        <img class="mini" src="img/traca-ia.jpg" alt="Captura de Traça IA: declaració de l'ús de la IA per parts del treball, amb el nivell MIAE de cada part" loading="lazy" width="880" height="466">
+        <span class="tag" data-i18n="tr_tag">Avaluació · IA</span>
+        <h3>Traça IA<span class="new">NOU</span></h3>
+        <p data-i18n="tr_p">L'alumnat declara i documenta, part per part, com ha usat la IA en una tasca, d'acord amb el marc MIAE. El professorat hi prepara la consigna, contrasta les declaracions i practica amb casos frontera. Les dades no ixen del navegador.</p>
+        <a class="go" href="/traca-ia/" target="_blank" rel="noopener" data-i18n="tr_go">OBRI LA FERRAMENTA →</a>
+      </article>
+      <article data-cat="aval" class="card">
+        <span class="tag">Avaluació · Llengua Castellana</span>
+        <h3>Cuaderno Competencial<span class="new">NOU</span></h3>
+        <p>Quadern d'avaluació competencial per criteris per a Lengua Castellana de 2n d'ESO. Es marca el nivell assolit criteri a criteri i l'eina calcula la qualificació, mostra quines competències encara no tenen evidència i genera el pla de recuperació de cada alumne. Les dades no ixen del navegador.</p>
+        <a class="go" href="https://sanforbel.github.io/cuaderno-competencial/" target="_blank" rel="noopener">OBRI LA FERRAMENTA →</a>
+      </article>
+      <!--
+      <article class="card">
+        <span class="tag">Morfologia verbal · Castellà</span>
+        <h3>Conjugación Espacial</h3>
+        <p>Joc de conjugació verbal amb anàlisi morfològica, ambientació espacial i sistema de puntuació per a repassar jugant.</p>
+        <a class="go" href="ADRECA-DEL-JOC">OBRI LA FERRAMENTA →</a>
+      </article>
+      -->
+      <!-- Per a afegir una ferramenta nova, copia un bloc <article class="card"> sencer ací -->
+      <!-- Per a afegir una píndola nova, copia un bloc <article class="card"> sencer ací i canvia l'identificador del vídeo -->
+    </div>
+    <p class="buit" id="buit-eines" hidden data-i18n="eines_buit">No hi ha cap ferramenta amb eixe nom.</p>
+    <button type="button" class="btn ghost" id="mes-eines" hidden data-i18n="more">MOSTRA'N MÉS ↓</button>
+    <div class="nota" id="nota-debat" hidden>
+        <span class="tag" data-i18n="nota_tag">Formació en oratòria</span>
+        <p data-i18n="nota_p">Entrene alumnat en debat acadèmic i he sigut ponent en les Jornades d'Oratòria i Lliga de Debat del CEFIRE d'Alcoi. Si el teu centre vol muntar un equip de debat o preparar la Lliga, ho podem treballar junts.</p>
+        <a class="go" href="#contacte" data-i18n="nota_go">PARLEM-NE →</a>
+      </div>
+  </section>
+  <section id="formacio" class="banda">
     <div class="sec-head"><span class="sec-num">02</span><h2 data-i18n="s02_h2">Formacions</h2></div>
     <p class="sec-desc" data-i18n="s02_desc">Les meues principals línies de formació són:</p>
     <div class="grid">
@@ -555,9 +871,44 @@
     <div class="about" style="padding-bottom:26px;margin-top:-6px">
       <p data-i18n="f_close">Les meues formacions es caracteritzen per combinar fonamentació pedagògica, exemples reals i recursos pràctics que permeten al professorat transformar les seues aules de manera <span class="hl">creativa, inclusiva i significativa</span>.</p>
     </div>
+    <h3 class="veus-t" data-i18n="veus_h3">El que diuen els participants</h3>
+    <div class="veus-xifres">
+      <div><b>3,9<small>/4</small></b><span data-i18n="vx2">VALORACIÓ COM A PONENT · 213 DOCENTS · «INTELIGENCIA ARTIFICIAL EN EDUCACIÓN PRIMARIA» (CEFIRE, 2026)</span></div>
+      <div><b>98<small>%</small></b><span data-i18n="vx4">RECOMANARIA LA FORMACIÓ · 92 DE 94 DOCENTS DE FORMACIONS EN CENTRES (2024-2026)</span></div>
+      <div><b>9,5<small>/10</small></b><span data-i18n="vx1">VALORACIÓ GLOBAL DEL CURS · ELS MATEIXOS 213 DOCENTS DE PRIMÀRIA</span></div>
+      <div><b>9,7<small>/10</small></b><span data-i18n="vx3">VALORACIÓ DELS CONTINGUTS · 24 DOCENTS · «CONFÍA EN LA IA» (CEFIRE, 2025)</span></div>
+    </div>
+    <p class="veus-nota" data-i18n="veus_nota">Xifres de les enquestes anònimes de final de curs. Frases de les enquestes i dels missatges de comiat dels participants, sense noms.</p>
+    <div class="veus" id="veus">
+      <figure class="veu"><blockquote lang="es">«Es el mejor curso que he realizado desde que estoy en la docencia.»</blockquote><figcaption data-i18n="veus_qui26">DOCENT DE PRIMÀRIA · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«Ha mostrat coneixements sobre el tema, capacitat per a transmetre-la i empatia amb els alumnes. Ha fet les classes còmodes i profitoses.»</blockquote><figcaption data-i18n="veus_quic">DOCENT · FORMACIÓ EN CENTRE</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«Ara soc un poc més sabuda. He descobert eines que als meus alumnes els ajudarà en el seu aprenentatge.»</blockquote><figcaption data-i18n="veus_quix">DOCENT PARTICIPANT · XAT DE FINAL DE CURS · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Gracias a Sandra, se me ha despertado la curiosidad y estoy superando el miedo a trastear y a utilizar más lo que me puede ofrecer la IA […].»</blockquote><figcaption data-i18n="veus_qui26">DOCENT DE PRIMÀRIA · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«Sandra és molt professional, sap molt i és propera. M'agradaria que fera totes les formacions.»</blockquote><figcaption data-i18n="veus_qui26">DOCENT DE PRIMÀRIA · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Súper recomendable. He aprendido muchísimo y muy motivador. El mejor curso de CEFIRE que he hecho en mucho tiempo.»</blockquote><figcaption data-i18n="veus_quix">DOCENT PARTICIPANT · XAT DE FINAL DE CURS · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Sandra lo ha hecho genial. Sus explicaciones eran claras, útiles y muy atenta a todos.»</blockquote><figcaption data-i18n="veus_quic">DOCENT · FORMACIÓ EN CENTRE</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«Curs molt pràctic i útil, amb múltiples exemples i aplicacions explicats. […] La ponent, una comunicadora excel·lent.»</blockquote><figcaption data-i18n="veus_qui">DOCENT PARTICIPANT · CEFIRE, 2025</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«Vull donar l'enhorabona a Sandra. M'ha encantat la seua manera de transmetre i ensenyar-nos.»</blockquote><figcaption data-i18n="veus_qui26">DOCENT DE PRIMÀRIA · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«La cercanía de Sandra para hacer ameno un tema tan controvertido como la IA.»</blockquote><figcaption data-i18n="veus_qui">DOCENT PARTICIPANT · CEFIRE, 2025</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Gran trabajo y profesionalidad. Habéis transmitido ilusión y entusiasmo para seguir formándonos en IA. El potencial es increíble.»</blockquote><figcaption data-i18n="veus_quix">DOCENT PARTICIPANT · XAT DE FINAL DE CURS · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«La ponent, una passada. Molt professional, dona molts exemples, sempre prou pràctica.»</blockquote><figcaption data-i18n="veus_quic">DOCENT · FORMACIÓ EN CENTRE</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«Ha sigut un gran curs i he aprés moltes habilitats. Sandra amb molta empenta i passió […].»</blockquote><figcaption data-i18n="veus_quix">DOCENT PARTICIPANT · XAT DE FINAL DE CURS · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Formación útil y clara transmitida con pasión. He aprendido muchísimo.»</blockquote><figcaption data-i18n="veus_qui26">DOCENT DE PRIMÀRIA · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«La familiaritat amb què la formadora ens ha mostrat les eines. Açò ens mostra que tots podem iniciar-nos i treballar amb la IA.»</blockquote><figcaption data-i18n="veus_qui">DOCENT PARTICIPANT · CEFIRE, 2025</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Sandra ha sido muy cercana, práctica y profesional en todo momento. Nos ha dado feedback, ejemplos, acceso a tutoriales […]. Una pasada.»</blockquote><figcaption data-i18n="veus_qui26">DOCENT DE PRIMÀRIA · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«Per mi, ha estat una formadora de deu, atesa, amb recursos, continguts dinàmics…»</blockquote><figcaption data-i18n="veus_quic">DOCENT · FORMACIÓ EN CENTRE</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Muchas gracias por compartir vuestra profesionalidad con todos. He aprendido y me voy con mucha ilusión para seguir investigando.»</blockquote><figcaption data-i18n="veus_quix">DOCENT PARTICIPANT · XAT DE FINAL DE CURS · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«A medida que íbamos descubriendo cosas nuevas, intentaba incorporarlas en mi día a día en clase. De hecho, la última sesión que tuve con mis terceros fue para hacer un juego sobre sintaxis con WebSim.»</blockquote><figcaption data-i18n="veus_qui">DOCENT PARTICIPANT · CEFIRE, 2025</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Empecé el curso con muy pocas expectativas, pero al terminarlo me he llevado una grata sorpresa. Puedo decir que es de las mejores formaciones que he hecho en el CEFIRE.»</blockquote><figcaption data-i18n="veus_qui26">DOCENT DE PRIMÀRIA · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Me ha encantado el curso y he aprendido muchísimo. Enhorabuena.»</blockquote><figcaption data-i18n="veus_quix">DOCENT PARTICIPANT · XAT DE FINAL DE CURS · CEFIRE, 2026</figcaption></figure>
+      <figure class="veu"><blockquote lang="ca">«Ho ha fet tot molt bé i ens ha encantat, tant el contingut del curs com la forma d'impartir-lo.»</blockquote><figcaption data-i18n="veus_quic">DOCENT · FORMACIÓ EN CENTRE</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Ha sido una formadora cercana y amable a la vez que profesional.»</blockquote><figcaption data-i18n="veus_quic">DOCENT · FORMACIÓ EN CENTRE</figcaption></figure>
+      <figure class="veu"><blockquote lang="es">«Sandra es una profesional, sabe muchísimo y nos ha transmitido muchísimas cosas.»</blockquote><figcaption data-i18n="veus_qui">DOCENT PARTICIPANT · CEFIRE, 2025</figcaption></figure>
+    </div>
+    <button type="button" class="btn ghost" id="mes-veus" data-i18n="more" onclick="document.getElementById('veus').classList.add('open')">MOSTRA'N MÉS ↓</button>
   </section>
 
-  <section id="consultoria" class="banda">
+  <section id="consultoria">
     <div class="sec-head"><span class="sec-num">03</span><h2 data-i18n="s03_h2">Consultoria per a centres</h2></div>
     <p class="sec-desc" data-i18n="s03_desc">Si el teu centre vol passar de les proves soltes a un pla de veritat, açò és el que fem: diagnòstic, pla i acompanyament durant el curs.</p>
     <div class="consult">
@@ -579,9 +930,20 @@
       <p data-i18n="far_p">D'Ernesto he aprés bona part del que sé sobre intel·ligència artificial aplicada a l'educació, i amb ell acompanye els centres en la implantació. És el meu <span class="hl">far</span> en este camí: qui m'ha ensenyat que la innovació educativa només té sentit quan naix de la generositat i la col·laboració.</p>
     </div>
   </section>
+  <section id="sobre-mi" class="banda">
+    <div class="sec-head"><span class="sec-num">04</span><h2 data-i18n="s01_h2">Sobre mi</h2></div>
+    <div class="about-grid" style="grid-template-columns:1fr">
+    <div class="about">
+      <p data-i18n="about_p1">Al llarg de la meua trajectòria professional he combinat la meua passió per les llengües amb un ferm compromís amb la innovació educativa. Dissenye situacions d'aprenentatge creatives, projectes interdisciplinaris i experiències que situen l'alumnat en el centre del procés educatiu, fent-lo protagonista del seu aprenentatge.</p>
+      <p data-i18n="about_p2">M'apassiona especialment la didàctica de l'oratòria i el debat acadèmic, ja que estic convençuda que aprendre a expressar-se, argumentar i escoltar és essencial per a formar ciutadans crítics, reflexius i compromesos amb la societat.</p>
+      <p data-i18n="about_p3">A més, soc formadora de professorat en l'àmbit de la intel·ligència artificial aplicada a l'educació. Investigue i compartisc maneres d'integrar la tecnologia de manera ètica, creativa i significativa per a enriquir els processos d'ensenyament i aprenentatge.</p>
+      <p data-i18n="about_p4">Aquest espai naix amb la voluntat de compartir recursos, idees i experiències que inspiren altres docents i que demostren que és possible construir una educació innovadora, humana i transformadora. Perquè educar no és només transmetre coneixements: és <span class="hl">acompanyar, inspirar i ajudar a créixer</span>.</p>
+    </div>
+    </div>
+  </section>
 
   <section id="trajectoria">
-    <div class="sec-head"><span class="sec-num">04</span><h2 data-i18n="s04_h2">Formadora i ponent</h2></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2 data-i18n="s04_h2">Formadora i ponent</h2></div>
     <p class="sec-desc" data-i18n="s04_desc">Forme professorat en intel·ligència artificial educativa per al CEFIRE, universitats, patronals educatives i projectes europeus, sempre des de l'ús ètic, responsable i amb sentit pedagògic.</p>
     <div class="ponent-grid">
       <div class="txt">
@@ -590,7 +952,7 @@
       </div>
       <div class="photo-wide">
         <!-- FOTO DE PONÈNCIA: posa un fitxer anomenat ponencia.jpg en la mateixa carpeta i apareixerà ací -->
-        <img src="ponencia.jpg" alt="Sessió de formació en IA per a professorat impartida per Sandra Fortanet" onerror="this.parentElement.style.display='none'">
+        <img src="ponencia.jpg" alt="Sessió de formació en IA per a professorat impartida per Sandra Fortanet" width="863" height="458" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
       </div>
     </div>
     <div class="entitats">
@@ -615,220 +977,8 @@
     </div>
   </section>
 
-  <section id="prompts" class="banda">
-    <div class="sec-head"><span class="sec-num">05</span><h2 data-i18n="s05_h2">Prompts i recursos per al professorat</h2></div>
-    <p class="sec-desc" data-i18n="s05_desc">Biblioteques de prompts pensades perquè crear material didàctic amb IA coste minuts i tinga criteri pedagògic.</p>
-    <div class="grid">
-      <article class="card">
-        <img class="mini" src="img/prompts-lectura.jpg" alt="Captura de Prompts de Lectura: índex de generadors i prompt generat" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="pl_tag">Comprensió lectora</span>
-        <h3 data-i18n="pl_h3">Prompts de Lectura<span class="new">NOU</span></h3>
-        <p data-i18n="pl_p">Huit generadors basats en la ciència de la lectura, de la descodificació a l'avaluació estil PISA. Bilingüe valencià/castellà.</p>
-        <a class='go' href='/prompts-lectura' data-i18n="pl_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/prompts-aula.jpg" alt="Captura de Prompts d'Aula: apartats de la biblioteca i generador de prompts" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="pa_tag">Biblioteca general · Accés amb codi</span>
-        <h3>Prompts d'Aula</h3>
-        <p data-i18n="pa_p">Biblioteca bilingüe amb generador integrat: programació LOMLOE, materials, DUA, rúbriques, retroacció i tutoria.</p>
-        <a class="go" href="/prompts-aula" data-i18n="pa_go">ACCÉS PER A PARTICIPANTS DE LES FORMACIONS →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/bruixola.jpg" alt="Captura de La Brúixola IA: fitxes de ferramentes amb els avisos en groc" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="br_tag">Directori de ferramentes</span>
-        <h3>La Brúixola IA</h3>
-        <p data-i18n="br_p">Directori curat de ferramentes d'IA per a l'aula. Cada fitxa porta un avís quan la ferramenta canvia de nom, de condicions o deixa de rebre manteniment.</p>
-        <a class="go" href="/bruixola" data-i18n="br_go">OBRI EL DIRECTORI →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/generador-fitxes.jpg" alt="Captura del Generador de fitxes gamificades: temàtiques, activitats i prompt generat" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="gf_tag">Material d'aula · Fitxes</span>
-        <h3 data-i18n="gf_h3">Generador de fitxes<span class="new">NOU</span></h3>
-        <p data-i18n="gf_p">Crea prompts per a fitxes per a imprimir i colorejar amb temàtiques que motiven l'alumnat (arcade, espai, dinosaures…), adaptacions d'accessibilitat i en diverses llengües.</p>
-        <a class="go" href="https://sanforbel.github.io/generador-fitxes/" target="_blank" rel="noopener" data-i18n="gf_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/skills-docents.jpg" alt="Captura de Skills per a docents: les skills amb el botó de descàrrega" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="sk_tag">Skills d'IA · D'Infantil a FP</span>
-        <h3 data-i18n="sk_h3">Skills per a docents<span class="new">NOU</span></h3>
-        <p data-i18n="sk_p">Nou skills per a Claude, ChatGPT, Gemini i Copilot, fetes sobre la normativa valenciana vigent: programacions, situacions d'aprenentatge, DUA, materials en tres nivells, rúbriques, instruments d'avaluació, retroacció, jocs i comunicació amb les famílies.</p>
-        <a class="go" href="/skills-docents" data-i18n="sk_go">DESCARREGA LES SKILLS →</a>
-      </article>
-    </div>
-  </section>
-
-  <section id="debat">
-    <div class="sec-head"><span class="sec-num">06</span><h2 data-i18n="s06_h2">Debat i oratòria</h2></div>
-    <div class="featured">
-      <div>
-        <span class="tag" data-i18n="feat_tag">RECURS PROPI · EXPRESSIÓ ORAL</span>
-        <h3 data-i18n="feat_h3">Portal de Debat i Oratòria</h3>
-        <p data-i18n="feat_p">Recursos, activitats i materials per a treballar el debat acadèmic, l'argumentació i l'expressió oral a Secundària: perquè aprendre a expressar-se, argumentar i escoltar forma ciutadans crítics i reflexius.</p>
-      </div>
-      <a href="https://sites.google.com/fundacionflors.es/debat-i-oratoria/p%C3%A0gina-principal" target="_blank" rel="noopener" data-i18n="feat_a">ENTRA AL PORTAL →</a>
-    </div>
-    <div class="grid g2">
-      <article class="card">
-        <img class="mini" src="img/entrenador-debat.jpg" alt="Captura de l'Entrenador de Debat: full de temporada amb l'ordre del dia, l'assistència i la credencial" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="ed_tag">Entrenament · Expressió oral</span>
-        <h3>Entrenador de Debat</h3>
-        <p data-i18n="ed_p">Una temporada d'entrenament de debat per a ESO i Batxillerat: jornades d'argumentació i fal·làcies, una moció diària amb papereta del jurat, sala de debat amb cronòmetre i micròfon, i panell docent. En valencià, castellà, anglés i francés.</p>
-        <a class="go" href="https://sanforbel.github.io/ENTRENADORDEBATE/" target="_blank" rel="noopener" data-i18n="ed_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/simulador-debat.jpg" alt="Captura del Simulador de debat: rellotge del torn de refutació, ordre dels torns i comptador d'interpel·lacions" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="sd_tag">Lliga de Debat · Xarxa Vives</span>
-        <h3>Simulador de debat<span class="new">NOU</span></h3>
-        <p data-i18n="sd_p">Per a preparar la Lliga de Debat de Secundària i Batxillerat amb el format de 2027 i el tema «La IA perjudica l'aprenentatge?»: punts de partida per a les dos postures, pràctica de cada torn amb interpel·lacions simulades, rellotge del debat complet i fitxa del jurat amb els criteris oficials.</p>
-        <a class="go" href="/simulador-debat/" target="_blank" rel="noopener" data-i18n="sd_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <div class="nota" style="grid-column:1/-1">
-        <span class="tag" data-i18n="nota_tag">Formació en oratòria</span>
-        <p data-i18n="nota_p">Entrene alumnat en debat acadèmic i he sigut ponent en les Jornades d'Oratòria i Lliga de Debat del CEFIRE d'Alcoi. Si el teu centre vol muntar un equip de debat o preparar la Lliga, ho podem treballar junts.</p>
-        <a class="go" href="#contacte" data-i18n="nota_go">PARLEM-NE →</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="ferramentes" class="banda">
-    <div class="sec-head"><span class="sec-num">07</span><h2 data-i18n="s07_h2">Laboratori d'IA</h2></div>
-    <p class="sec-desc" data-i18n="s07_desc">Aplicacions que he fet amb IA per a l'aula de llengua. Totes són obertes, funcionen des del navegador i no recullen dades de l'alumnat.</p>
-    <div class="grid">
-      <!-- Targeta de Conjugación Espacial amagada mentres el joc no tinga adreça
-           publica. Per a recuperar-la, lleva les dos linies de comentari de baix i
-           posa l'adreca real en l'atribut href. -->
-      <!--
-      <article class="card">
-        <span class="tag">Morfologia verbal · Castellà</span>
-        <h3>Conjugación Espacial</h3>
-        <p>Joc de conjugació verbal amb anàlisi morfològica, ambientació espacial i sistema de puntuació per a repassar jugant.</p>
-        <a class="go" href="ADRECA-DEL-JOC">OBRI LA FERRAMENTA →</a>
-      </article>
-      -->
-      <article class="card">
-        <img class="mini" src="img/daus-histories.jpg" alt="Captura de Daus d'històries: quatre daus amb espai, temps, acció i personatge, i el botó per a llançar-los" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="dh_tag">Expressió oral · Llengües</span>
-        <h3>Daus d'històries<span class="new">NOU</span></h3>
-        <p data-i18n="dh_p">Daus per a inventar i contar històries en veu alta, amb l'esquelet de la història, reptes, temporitzador i gravació per a escoltar-se. En valencià, castellà, anglés i francés. Les gravacions no ixen del dispositiu.</p>
-        <a class="go" href="/daus-histories/" target="_blank" rel="noopener" data-i18n="dh_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/paraules-institut.jpg" alt="Captura de Paraules de l'institut: graella d'il·lustracions de l'institut amb la paraula en valencià i en castellà" loading="lazy" width="880" height="466">
-        <span class="tag">Vocabulari · Aula d'acollida · ESO</span>
-        <h3>Paraules de l'institut<span class="new">NOU</span></h3>
-        <p>App per a repassar a casa les 31 paraules dels primers dies a l'institut, en valencià i en castellà, amb veu gravada. L'alumnat escolta i repetix, tria la imatge que sent i juga a un Ull viu digital. Acompanya els jocs de taula imprimibles del mateix vocabulari.</p>
-        <a class="go" href="/paraules-institut/" target="_blank" rel="noopener">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/resso.jpg" alt="Captura de Ressò: text llegit en veu alta amb els errors marcats i les paraules correctes per minut" loading="lazy" width="880" height="466">
-        <span class="tag">Lectura en veu alta · Primària i ESO</span>
-        <h3>Ressò<span class="new">NOU</span></h3>
-        <p>Tutor de lectura en veu alta en valencià i castellà, inspirat en Amira Learning i cocreat amb Claude. Escolta l'alumnat, marca els errors, calcula les paraules correctes per minut, ofereix pràctica immediata i agrupa la classe per nivells. Per a reconéixer la veu, el navegador envia l'àudio a un servei extern.</p>
-        <a class="go" href="/resso/" target="_blank" rel="noopener">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/generador-fitxes.jpg" alt="Captura del Generador de fitxes gamificades: temàtiques, activitats i prompt generat" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="gf2_tag">Material d'aula · Fitxes per a colorejar</span>
-        <h3 data-i18n="gf2_h3">Generador de fitxes<span class="new">NOU</span></h3>
-        <p data-i18n="gf2_p">Genera prompts per a crear fitxes per a imprimir i colorejar amb temàtiques que motiven, adaptacions per a l'alumnat (dislèxia, TDAH, TEA, baixa visió…) i en valencià, castellà, anglés i més llengües.</p>
-        <a class="go" href="https://sanforbel.github.io/generador-fitxes/" target="_blank" rel="noopener" data-i18n="gf2_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/tria-i-temps.jpg" alt="Captura de Tria i Temps: el número triat a l'atzar i el cronòmetre" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="tt_tag">Gestió d'aula · Oralitat</span>
-        <h3>Tria i Temps</h3>
-        <p data-i18n="tt_p">Tria alumnat a l'atzar sense repetir i controla el temps de les intervencions orals amb un cronòmetre que avisa amb color. Va projectada, sense connexió i sense guardar cap dada.</p>
-        <a class="go" href="https://sanforbel.github.io/tria-i-temps/" target="_blank" rel="noopener" data-i18n="tt_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/subordinades.jpg" alt="Captura de la Guía Interactiva de Oraciones Subordinadas: pestanyes i exercicis de pràctica" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="os_tag">Sintaxi · Castellà · 4t d'ESO</span>
-        <h3>Oraciones Subordinadas</h3>
-        <p data-i18n="os_p">Guia interactiva de subordinades substantives, adjectives i adverbials, amb exercicis de pràctica, joc i glossari. En castellà.</p>
-        <a class="go" href="https://sanforbel.github.io/SUBORDINADAS1/" target="_blank" rel="noopener" data-i18n="os_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <!-- Per a afegir una ferramenta nova, copia un bloc <article class="card"> sencer ací -->
-    </div>
-
-    <h3 id="pindoles" style="font-size:22px;margin:18px 0 12px">Píndoles d'IA</h3>
-    <p class="sec-desc">Tutorials, la majoria de dos o tres minuts, per a aprendre a usar una eina d'IA pas a pas i amb un exemple d'aula. Són tutorials no oficials, fets amb captures reals i amb la meua veu.</p>
-    <div class="grid g2">
-      <article class="card">
-        <div style="aspect-ratio:16/9;margin-bottom:14px;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/J7rdnxh2RXk" title="Prepara materials amb Brisk" style="width:100%;height:100%;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-        <span class="tag">Píndola · Brisk</span>
-        <h3>Prepara materials amb Brisk<span class="new">NOU</span></h3>
-        <p>Brisk és una extensió d'IA que convertix un vídeo, una web o un PDF en activitats, comentaris i recursos. Com obrir el panell, crear, usar el xat, Brisk Next i la biblioteca, i què passa amb les dades de l'alumnat.</p>
-        <a class="go" href="https://youtu.be/J7rdnxh2RXk" target="_blank" rel="noopener">MIRA-HO A YOUTUBE →</a>
-      </article>
-      <article class="card">
-        <div style="aspect-ratio:16/9;margin-bottom:14px;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/aR-mwUXFkZo" title="Claude en el aula de lenguas" style="width:100%;height:100%;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-        <span class="tag">Tutorial · Claude</span>
-        <h3>Claude en el aula de lenguas<span class="new">NOU</span></h3>
-        <p>Tutorial més llarg, d'onze minuts i en castellà, sobre Claude aplicat a la classe de llengua: com demanar bé, treballar amb fitxers, crear documents, presentacions i jocs, i usar projectes, memòria, skills i connectors amb responsabilitat.</p>
-        <a class="go" href="https://youtu.be/aR-mwUXFkZo" target="_blank" rel="noopener">MIRA-HO A YOUTUBE →</a>
-      </article>
-      <article class="card">
-        <div style="aspect-ratio:16/9;margin-bottom:14px;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/Wiq5TaIIjHo" title="Crea el teu primer joc amb Canva IA" style="width:100%;height:100%;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-        <span class="tag">Píndola · Canva IA</span>
-        <h3>Crea el teu primer joc amb Canva IA<span class="new">NOU</span></h3>
-        <p>Com obrir Canva IA 2.1, preparar una bona petició amb tres dades, demanar només els canvis i publicar el resultat. L'exemple és un joc interactiu per a una formació de professorat.</p>
-        <a class="go" href="https://youtu.be/Wiq5TaIIjHo" target="_blank" rel="noopener">MIRA-HO A YOUTUBE →</a>
-      </article>
-      <article class="card">
-        <div style="aspect-ratio:16/9;margin-bottom:14px;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/Rcnxb1qPWpk" title="Tutorial de Google Vids" style="width:100%;height:100%;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-        <span class="tag">Píndola · Google Vids</span>
-        <h3>Crea un vídeo amb Google Vids<span class="new">NOU</span></h3>
-        <p>Com crear un vídeo amb Google Vids, l'eina de vídeo amb IA de Google, pas a pas i amb un exemple per a l'aula de llengua.</p>
-        <a class="go" href="https://youtu.be/Rcnxb1qPWpk" target="_blank" rel="noopener">MIRA-HO A YOUTUBE →</a>
-      </article>
-      <!-- Per a afegir una píndola nova, copia un bloc <article class="card"> sencer ací i canvia l'identificador del vídeo -->
-    </div>
-  </section>
-
-  <section id="avaluacio">
-    <div class="sec-head"><span class="sec-num">08</span><h2 data-i18n="sav_h2">Avaluació amb IA</h2></div>
-    <p class="sec-desc" data-i18n="sav_desc">Ferramentes per a dissenyar instruments d'avaluació, fer retroalimentació i seguir el progrés. La IA prepara; el docent revisa i decidix. Cap d'elles envia dades de l'alumnat.</p>
-    <div class="grid">
-      <article class="card">
-        <img class="mini" src="img/taller-avaluacio.jpg" alt="Captura del Taller d'avaluació: tria del curs, la tasca i l'instrument d'avaluació" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="ta_tag">Avaluació · Instruments i retroalimentació</span>
-        <h3>Taller d'avaluació<span class="new">NOU</span></h3>
-        <p data-i18n="ta_p">Crea amb la IA que ja uses rúbriques, escales, llistes de control, KPSI, diaris o tiquets d'eixida, amb les versions d'autoavaluació, coavaluació i diana. Després compon comentaris de retroalimentació per a cada alumne, identificat per número. Les dades de l'alumnat no ixen del navegador.</p>
-        <a class="go" href="/taller-avaluacio/" target="_blank" rel="noopener" data-i18n="ta_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/skills-docents.jpg" alt="Captura de la pàgina Skills per a docents, on es descarrega la skill Taller d'avaluació" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="tas_tag">Skill d'IA · Claude, ChatGPT, Gemini i Copilot</span>
-        <h3>Skill «Taller d'avaluació»<span class="new">NOU</span></h3>
-        <p data-i18n="tas_p">El mateix que l'app, però en una conversa amb el teu assistent: crea l'instrument amb les versions d'autoavaluació i coavaluació, redacta els comentaris de cada alumne a partir dels nivells i l'exporta a l'app o a l'Avaluador de rúbriques.</p>
-        <a class="go" href="/skills-docents/taller-avaluacio.zip" download data-i18n="tas_go">DESCARREGA LA SKILL →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/avaluador-obert.jpg" alt="Captura de l'Avaluador de rúbriques: tria del tipus d'avaluació i identificació per número" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="av_tag">Avaluació · Rúbriques</span>
-        <h3>Avaluador de rúbriques</h3>
-        <p data-i18n="av_p">Autoavaluació, coavaluació i heteroavaluació amb l'alumnat identificat només per número. Calcula la nota ponderada i deixa descarregar els resultats. Les dades no ixen del navegador.</p>
-        <a class="go" href="/avaluador-rubriques/" data-i18n="av_go1">VERSIÓ COMPLETA · RÚBRICA, ALUMNAT I INFORMES →</a>
-        <a class="go" href="https://sanforbel.github.io/avaluador-rubriques/" target="_blank" rel="noopener" data-i18n="av_go2">VERSIÓ BREU · AVALUAR I DESCARREGAR →</a>
-      </article>
-      <article class="card">
-        <img class="mini" src="img/traca-ia.jpg" alt="Captura de Traça IA: declaració de l'ús de la IA per parts del treball, amb el nivell MIAE de cada part" loading="lazy" width="880" height="466">
-        <span class="tag" data-i18n="tr_tag">Avaluació · IA</span>
-        <h3>Traça IA<span class="new">NOU</span></h3>
-        <p data-i18n="tr_p">L'alumnat declara i documenta, part per part, com ha usat la IA en una tasca, d'acord amb el marc MIAE. El professorat hi prepara la consigna, contrasta les declaracions i practica amb casos frontera. Les dades no ixen del navegador.</p>
-        <a class="go" href="/traca-ia/" target="_blank" rel="noopener" data-i18n="tr_go">OBRI LA FERRAMENTA →</a>
-      </article>
-      <article class="card">
-        <span class="tag">Avaluació · Llengua Castellana</span>
-        <h3>Cuaderno Competencial<span class="new">NOU</span></h3>
-        <p>Quadern d'avaluació competencial per criteris per a Lengua Castellana de 2n d'ESO. Es marca el nivell assolit criteri a criteri i l'eina calcula la qualificació, mostra quines competències encara no tenen evidència i genera el pla de recuperació de cada alumne. Les dades no ixen del navegador.</p>
-        <a class="go" href="https://sanforbel.github.io/cuaderno-competencial/" target="_blank" rel="noopener">OBRI LA FERRAMENTA →</a>
-      </article>
-    </div>
-  </section>
-
   <section id="recerca" class="banda">
-    <div class="sec-head"><span class="sec-num">09</span><h2 data-i18n="s08_h2">Recerca i reflexió</h2></div>
+    <div class="sec-head"><span class="sec-num">06</span><h2 data-i18n="s08_h2">Recerca i reflexió</h2></div>
     <p class="sec-desc" data-i18n="s08_desc">M'interessa investigar la intersecció entre la tecnologia i l'aprenentatge de les llengües, amb tres línies de treball:</p>
     <div class="linies">
       <div class="linia">
@@ -856,7 +1006,7 @@
   </section>
 
   <section id="contacte">
-    <div class="sec-head"><span class="sec-num">10</span><h2 data-i18n="s09_h2">Contacte</h2></div>
+    <div class="sec-head"><span class="sec-num">07</span><h2 data-i18n="s09_h2">Contacte</h2></div>
     <div class="contact-grid">
       <div>
         <p data-i18n="c_intro">Vols una formació al teu centre, tens dubtes sobre alguna ferramenta o simplement vols compartir idees i experiències? Escriu-me i en parlem.</p>
@@ -904,7 +1054,7 @@
   <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <!-- EDITA'M: nom i any -->
     <span data-i18n="foot_a">SANDRA FORTANET · LLENGUA, LECTURA I IA · 2026</span>
-    <span data-i18n="foot_b">ÚLTIMA ACTUALITZACIÓ: 21/11/2026 · FET AMB IA, REVISAT AMB CRITERI</span>
+    <span data-i18n="foot_b">ÚLTIMA ACTUALITZACIÓ: 20/12/2026 · FET AMB IA, REVISAT AMB CRITERI</span>
   </div>
 </footer>
 
@@ -916,7 +1066,23 @@
 const ES = {
   nav_sobremi:`SOBRE MÍ`, nav_formacions:`FORMACIONES`, nav_centres:`CENTROS`,
   nav_trajectoria:`TRAYECTORIA`, nav_prompts:`PROMPTS`, nav_debat:`DEBATE`,
-  nav_laboratori:`LABORATORIO`,
+  nav_laboratori:`LABORATORIO`, skip:`Ir al contenido`, more:`MOSTRAR MÁS ↓`, nav_eines:`HERRAMIENTAS`, eines_h2:`Herramientas para el aula`,
+  eines_desc:`Todo lo que he hecho para el aula, en un solo sitio. Filtra por tema o busca por el nombre.`,
+  eines_buit:`No hay ninguna herramienta con ese nombre.`,
+  f_totes:`Todas`, f_prompts:`Prompts y recursos`, f_debat:`Debate y oratoria`, f_lab:`Laboratorio de IA`, f_aval:`Evaluación`, f_pind:`Píldoras de IA`,
+  veus_h3:`Lo que dicen los participantes`,
+  vx1:`VALORACIÓN GLOBAL DEL CURSO · LOS MISMOS 213 DOCENTES DE PRIMARIA`,
+  vx2:`VALORACIÓN COMO PONENTE · 213 DOCENTES · «INTELIGENCIA ARTIFICIAL EN EDUCACIÓN PRIMARIA» (CEFIRE, 2026)`,
+  vx3:`VALORACIÓN DE LOS CONTENIDOS · 24 DOCENTES · «CONFÍA EN LA IA» (CEFIRE, 2025)`,
+  veus_nota:`Cifras de las encuestas anónimas de final de curso. Frases de las encuestas y de los mensajes de despedida de los participantes, sin nombres.`,
+  veus_quix:`DOCENTE PARTICIPANTE · CHAT DE FIN DE CURSO · CEFIRE, 2026`,
+  vx4:`RECOMENDARÍA LA FORMACIÓN · 92 DE 94 DOCENTES DE FORMACIONES EN CENTROS (2024-2026)`,
+  veus_quic:`DOCENTE · FORMACIÓN EN CENTRO`,
+  veus_qui26:`DOCENTE DE PRIMARIA · CEFIRE, 2026`,
+  veus_qui:`DOCENTE PARTICIPANTE · CEFIRE, 2025`,
+  porta1_e:`PARA DOCENTES`, porta1_t:`Busco herramientas para el aula`,
+  porta2_e:`PARA CENTROS`, porta2_t:`Quiero una formación para mi centro`,
+  porta3_e:`PARTICIPANTES`, porta3_t:`Vengo de una formación tuya`,
   nav_avaluacio:`EVALUACIÓN`, nav_recerca:`INVESTIGACIÓN`, nav_contacte:`CONTACTO`,
 
   hero_h1:`Hola, soy <span class="hl">Sandra Fortanet</span>`,
@@ -1061,10 +1227,23 @@ const ES = {
   fil_p:`Creo en una educación que combina palabras y tecnología, rigor y creatividad, innovación y humanidad. Porque educar es ayudar a las personas a encontrar su voz y ofrecerles las herramientas para <span class="hl">transformar el mundo</span>.`,
 
   foot_a:`SANDRA FORTANET · LENGUA, LECTURA E IA · 2026`,
-  foot_b:`ÚLTIMA ACTUALIZACIÓN: 21/11/2026 · HECHO CON IA, REVISADO CON CRITERIO`
+  foot_b:`ÚLTIMA ACTUALIZACIÓN: 20/12/2026 · HECHO CON IA, REVISADO CON CRITERIO`
 };
 
 (function(){
+  // Mòbil: plega les graelles de més de 3 targetes (sense JavaScript es veuen totes)
+  document.querySelectorAll('main .grid:not(.nofold)').forEach(function(g){
+    if(g.querySelectorAll(':scope > article.card').length <= 3) return;
+    g.classList.add('fold');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn ghost more';
+    b.setAttribute('data-i18n','more'); b.innerHTML = 'MOSTRA\'N MÉS ↓';
+    b.addEventListener('click', function(){ g.classList.add('open'); });
+    g.insertAdjacentElement('afterend', b);
+  });
+  // Si s'arriba amb un enllaç directe a una targeta plegada, obri la seua graella
+  if(location.hash){ try{ var t = document.querySelector(location.hash);
+    if(t && t.closest('.grid')) t.closest('.grid').classList.add('open'); }catch(e){} }
   // Guarda el text original (valencià) de cada element traduïble
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     el.setAttribute('data-va', el.innerHTML);
@@ -1081,9 +1260,51 @@ const ES = {
     });
     try{ localStorage.setItem('sf_lang', l); }catch(e){}
   };
-  var saved = 'ca';
-  try{ saved = localStorage.getItem('sf_lang') || 'ca'; }catch(e){}
+  // L'idioma el decidix la pàgina: / és en valencià i /es/ en castellà (cada una amb adreça pròpia)
+  var saved = document.documentElement.lang === 'es' ? 'es' : 'ca';
   setLang(saved);
+
+  // ---- Ferramentes: filtres per tema, cercador i plegat en el mòbil ----
+  var grid = document.getElementById('grid-eines');
+  if(grid){
+    var cards = [].slice.call(grid.querySelectorAll(':scope > article.card'));
+    var xips = [].slice.call(document.querySelectorAll('.filtres .xip'));
+    var cerca = document.getElementById('cerca-eines'), mes = document.getElementById('mes-eines');
+    var buit = document.getElementById('buit-eines'), nota = document.getElementById('nota-debat');
+    var mq = window.matchMedia('(max-width:680px)'), cat = 'totes', obert = false;
+    var net = function(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); };
+    var pinta = function(){
+      var q = net(cerca.value.trim()), n = 0, limit = (mq.matches && !obert && !q) ? 4 : 1e9, total = 0;
+      cards.forEach(function(c){
+        var ok = (cat === 'totes' || (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + cat + ' ') > -1) &&
+                 (!q || net(c.textContent).indexOf(q) > -1);
+        if(ok) total++;
+        c.hidden = !(ok && n < limit); if(ok && n < limit) n++;
+      });
+      mes.hidden = total <= limit; buit.hidden = total > 0;
+      if(nota) nota.hidden = cat !== 'debat';
+      document.querySelectorAll('#ferramentes [data-desc]').forEach(function(p){ p.hidden = p.getAttribute('data-desc') !== cat; });
+      xips.forEach(function(x){ var on = x.getAttribute('data-f') === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    };
+    var tria = function(c){ cat = c; obert = false; pinta(); };
+    xips.forEach(function(x){ x.addEventListener('click', function(){ tria(x.getAttribute('data-f')); }); });
+    cerca.addEventListener('input', pinta);
+    mes.addEventListener('click', function(){ obert = true; pinta(); });
+    if(mq.addEventListener) mq.addEventListener('change', pinta);
+    // els enllaços antics (#prompts, #debat, #avaluacio) obrin el filtre que toca
+    var perHash = function(){
+      var m = {'#prompts':'prompts', '#debat':'debat', '#avaluacio':'aval', '#pindoles':'pindoles'}[location.hash];
+      if(m){ tria(m); document.getElementById('ferramentes').scrollIntoView(); }
+    };
+    window.addEventListener('hashchange', perHash);
+    var posaIdioma = function(){
+      var t = document.documentElement.lang === 'es' ? 'Busca una herramienta…' : 'Busca una ferramenta…';
+      cerca.placeholder = t; cerca.setAttribute('aria-label', t);
+    };
+    var _setLang = window.setLang;
+    window.setLang = function(l){ _setLang(l); posaIdioma(); pinta(); };
+    posaIdioma(); pinta(); perHash();
+  }
 })();
 </script>
 

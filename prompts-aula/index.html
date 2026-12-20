@@ -4,10 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prompts d'Aula · Sandra Fortanet</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Biblioteca bilingüe de prompts per a docents amb generador integrat: programació LOMLOE, materials, DUA, rúbriques, feedback, avaluació, burocràcia i tutoria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&display=swap" rel="stylesheet">
 
 <!-- ============================================================
      PROMPTS D'AULA — COM MANTINDRE ESTA PÀGINA
@@ -21,9 +23,9 @@
 
 <style>
   :root{
-    --paper:#F6F5F1; --card:#FFFFFF; --ink:#1E2126; --muted:#6D6F76;
-    --line:#DEDCD4; --blue:#2743C7; --blue-dark:#1D33A0;
-    --marker:#FFE45C; --marker-soft:#FFF3B8; --red:#C6392C; --radius:12px;
+    --paper:#F8F3EA; --card:#FFFDF9; --ink:#25211E; --muted:#6E665D;
+    --line:#E3D9C8; --blue:#2743C7; --blue-dark:#1D33A0;
+    --marker:#FFE45C; --marker-soft:#FFF1BE; --red:#A64B27; --radius:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -55,7 +57,7 @@
   .topbar .brand{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-decoration:none;color:var(--ink)}
   .topbar .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .backlink{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--muted);text-decoration:none;padding:7px 10px;border-radius:999px}
-  .backlink:hover{background:#EFEDE6;color:var(--ink)}
+  .backlink:hover{background:#F1E8D9;color:var(--ink)}
   .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
   .lang button{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;border:none;background:transparent;color:var(--muted);padding:7px 12px;cursor:pointer}
   .lang button.on{background:var(--ink);color:var(--paper)}
@@ -102,7 +104,7 @@
   .btn{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;border-radius:999px;padding:11px 16px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   .btn:hover{background:#000}
   .btn.ghost{background:transparent;color:var(--ink)}
-  .btn.ghost:hover{background:#EFEDE6}
+  .btn.ghost:hover{background:#F1E8D9}
   .btn.blue{background:var(--blue);border-color:var(--blue)}
   .btn.blue:hover{background:var(--blue-dark)}
   .btn.copied{background:var(--marker);border-color:var(--marker);color:var(--ink)}
@@ -124,6 +126,10 @@
   footer a{color:var(--muted)}
   .hidden{display:none!important}
   @media (max-width:560px){.gen{padding:18px 16px}}
+  /* MARCA SANDRA FORTANET v2: capa càlida (colors a :root) */
+  h1,h2,h3,blockquote{font-variation-settings:"SOFT" 100,"WONK" 0}
+  .hl{border-radius:.12em .3em .2em .35em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .card{box-shadow:0 1px 2px rgba(37,33,30,.05),0 10px 28px rgba(37,33,30,.07);border-color:transparent}
 </style>
 </head>
 <body>
