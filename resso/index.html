@@ -127,6 +127,19 @@ body.prac .grid{grid-template-columns:minmax(0,1fr)}body.prac .grid>aside{displa
 .prac-box{display:none}
 #pracBox{margin:0 0 14px}
 body.prac .prac-box{display:block}
+#after,#reading{scroll-margin-top:120px}
+#bOpts,#bLink{display:none}
+body.prac #bOpts,body.prac #bLink{display:inline-flex}
+/* Practicar: el text va primer. Tot el que no fa falta per a llegir queda dins d'«Opcions». */
+body.prac:not(.opts) .toolbar,body.prac:not(.opts) .serie,body.prac:not(.opts) .readtip,body.prac:not(.opts) .myvoice,body.prac:not(.opts) .pkeys,body.prac:not(.opts) .meta,body.prac:not(.opts) .fcourse{display:none}
+body.prac .purpose label{padding:8px 14px}body.prac .purpose small{display:none}
+body.prac .sheet-head{align-items:center;flex-wrap:nowrap}body.prac.opts .sheet-head{flex-wrap:wrap}
+body.prac .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
+body.prac section.after{grid-template-columns:minmax(0,1fr)}body.prac section.after>div:first-child,body.prac #nextBox{display:none}
+@media (max-width:640px){.purpose{grid-template-columns:1fr 1fr}.purpose small{display:none}.purpose label{padding:8px 12px;text-align:center}header.top .brand p{display:none}header.top{gap:10px}body.prac .panel{padding-top:14px}body.prac .grid{margin-top:12px}}
+/* Vista de l'alumnat (enllaç directe a un text): només la pràctica. */
+body.alum nav.tabs,body.alum .purpose,body.alum .setup,body.alum #customWrap,body.alum #bInstall,body.alum #bLink,body.alum #bMyVoice,body.alum #myVoice,body.alum #bPrep,body.alum .serie{display:none!important}
+body.alum header.top{position:static;padding-block:14px 10px}
 .psteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .psteps button{min-height:52px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
 .psteps button b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.9rem}
@@ -407,8 +420,8 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
       <label><input type="radio" name="purpose" value="aval"><b>Avaluar</b><small>L'alumne/a llig sense ajuda i Ressò analitza la lectura en acabar.</small></label>
     </div>
     <div class="setup">
-      <div class="field"><label for="student">Alumne/a núm.</label><input id="student" type="number" min="1" max="99" value="7"></div>
-      <div class="field"><label for="course">Curs</label><select id="course"></select></div>
+      <div class="field aval-only"><label for="student">Alumne/a núm.</label><input id="student" type="number" min="1" max="99" value="7"></div>
+      <div class="field fcourse"><label for="course">Curs</label><select id="course"></select></div>
       <div class="field" style="flex:1 1 260px"><label for="textSel">Text</label><select id="textSel"></select></div>
       <div class="field aval-only"><label for="modeSel">Mode</label>
         <select id="modeSel">
@@ -436,6 +449,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
           <div class="sheet-head">
             <h2 id="tTitle"></h2>
             <div class="meta"><span class="chip" id="tLang"></span><span class="chip" id="tWords"></span><span class="chip ex" id="tNivell" hidden></span><span class="chip dif" id="tDif" title="Dificultat estimada del text (0-100): llargària de les frases i de les paraules"></span></div>
+            <button type="button" class="btn sm" id="bOpts" aria-expanded="false">Opcions</button>
           </div>
           <div class="toolbar">
             <button class="btn sm" id="bModel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg><span>Escolta el model</span></button>
@@ -447,6 +461,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
             <button class="btn sm" id="bBigger" aria-label="Lletra més gran">A+</button>
             <button class="btn sm" id="bRuler" aria-pressed="false">Regle</button>
             <button class="btn sm" id="bPrep" aria-pressed="false" title="Mostra un propòsit de lectura i les paraules clau abans de llegir">Prepara la lectura</button>
+            <button class="btn sm" id="bLink">Copia l'enllaç per a l'alumnat</button>
           </div>
           <div class="myvoice" id="myVoice" hidden>
             <p>Grava una lectura model d'este text o puja'n un àudio. Si n'hi ha, sonarà la teua gravació en lloc de la veu del text. Si graves en Chrome o Edge, Ressò sincronitza la gravació paraula a paraula i el tutor també la fa servir per a pronunciar les paraules i les frases. La gravació es queda només en este navegador; per a passar-la a un altre ordinador, ves a «Ajustos» › «Lectures model gravades».</p>
@@ -495,6 +510,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
             <button class="btn rec" id="bStop" hidden><span class="dot" aria-hidden="true"></span><span>He acabat</span></button>
             <canvas id="meter" width="240" height="64" hidden aria-hidden="true"></canvas>
             <button class="btn" id="bReset">Nova lectura</button>
+            <button class="btn" id="bExample">Mira'n un exemple</button>
             <span class="timer" id="timer">0:00</span>
           </div>
           <div class="notice" id="micNotice" hidden></div>
@@ -571,7 +587,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
         </div>
         <div class="mock" style="min-height:140px;flex-direction:column;align-items:flex-start;padding:16px 18px">
           <div><span class="w reached">Cada</span> <span class="w reached">primavera,</span> <span class="w reached">les</span> <span class="w current">orenetes</span> <span class="w">tornen</span> <span class="w">al</span> <span class="w">nostre</span> <span class="w">poble.</span></div>
-          <div style="font-size:.78rem;color:var(--muted)">El color verd va seguint la paraula que llegeixes.</div>
+          <div style="font-size:.78rem;color:var(--muted)">El color verd va seguint la paraula que llegixes.</div>
         </div>
       </div>
 
@@ -622,7 +638,8 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
           <p class="lead">El mateix ordre per a cada alumne/a.</p>
           <ol class="steps">
             <li class="step"><div><h4>Prepara la lectura</h4><p>Posa el número de l'alumne/a (mai el nom), el curs i el text. La dificultat del text apareix al costat del títol.</p></div><div class="mock"><span class="btn sm">Alumne/a núm. 7</span><span class="btn sm">3r de Primària</span><span class="chip dif">Dificultat 32 · intermèdia</span></div></li>
-            <li class="step"><div><h4>Practicar o avaluar</h4><p><b>Practicar</b>: tres passos. En «Escolta», la veu llig i el verd l'acompanya; en «Llegim junts», la veu va més lenta i l'alumne/a llig alhora; en «Ara tu», llig a soles, sense veu ni verd. No necessita reconeixement de veu, així que funciona en qualsevol navegador. <b>Avaluar</b>: l'alumne/a llig sense ajuda i, en acabar, Ressò marca la lectura. Tria <b>Micròfon</b> (Chrome o Edge, o Scribe en qualsevol navegador) o <b>Marcatge manual</b>, i <b>1 minut</b> per a la prova estàndard de fluïdesa.</p></div><div class="mock"><span class="btn sm">Practicar</span><span class="btn sm">Avaluar</span><span class="btn sm">1 minut</span></div></li>
+            <li class="step"><div><h4>Practicar o avaluar</h4><p><b>Practicar</b>: tres passos. En «Escolta», la veu llig i el verd l'acompanya; en «Llegim junts», la veu va més lenta i l'alumne/a llig alhora; en «Ara tu», llig a soles, sense veu ni verd. En acabar, pot contestar les preguntes de comprensió. No necessita reconeixement de veu, així que funciona en qualsevol navegador. <b>Avaluar</b>: l'alumne/a llig sense ajuda i, en acabar, Ressò marca la lectura. Tria <b>Micròfon</b> (Chrome o Edge, o Scribe en qualsevol navegador) o <b>Marcatge manual</b>, i <b>1 minut</b> per a la prova estàndard de fluïdesa.</p></div><div class="mock"><span class="btn sm">Practicar</span><span class="btn sm">Avaluar</span><span class="btn sm">1 minut</span></div></li>
+            <li class="step"><div><h4>Enllaç per a l'alumnat</h4><p>En «Biblioteca», el botó «Copia l'enllaç» de cada text (o el d'«Opcions», en «Practicar») obri directament eixe text en una vista senzilla, sense les pestanyes del docent. El pots enganxar en Aules i donar a cada alumne/a el nivell que li convé. Funciona amb els textos de Ressò, no amb els que afiges tu, perquè estos només estan en el teu navegador. Per a avaluar la comprensió, tria un text que l'alumne/a no haja practicat abans amb les preguntes.</p></div><div class="mock"><span class="btn sm">Copia l'enllaç</span></div></li>
             <li class="step"><div><h4>Lectura model (opcional)</h4><p>«Escolta el model» llig el text amb les paraules ressaltades. Els textos en valencià de Ressò ja porten una veu gravada. Si graves la teua lectura amb «La meua gravació», sonarà la teua.</p></div><div class="mock"><span class="btn sm">🔊 Escolta el model</span><span class="btn sm">🎙 La meua gravació</span></div></li>
             <li class="step"><div><h4>Revisa el resultat</h4><p>Corregix qualsevol marca clicant la paraula. Valora la prosòdia (1-4) per a completar l'índex de fluïdesa.</p></div><div class="mock"><span class="w sub">mar</span><span class="w selfc">quilòmetres</span><span class="w om">de</span></div></li>
             <li class="step"><div><h4>Desa i decidix</h4><p>«Desa a l'aula» guarda la sessió. «Què faig ara?» proposa el pas següent i l'«Aula» agrupa l'alumnat.</p></div><div class="mock"><span class="btn primary sm">Desa a l'aula</span><span class="btn sm">Què faig ara?</span></div></li>
@@ -1269,7 +1286,7 @@ function loadText(){
   renderReading();renderMetrics();renderExtras();refreshMyVoice();prepareSource();
 }
 /* Preparar la lectura (opcional): meta i paraules clau abans de llegir */
-function prepGoal(t){if(t.goal)return t.goal;const lit=(t.qs||[]).find(q=>/^lit/i.test(q.t))||(t.qs||[])[0];if(!lit)return null;return (t.lang==='es'?'Mientras lees, busca: ':'Mentre llegeixes, busca: ')+'«'+lit.q+'»';}
+function prepGoal(t){if(t.goal)return t.goal;const lit=(t.qs||[]).find(q=>/^lit/i.test(q.t))||(t.qs||[])[0];if(!lit)return null;return (t.lang==='es'?'Mientras lees, busca: ':'Mentre llegixes, busca: ')+'«'+lit.q+'»';}
 function prepVocab(){
   const t=S.text;if(Array.isArray(t.vocab)&&t.vocab.length)return t.vocab.slice(0,8);
   const seen=new Set(),out=[];
@@ -1473,10 +1490,23 @@ function trackStop(){TRK.on=false;cancelAnimationFrame(TRK.raf);}
    3. Ara tu: sense veu i sense verd automàtic. L'alumne/a llig al seu ritme
       (si vol, pot marcar ell mateix cada paraula amb un toc o amb la barra d'espai).
    ========================================================= */
-let PURPOSE='aval';
-try{PURPOSE=localStorage.getItem('resso.purpose')||'aval';}catch(e){}
+let PURPOSE='prac';
+try{PURPOSE=localStorage.getItem('resso.purpose')||'prac';}catch(e){}
+/* Vista de l'alumnat: ?text=<id> obri eixe text en «Practicar», sense les pestanyes del docent. No guarda cap preferència. */
+const LINK_ID=(()=>{try{return new URLSearchParams(location.search).get('text');}catch(e){return null;}})();
+const ALUM=!!LINK_ID&&TEXTS.some(t=>t.id===LINK_ID);
+if(ALUM){PURPOSE='prac';document.body.classList.add('alum');}
+function studentLink(id){
+  const base=location.protocol==='file:'?'https://sandrafortanet.netlify.app/resso/':location.origin+location.pathname.replace(/index\.html$/,'');
+  return base+'?text='+encodeURIComponent(id);
+}
+function copyStudentLink(id){
+  if(!TEXTS.some(t=>t.id===id)){toast("L'enllaç només funciona amb els textos de Ressò: els teus textos només estan en este navegador.",5000);return;}
+  const url=studentLink(id),manual=()=>window.prompt("Copia l'enllaç per a l'alumnat:",url);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>toast("Enllaç copiat. Ja el pots enganxar en Aules.",4000),manual);else manual();
+}
 function setPurpose(v){
-  PURPOSE=v==='prac'?'prac':'aval';try{localStorage.setItem('resso.purpose',PURPOSE);}catch(e){}
+  PURPOSE=v==='prac'?'prac':'aval';if(!ALUM){try{localStorage.setItem('resso.purpose',PURPOSE);}catch(e){}}
   document.body.classList.toggle('prac',PURPOSE==='prac');document.body.classList.toggle('aval',PURPOSE==='aval');
   document.querySelectorAll('input[name=purpose]').forEach(r=>r.checked=r.value===PURPOSE);
   $('micNotice').hidden=true;
@@ -1493,8 +1523,11 @@ const ICO={
   stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>',
   again:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>'
 };
-const PR={step:1,run:false,done:false,t0:0,tm:0,i:-1};
-function pracReset(){clearInterval(PR.tm);PR.run=false;PR.done=false;PR.i=-1;$('pracRes').hidden=true;$('pTime').textContent='0:00';}
+const PR={step:1,run:false,done:false,quiz:false,t0:0,tm:0,i:-1};
+/* Comprensió després de practicar: les mateixes preguntes, sense guardar res en «Aula». */
+function pracQuizPending(){const q=S.text&&S.text.qs||[];return !S.done&&q.some((x,k)=>!(S.answers[k]&&S.answers[k].done));}
+function pracQuizOpen(){PR.quiz=true;renderQuiz();$('after').hidden=false;pracUI();$('after').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});}
+function pracReset(){if(PR.quiz){PR.quiz=false;$('after').hidden=true;highlightRange(null);}clearInterval(PR.tm);PR.run=false;PR.done=false;PR.i=-1;$('pracRes').hidden=true;$('pTime').textContent='0:00';}
 function setStep(n){
   stopModel();pracReset();PR.step=n;KAR.slow=n===2;
   paintTrack(-1,false);$('live').textContent='';pracUI();
@@ -1516,6 +1549,7 @@ function pracUI(){
       :`Ara llig en veu alta alhora que la veu, sense avançar-te. La veu va més lenta perquè la pugues seguir.`;
   }else{
     if(PR.run){label='He acabat';ico=ICO.stop;}
+    else if(PR.done&&PR.full&&!PR.quiz&&pracQuizPending()){label='Contesta les preguntes';ico=ICO.next;}
     else if(PR.done){label='Torna a llegir';ico=ICO.again;}
     else{label='Comence a llegir';ico=ICO.play;}
     msg='Ara llig tu a soles, en veu alta i al teu ritme. Ací no hi ha veu ni verd que avance sol.';
@@ -1548,12 +1582,14 @@ function soloStop(){
   const tap=$('pTap').checked,total=S.words.length,read=tap?PR.i+1:total,secs=Math.max(1,(performance.now()-PR.t0)/1000);
   $('pTime').textContent=fmtTime(secs);$('live').textContent='';
   if(tap&&read>=total)paintTrack(total,false);
+  PR.full=!tap||read>=total;
   const ppm=Math.round(read/(secs/60));
   let msg=tap&&read<total?`<b>Pràctica aturada.</b> ${read} paraules en ${fmtTime(secs)}.`:`<b>Molt bé, has llegit el text sencer!</b> Temps: ${fmtTime(secs)}`+(secs>=5?` (unes ${ppm} paraules per minut).`:'.');
   const acts=[];
+  if(PR.full&&pracQuizPending())acts.push('<button class="btn" data-pr="again">Torna a llegir</button>');
   if(S.src)acts.push('<button class="btn" data-pr="listen">Torna a escoltar el model</button>');
-  acts.push('<button class="btn" data-pr="aval">Ara, avalua la lectura</button>');
-  $('pracRes').innerHTML=msg+`<div class="hint" style="margin:6px 0 0">La pràctica no es guarda en «Aula»: servix per a guanyar fluïdesa. Quan l'alumne/a estiga preparat/da, passa a «Avaluar».</div><div class="acts">${acts.join('')}</div>`;
+  if(!ALUM)acts.push('<button class="btn" data-pr="aval">Ara, avalua la lectura</button>');
+  $('pracRes').innerHTML=msg+`${ALUM?'':"<div class='hint' style='margin:6px 0 0'>La pràctica no es guarda en «Aula»: servix per a guanyar fluïdesa. Quan l'alumne/a estiga preparat/da, passa a «Avaluar».</div>"}<div class="acts">${acts.join('')}</div>`;
   $('pracRes').hidden=false;pracUI();
 }
 /* Text i consells que acompanyen el text obert: sèrie de nivells, consell de lectura i crèdit. */
@@ -2483,7 +2519,7 @@ $('bPrint').onclick=()=>{
    ========================================================= */
 function renderLibrary(){
   const lib=store.get('resso.library',[]);let h='';
-  const card=(t,own)=>`<div class="tcard"><h4>${esc(t.title)}</h4><div class="meta"><span class="chip">${t.lang==='ca'?'Valencià':'Castellà'}</span><span class="chip">${tokenize(t.body).length} paraules</span>${textDifficulty(t.body)!=null?`<span class="chip dif">Dificultat ${textDifficulty(t.body)} · ${difLabel(textDifficulty(t.body))}</span>`:''}${recOf(t)?'<span class="chip ex">veu gravada</span>':''}${t.serie?`<span class="chip ex">mateix tema · nivell ${t.nivell} de 3</span>`:''}${own?'<span class="chip ex">meu</span>':''}</div><p>${esc(t.body)}</p>${t.ia?'<p style="font-size:.78rem;color:var(--muted);margin-top:-4px">Generat amb IA (Claude) i revisat per Sandra Fortanet.</p>':''}<div class="acts"><button class="btn sm primary" data-read="${t.id}">Llig-lo</button><button class="btn sm" data-listen="${t.id}">Escolta'l</button>${own?`<button class="btn sm" data-edittext="${t.id}">Edita</button><button class="btn sm" data-deltext="${t.id}">Esborra</button>`:''}</div></div>`;
+  const card=(t,own)=>`<div class="tcard"><h4>${esc(t.title)}</h4><div class="meta"><span class="chip">${t.lang==='ca'?'Valencià':'Castellà'}</span><span class="chip">${tokenize(t.body).length} paraules</span>${textDifficulty(t.body)!=null?`<span class="chip dif">Dificultat ${textDifficulty(t.body)} · ${difLabel(textDifficulty(t.body))}</span>`:''}${recOf(t)?'<span class="chip ex">veu gravada</span>':''}${t.serie?`<span class="chip ex">mateix tema · nivell ${t.nivell} de 3</span>`:''}${own?'<span class="chip ex">meu</span>':''}</div><p>${esc(t.body)}</p>${t.ia?'<p style="font-size:.78rem;color:var(--muted);margin-top:-4px">Generat amb IA (Claude) i revisat per Sandra Fortanet.</p>':''}<div class="acts"><button class="btn sm primary" data-read="${t.id}">Llig-lo</button><button class="btn sm" data-listen="${t.id}">Escolta'l</button>${own?'':`<button class="btn sm" data-link="${t.id}">Copia l'enllaç</button>`}${own?`<button class="btn sm" data-edittext="${t.id}">Edita</button><button class="btn sm" data-deltext="${t.id}">Esborra</button>`:''}</div></div>`;
   Object.entries(CICLES).forEach(([k,v])=>{
     const ts=TEXTS.filter(t=>t.cicle===k).map(t=>card(t,false)).concat(lib.filter(t=>t.cicle===k).map(t=>card(t,true)));
     h+=`<h3 class="cicle-h">${esc(v)}</h3><div class="cards">${ts.join('')}</div>`;
@@ -2491,6 +2527,7 @@ function renderLibrary(){
   $('library').innerHTML=h;
 }
 $('library').addEventListener('click',e=>{
+  const lk=e.target.closest('[data-link]');if(lk){copyStudentLink(lk.dataset.link);return;}
   const ed=e.target.closest('[data-edittext]');if(ed){const t=store.get('resso.library',[]).find(x=>x.id===ed.dataset.edittext);if(t)openTextForm(t);return;}
   const r=e.target.closest('[data-read]'),l=e.target.closest('[data-listen]'),d=e.target.closest('[data-deltext]');
   if(r||l){$('textSel').value=(r||l).dataset.read||(r||l).dataset.listen;const t=currentText();const c=COURSES.find(c=>c.cicle===t.cicle);if(c&&courseById($('course').value).cicle!==t.cicle)$('course').value=c.id;showTab('llig');loadText();if(l)playModel();}
@@ -2799,7 +2836,7 @@ function showTab(k){
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);window.scrollTo({top:0,behavior:'smooth'});});
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{showTab(b.dataset.goto);window.scrollTo({top:0,behavior:'smooth'});});
 document.querySelectorAll('.g-switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.g-switch button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('g-alumnat').hidden=b.dataset.g!=='alumnat';$('g-docent').hidden=b.dataset.g!=='docent';});
-if(!store.get('resso.seenGuide',false)){store.set('resso.seenGuide',true);setTimeout(()=>toast("Primera vegada? Mira la pestanya «Guia».",5000),1200);}
+if(!ALUM&&!store.get('resso.seenGuide',false)){store.set('resso.seenGuide',true);setTimeout(()=>toast("Primera vegada? Mira la pestanya «Guia».",5000),1200);}
 $('bStart').onclick=startReading;
 $('bStop').onclick=stopReading;
 $('bReset').onclick=()=>{if(running){if(REC.on){REC.on=false;try{REC.r.abort();}catch(e){}}stopRecorder().then(releaseMic);if(timerId){clearInterval(timerId);timerId=null;}setRunning(false);}loadText();};
@@ -2849,14 +2886,20 @@ $('pMain').onclick=()=>{
     if(!KAR.active&&KAR.ended){setStep(PR.step+1);return;}
     modelToggle();return;
   }
-  if(PR.run)soloStop();else soloStart();
+  if(PR.run)soloStop();
+  else if(PR.done&&PR.full&&!PR.quiz&&pracQuizPending())pracQuizOpen();
+  else{const q=PR.quiz;soloStart();if(q)$('reading').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});}
 };
+$('bOpts').onclick=()=>{const o=document.body.classList.toggle('opts');$('bOpts').setAttribute('aria-expanded',String(o));};
+$('bLink').onclick=()=>copyStudentLink(S.text.id);
+$('bExample').onclick=()=>{if(running)return;loadText();runSimulation(true);};
 $('pSlow').onclick=()=>modelSetSlow(true);$('pNorm').onclick=()=>modelSetSlow(false);
 $('pPrev').onclick=()=>modelSeekSentence(-1);$('pNext').onclick=()=>modelSeekSentence(1);
 $('pRestart').onclick=()=>modelPlay(0);
 $('pTap').onchange=()=>{try{localStorage.setItem('resso.tap',$('pTap').checked?'1':'');}catch(e){}pracUI();};
 try{$('pTap').checked=!!localStorage.getItem('resso.tap');}catch(e){}
 $('pracRes').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;
+  if(b.dataset.pr==='again'){soloStart();$('reading').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});return;}
   if(b.dataset.pr==='listen'){setStep(1);$('reading').scrollIntoView({block:'start',behavior:'smooth'});return;}
   setPurpose('aval');S.states=S.words.map(()=>'ok');renderReading();$('reading').scrollIntoView({block:'center',behavior:'smooth'});});
 $('tSerie').addEventListener('click',e=>{const b=e.target.closest('[data-serie-text]');if(!b||running)return;$('textSel').value=b.dataset.serieText;loadText();});
@@ -2871,11 +2914,12 @@ fillCourseSelects();
 fillTextSelect();
 $('course').value=store.get('resso.lastCourse','1E');
 pickTextForCourse();
+if(ALUM){$('textSel').value=LINK_ID;const c=COURSES.find(c=>c.cicle===currentText().cicle);if(c&&courseById($('course').value).cicle!==c.cicle)$('course').value=c.id;}
+else if(LINK_ID)setTimeout(()=>toast("No he trobat el text d'este enllaç. Tria'n un de la llista.",5000),300);
 if(!SR&&CFG.asr==='browser')$('modeSel').value='manual';
 seedIfEmpty();
 applyReadingLook();
 loadText();
-if(PURPOSE==='aval')runSimulation(true);
 if('speechSynthesis' in window){fillBrowserVoices();speechSynthesis.onvoiceschanged=fillBrowserVoices;}
 renderDiag();
 let installEvt=null;

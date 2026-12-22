@@ -1,6 +1,6 @@
 /* Ressò: funcionament sense connexió. L'app es guarda en la primera visita; la veu gravada de cada text
    es guarda la primera vegada que s'obri eixe text (no es descarreguen totes de colp). */
-const C='resso-v12',A='resso-audio-v1';
+const C='resso-v13',A='resso-audio-v1';
 const SHELL=['./','index.html','icon.svg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==A).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
