@@ -114,7 +114,41 @@ textarea{width:100%;min-height:120px;background:var(--surface);border:1px solid 
 .reading.clickable .w:hover{outline:1px dashed var(--muted)}
 .w.reached{background:var(--accent-soft)}
 .w.current{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 3px var(--accent);border-radius:3px}
-.w.speaking{background:var(--speak);box-shadow:0 0 0 2px var(--speak)}
+.w.current{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.w.cursent{background:var(--accent-soft);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px;border-radius:0}
+.reading.tappable .w{cursor:pointer}
+.serie{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--ins);border-radius:8px;background:var(--surface-2);font-size:.9rem}
+.serie p{margin:0 0 8px;line-height:1.45}.serie .lv{display:flex;flex-wrap:wrap;gap:8px}.serie .btn{min-height:40px;text-align:left}
+.readtip{margin:0 0 12px;font-size:.9rem;line-height:1.45;color:var(--ink)}
+.tcredit{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+.novoice{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--om);border-radius:8px;background:var(--om-soft);color:#3a2a08;font-size:.92rem;line-height:1.45}
+body.prac #bModel{display:none}
+body.prac .grid{grid-template-columns:minmax(0,1fr)}body.prac .grid>aside{display:none}
+.prac-box{display:none}
+#pracBox{margin:0 0 14px}
+body.prac .prac-box{display:block}
+.psteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.psteps button{min-height:52px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
+.psteps button b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.9rem}
+.psteps button[aria-current]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);text-decoration:underline;text-underline-offset:4px}
+.psteps button[aria-current] b{background:var(--accent);color:var(--accent-ink)}
+.psteps button[hidden]{display:none}
+.pmsg{margin:0 0 4px;line-height:1.45}
+.pkeys{margin:0;font-size:.8rem;color:var(--muted)}
+#pracBar{position:sticky;bottom:0;z-index:5;margin-top:12px;background:var(--surface);border-top:1px solid var(--line)}
+.pbar{padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.big{min-height:56px;padding:12px 26px;font-size:1.1rem;border-radius:12px}
+.btn.big svg{width:22px;height:22px}
+.pbar .btn:not(.big){min-height:48px}
+.pgroup{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pgroup[hidden]{display:none}
+.pspeed{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pspeed button{min-height:48px;padding:8px 14px;border:0;background:var(--surface);cursor:pointer;font-weight:600}
+.pspeed button+button{border-left:1px solid var(--line)}
+.pspeed button[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 -4px 0 var(--accent)}
+.pbar label.chk{display:flex;gap:8px;align-items:center;min-height:48px;cursor:pointer;font-size:.92rem}
+.pbar label.chk input{width:20px;height:20px}
+@media (max-width:520px){.pbar{gap:8px}.pbar .btn.big{flex:1 1 100%;justify-content:center;min-height:52px}.pbar{gap:6px}.pspeed button{padding:8px 8px;font-size:.92rem}.pbar .btn:not(.big){padding:9px 9px}#pRestart span{display:none}.psteps button{flex-direction:column;gap:3px;font-size:.88rem}.pkeys{display:none}}
+@media (pointer:coarse){.pkeys{display:none}}
 .w.sub{background:var(--sub-soft);text-decoration:underline wavy var(--sub);text-underline-offset:5px;text-decoration-thickness:1.5px}
 .w.om{background:var(--om-soft);text-decoration:line-through var(--om);text-decoration-thickness:2px}
 .w.selfc{background:var(--accent-soft);text-decoration:underline dotted var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
@@ -339,7 +373,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
 
 @media print{
   body{background:#fff;color:#000}
-  nav.tabs,.setup,#customWrap,.toolbar,.controls,.acts,#micNotice,.hint,#exBanner,.stack,.live,.brand p,#ruler{display:none!important}
+  nav.tabs,.setup,#customWrap,.toolbar,.controls,.prac-box,.serie,.novoice,.acts,#micNotice,.hint,#exBanner,.stack,.live,.brand p,#ruler{display:none!important}
   .grid,section.after{display:block}
   .sheet,.box{border:1px solid #999;break-inside:avoid;margin-bottom:12px}
   #printHead{display:block;margin-bottom:10px;font-size:.95rem}
@@ -369,20 +403,13 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
   <!-- ============ LECTURA ============ -->
   <section class="panel" id="p-llig">
     <div class="purpose" role="radiogroup" aria-label="Què vols fer?">
-      <label><input type="radio" name="purpose" value="prac"><b>Practicar</b><small>El verd marca el ritme i l'alumne/a el seguix. Funciona en qualsevol navegador.</small></label>
+      <label><input type="radio" name="purpose" value="prac"><b>Practicar</b><small>Tres passos: escolta, llegim junts i ara tu. Funciona en qualsevol navegador.</small></label>
       <label><input type="radio" name="purpose" value="aval"><b>Avaluar</b><small>L'alumne/a llig sense ajuda i Ressò analitza la lectura en acabar.</small></label>
     </div>
     <div class="setup">
       <div class="field"><label for="student">Alumne/a núm.</label><input id="student" type="number" min="1" max="99" value="7"></div>
       <div class="field"><label for="course">Curs</label><select id="course"></select></div>
       <div class="field" style="flex:1 1 260px"><label for="textSel">Text</label><select id="textSel"></select></div>
-      <div class="field prac-only"><label for="pacSel">Com avança el verd</label>
-        <select id="pacSel"><option value="auto">Sol, al ritme triat</option><option value="key">Quan l'alumne/a toca (o prem espai)</option></select>
-      </div>
-      <div class="field prac-only" id="pacRateF"><label for="pacRate">Ritme (paraules/minut)</label>
-        <div class="pacrate"><button type="button" class="btn sm" id="pacMinus" aria-label="Més a poc a poc">−</button><input id="pacRate" type="number" min="20" max="220" step="5" value="70"><button type="button" class="btn sm" id="pacPlus" aria-label="Més ràpid">+</button></div>
-      </div>
-      <div class="field prac-only" id="pacWaitF"><label class="chk"><input type="checkbox" id="pacWait"> Espera si l'alumne/a para de llegir</label><span class="hint" style="margin:0">Usa el micròfon només per a saber si parla.</span></div>
       <div class="field aval-only"><label for="modeSel">Mode</label>
         <select id="modeSel">
           <option value="mic">Micròfon</option>
@@ -408,11 +435,11 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
           <div id="exBanner" class="banner" hidden>Exemple de lectura simulada perquè veges com funciona. Prem «Nova lectura» per a començar.</div>
           <div class="sheet-head">
             <h2 id="tTitle"></h2>
-            <div class="meta"><span class="chip" id="tLang"></span><span class="chip" id="tWords"></span><span class="chip dif" id="tDif" title="Dificultat estimada del text (0-100): llargària de les frases i de les paraules"></span></div>
+            <div class="meta"><span class="chip" id="tLang"></span><span class="chip" id="tWords"></span><span class="chip ex" id="tNivell" hidden></span><span class="chip dif" id="tDif" title="Dificultat estimada del text (0-100): llargària de les frases i de les paraules"></span></div>
           </div>
           <div class="toolbar">
             <button class="btn sm" id="bModel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg><span>Escolta el model</span></button>
-            <button class="btn sm" id="bMyVoice" aria-expanded="false" aria-controls="myVoice"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg><span>Veu gravada</span></button>
+            <button class="btn sm" id="bMyVoice" aria-expanded="false" aria-controls="myVoice"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg><span>La meua gravació</span></button>
             <span class="sep"></span>
             <label class="lbl" for="fontSel" style="margin:0">Lletra</label>
             <select id="fontSel"><option value="literata">Literata</option><option value="andika">Andika (primers lectors)</option><option value="upper">MAJÚSCULES</option></select>
@@ -422,20 +449,48 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
             <button class="btn sm" id="bPrep" aria-pressed="false" title="Mostra un propòsit de lectura i les paraules clau abans de llegir">Prepara la lectura</button>
           </div>
           <div class="myvoice" id="myVoice" hidden>
-            <p>Grava una lectura model d'este text o puja'n un àudio. «Escolta el model» la farà sonar en lloc de la veu sintètica. Si graves en Chrome o Edge, Ressò sincronitza la gravació paraula a paraula i el tutor també la fa servir per a pronunciar les paraules i les frases. La gravació es queda només en este navegador; per a passar-la a un altre ordinador, ves a «Ajustos» › «Lectures model gravades».</p>
+            <p>Grava una lectura model d'este text o puja'n un àudio. Si n'hi ha, sonarà la teua gravació en lloc de la veu del text. Si graves en Chrome o Edge, Ressò sincronitza la gravació paraula a paraula i el tutor també la fa servir per a pronunciar les paraules i les frases. La gravació es queda només en este navegador; per a passar-la a un altre ordinador, ves a «Ajustos» › «Lectures model gravades».</p>
             <button class="btn sm" id="mvRec">Grava</button>
             <label class="btn sm" for="mvFile">Puja un àudio</label><input type="file" id="mvFile" accept="audio/*" hidden>
             <button class="btn sm" id="mvDel" disabled>Esborra la gravació</button>
             <span class="st" id="mvState" aria-live="polite"></span>
           </div>
+          <div class="prac-box" id="pracBox">
+          <nav class="psteps" aria-label="Passos de la pràctica">
+            <button type="button" id="ps1"><b>1</b><span>Escolta</span></button>
+            <button type="button" id="ps2"><b>2</b><span>Llegim junts</span></button>
+            <button type="button" id="ps3"><b>3</b><span>Ara tu</span></button>
+          </nav>
+          <p class="pmsg" id="pMsg" aria-live="polite"></p>
+          <p class="pkeys" id="pKeys">Amb el teclat: la barra d'espai pausa i continua; les fletxes ← i → canvien de frase.</p>
+          </div>
+          <div class="novoice" id="noVoice" role="status" hidden></div>
+          <div class="serie" id="tSerie" hidden></div>
+          <p class="readtip" id="tTip" hidden></p>
           <div class="prep" id="prepBox" hidden></div>
           <div class="reading-wrap" id="readingWrap">
             <div id="ruler" hidden></div>
             <div class="reading" id="reading"></div>
           </div>
-          <div class="live" id="live"></div>
-          <div class="pracres" id="pracRes" hidden aria-live="polite"></div>
-          <div class="controls">
+          <p class="tcredit" id="tCredit" hidden>Text i preguntes generats amb IA (Claude) i revisats per Sandra Fortanet.</p>
+          <div class="live" id="live" aria-live="polite"></div>
+          <div class="prac-box" id="pracBar">
+            <div class="pracres" id="pracRes" hidden aria-live="polite"></div>
+            <div class="pbar">
+              <button type="button" class="btn primary big" id="pMain"></button>
+              <div class="pgroup" id="pVoice">
+                <div class="pspeed" role="group" aria-label="Velocitat de la veu"><button type="button" id="pSlow" aria-pressed="false">Més lent</button><button type="button" id="pNorm" aria-pressed="true">Normal</button></div>
+                <button type="button" class="btn" id="pPrev" aria-label="Frase anterior" title="Frase anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zm3.5 7L20 5v14z"/></svg></button>
+                <button type="button" class="btn" id="pNext" aria-label="Frase següent" title="Frase següent"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5l10.5 7L4 19z"/></svg></button>
+                <button type="button" class="btn" id="pRestart" aria-label="Des del principi" title="Des del principi" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span>Des del principi</span></button>
+              </div>
+              <div class="pgroup" id="pSolo" hidden>
+                <label class="chk"><input type="checkbox" id="pTap"> Marque jo cada paraula amb un toc</label>
+                <span class="timer" id="pTime">0:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="controls aval-only">
             <button class="btn primary" id="bStart"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg><span>Comença a llegir</span></button>
             <button class="btn rec" id="bStop" hidden><span class="dot" aria-hidden="true"></span><span>He acabat</span></button>
             <canvas id="meter" width="240" height="64" hidden aria-hidden="true"></canvas>
@@ -567,8 +622,8 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
           <p class="lead">El mateix ordre per a cada alumne/a.</p>
           <ol class="steps">
             <li class="step"><div><h4>Prepara la lectura</h4><p>Posa el número de l'alumne/a (mai el nom), el curs i el text. La dificultat del text apareix al costat del títol.</p></div><div class="mock"><span class="btn sm">Alumne/a núm. 7</span><span class="btn sm">3r de Primària</span><span class="chip dif">Dificultat 32 · intermèdia</span></div></li>
-            <li class="step"><div><h4>Practicar o avaluar</h4><p><b>Practicar</b>: el verd avança al ritme que tries (o amb un toc) i l'alumne/a el seguix. No necessita reconeixement de veu, així que funciona en qualsevol navegador. Puja el ritme de 10 en 10 a mesura que millora. <b>Avaluar</b>: l'alumne/a llig sense ajuda i, en acabar, Ressò marca la lectura. Tria <b>Micròfon</b> (Chrome o Edge, o Scribe en qualsevol navegador) o <b>Marcatge manual</b>, i <b>1 minut</b> per a la prova estàndard de fluïdesa.</p></div><div class="mock"><span class="btn sm">Practicar</span><span class="btn sm">Avaluar</span><span class="btn sm">1 minut</span></div></li>
-            <li class="step"><div><h4>Lectura model (opcional)</h4><p>«Escolta el model» llig el text amb les paraules ressaltades. Si graves la teua lectura amb «Veu gravada», sonarà eixa.</p></div><div class="mock"><span class="btn sm">🔊 Escolta el model</span><span class="btn sm">🎙 Veu gravada</span></div></li>
+            <li class="step"><div><h4>Practicar o avaluar</h4><p><b>Practicar</b>: tres passos. En «Escolta», la veu llig i el verd l'acompanya; en «Llegim junts», la veu va més lenta i l'alumne/a llig alhora; en «Ara tu», llig a soles, sense veu ni verd. No necessita reconeixement de veu, així que funciona en qualsevol navegador. <b>Avaluar</b>: l'alumne/a llig sense ajuda i, en acabar, Ressò marca la lectura. Tria <b>Micròfon</b> (Chrome o Edge, o Scribe en qualsevol navegador) o <b>Marcatge manual</b>, i <b>1 minut</b> per a la prova estàndard de fluïdesa.</p></div><div class="mock"><span class="btn sm">Practicar</span><span class="btn sm">Avaluar</span><span class="btn sm">1 minut</span></div></li>
+            <li class="step"><div><h4>Lectura model (opcional)</h4><p>«Escolta el model» llig el text amb les paraules ressaltades. Els textos en valencià de Ressò ja porten una veu gravada. Si graves la teua lectura amb «La meua gravació», sonarà la teua.</p></div><div class="mock"><span class="btn sm">🔊 Escolta el model</span><span class="btn sm">🎙 La meua gravació</span></div></li>
             <li class="step"><div><h4>Revisa el resultat</h4><p>Corregix qualsevol marca clicant la paraula. Valora la prosòdia (1-4) per a completar l'índex de fluïdesa.</p></div><div class="mock"><span class="w sub">mar</span><span class="w selfc">quilòmetres</span><span class="w om">de</span></div></li>
             <li class="step"><div><h4>Desa i decidix</h4><p>«Desa a l'aula» guarda la sessió. «Què faig ara?» proposa el pas següent i l'«Aula» agrupa l'alumnat.</p></div><div class="mock"><span class="btn primary sm">Desa a l'aula</span><span class="btn sm">Què faig ara?</span></div></li>
           </ol>
@@ -739,7 +794,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
 
     <div class="settings-sec">
       <h3>Veu del model lector</h3>
-      <p>És la veu que llig el text com a model i que pronuncia les paraules en el tutor. Les veus del navegador són gratuïtes; ElevenLabs dona una veu molt més natural en valencià.</p>
+      <p>Els textos en valencià de Ressò porten una veu gravada: sonen igual en tots els dispositius i no depenen d'estos ajustos. Ací tries la veu dels altres textos (els castellans i els que afiges tu). Ressò només usa una veu del dispositiu si és de la llengua del text; si no n'hi ha cap, no llig amb una altra. ElevenLabs és una alternativa de pagament amb veus més naturals.</p>
       <div class="seg" role="radiogroup" aria-label="Motor de veu">
         <label><input type="radio" name="ttsEngine" value="browser" id="ttsBrowser">Veus del navegador (gratuïtes)</label>
         <label><input type="radio" name="ttsEngine" value="eleven" id="ttsEleven">ElevenLabs</label>
@@ -770,7 +825,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
         <button class="btn sm" id="bClearCache" style="margin-top:12px">Esborra l'àudio guardat</button>
       </div>
 
-      <div class="field" style="margin-top:16px;max-width:360px"><label for="rate">Velocitat del model: <span id="rateVal"></span></label><input id="rate" type="range" min="0.6" max="1.2" step="0.05"></div>
+      <div class="field" style="margin-top:16px;max-width:360px"><label for="rate">Velocitat de la veu sintètica i de les teues gravacions: <span id="rateVal"></span></label><input id="rate" type="range" min="0.6" max="1.2" step="0.05"></div>
     </div>
 
     <div class="settings-sec">
@@ -805,7 +860,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
 
     <div class="settings-sec">
       <h3>Lectures model gravades</h3>
-      <p>Les gravacions fetes amb el botó «Veu gravada» es guarden en este navegador. Ací les pots descarregar totes en un fitxer per a passar-les a un altre ordinador o compartir-les amb altres docents, i carregar les que t'hagen passat.</p>
+      <p>Les gravacions fetes amb el botó «La meua gravació» es guarden en este navegador. Ací les pots descarregar totes en un fitxer per a passar-les a un altre ordinador o compartir-les amb altres docents, i carregar les que t'hagen passat.</p>
       <div class="row-actions"><button class="btn" id="bVoicesOut">Descarrega les gravacions</button><label class="btn" for="voicesIn">Carrega gravacions</label><input type="file" id="voicesIn" accept="application/json,.json" hidden></div>
       <p class="hint" id="voicesInfo"></p>
     </div>
@@ -840,6 +895,14 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
         <li><strong>Organitza.</strong> El panell «Aula» agrupa l'alumnat en tres grups de domini segons el curs, mostra l'evolució de cada alumne/a i dels tipus d'error, i recull les paraules que més li costen.</li>
       </ul>
 
+      <h3>La veu que llig</h3>
+      <ul>
+        <li><strong>Veu gravada.</strong> Els textos en valencià de Ressò porten una veu gravada. Sonen igual en qualsevol navegador i dispositiu, sense configurar res, i la paraula marcada va sempre amb la veu: en pausar, en saltar a una altra paraula i en canviar la velocitat («Més lent» o «Normal»).</li>
+        <li><strong>Textos sense gravació.</strong> Per als textos castellans i per als que afig el professorat, Ressò usa una veu del dispositiu només si és de la llengua del text, i marca la frase sencera. Si no n'hi ha cap, no llig amb una veu d'una altra llengua: es pot practicar en el pas «Ara tu» o gravar una lectura pròpia amb «La meua gravació».</li>
+        <li><strong>Practicar en tres passos.</strong> «Escolta» (la veu llig i el verd l'acompanya), «Llegim junts» (la veu va més lenta i l'alumne/a llig alhora) i «Ara tu» (sense veu i sense verd automàtic).</li>
+        <li><strong>Mateix tema, tres nivells.</strong> Els tres textos sobre el Tribunal de les Aigües tracten el mateix tema amb tres nivells de dificultat, perquè el professorat puga donar-ne un a cada alumne/a. Estos textos i les seues preguntes han sigut generats amb IA (Claude) i revisats per Sandra Fortanet.</li>
+      </ul>
+
       <h3>Per a Primària</h3>
       <ul>
         <li>Textos curts per al primer cicle i més llargs per al segon i el tercer.</li>
@@ -862,8 +925,8 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
       <ul>
         <li><strong>Funciona en qualsevol navegador:</strong> la lectura model gravada, el marcatge manual, l'índex de fluïdesa, el tutor, la comprensió, l'aula i la biblioteca.</li>
         <li><strong>Reconeixement automàtic de la veu de l'alumnat:</strong> en Firefox no està disponible i en Chromium sovint no funciona. Cal Google Chrome o Microsoft Edge, o bé ElevenLabs Scribe, que funciona també en Firefox.</li>
-        <li><strong>Veus sintètiques:</strong> en Linux solen ser de poca qualitat. Per això és millor gravar una lectura model de cada text.</li>
-        <li><strong>Sense connexió:</strong> en Chrome, Edge o Chromium, després de la primera visita, l'app continua obrint-se sense internet, i es pot instal·lar com una aplicació des del menú del navegador. També la pots <a href="resso-app.zip" download>descarregar en un fitxer .zip</a>: el descomprimixes i obris <code>index.html</code>.</li>
+        <li><strong>Veus sintètiques:</strong> en Linux solen ser de poca qualitat o no n'hi ha en valencià. Els textos en valencià de Ressò no en depenen, perquè porten veu gravada; per als altres, és millor gravar una lectura model de cada text.</li>
+        <li><strong>Sense connexió:</strong> en Chrome, Edge o Chromium, després de la primera visita, l'app continua obrint-se sense internet, i es pot instal·lar com una aplicació des del menú del navegador. També la pots <a href="resso-app.zip" download>descarregar en un fitxer .zip</a> (amb les veus gravades incloses): el descomprimixes i obris <code>index.html</code>.</li>
       </ul>
 
       <h3>Instal·lar Ressò com una app</h3>
@@ -885,7 +948,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
         <li>Castejón i Menéndez (2025): l'avaluació i el reforç de la competència lectora a l'aula.</li>
       </ul>
 
-      <p>Practicar i avaluar van per separat. La pràctica guiada (el verd marca el ritme, amb pauses a les comes i als punts) s'inspira en la lectura repetida (Samuels, 1979) i en la lectura amb ritme marcat (Breznitz, 2006). L'avaluació es fa sense cap marca que avance, perquè el color podria condicionar el ritme de l'alumne/a i falsejar la mesura.</p>
+      <p>Practicar i avaluar van per separat. La pràctica guiada (escoltar un model, llegir alhora que la veu i llegir a soles) s'inspira en la lectura repetida (Samuels, 1979). L'avaluació es fa sense cap marca que avance, perquè el color podria condicionar el ritme de l'alumne/a i falsejar la mesura.</p>
 
       <h3>Límits i validesa</h3>
       <p>Ressò és una ferramenta de pràctica i de seguiment formatiu fonamentada en la ciència de la lectura. No és una prova estandarditzada ni diagnòstica: per a això hi ha instruments validats (per exemple, PROLEC-R o TECLE) i l'orientació del centre.</p>
@@ -907,7 +970,7 @@ footer.credit-line{margin-top:40px;padding-top:16px;border-top:1px solid var(--l
   </footer>
 </div>
 <div class="toast" id="toast" hidden></div>
-<audio id="player" preload="auto" hidden></audio>
+<audio id="player" preload="metadata" hidden></audio>
 
 <script>
 /* =========================================================
@@ -929,7 +992,7 @@ const CICLES={C1:'Primària · 1r cicle (1r i 2n)',C2:'Primària · 2n cicle (3r
 const courseById=id=>COURSES.find(c=>c.id===id)||COURSES[6];
 
 const TEXTS=[
- {id:'tortuga',lang:'ca',cicle:'C1',title:'La tortuga Tina',
+ {id:'tortuga',lang:'ca',rec:'val-01-tortuga',cicle:'C1',title:'La tortuga Tina',
   body:"La tortuga Tina viu al jardí de l'escola. És xicoteta i té la closca verda. Cada matí, els xiquets li porten fulles d'enciam. Tina menja a poc a poc. Quan fa fred, s'amaga davall de la terra i dorm fins a la primavera. Tots la cuiden molt.",
   qs:[{t:'Literal',q:'Què li porten els xiquets a Tina?',o:["Fulles d'enciam",'Trossos de pa','Pomes'],a:0},
       {t:'Inferencial',q:"Per què s'amaga Tina davall de la terra quan fa fred?",o:['Perquè està enfadada','Per a protegir-se del fred mentre dorm','Perquè vol jugar a amagar-se'],a:1},
@@ -939,7 +1002,7 @@ const TEXTS=[
   qs:[{t:'Literal',q:'¿De qué color es el globo de Lucas?',o:['Azul','Rojo','Amarillo'],a:1},
       {t:'Inferencial',q:'¿Por qué sonríe Lucas al final?',o:['Porque recupera el globo','Porque su abuela le ayuda a verlo de otra manera','Porque le compran otro globo'],a:1},
       {t:'Crítica',q:'¿Cómo es la abuela de Lucas?',o:['Cariñosa','Despistada','Enfadada'],a:0}]},
- {id:'orenetes',lang:'ca',cicle:'C2',title:'Les orenetes',
+ {id:'orenetes',lang:'ca',rec:'val-02-orenetes',cicle:'C2',title:'Les orenetes',
   body:"Cada primavera, les orenetes tornen al nostre poble. Han passat l'hivern a l'Àfrica, on fa calor i hi ha molts insectes per a menjar. El viatge és molt llarg: travessen la mar i el desert volant durant setmanes. Quan arriben, busquen el niu de l'any passat, fet de fang i palla, davall de les teulades. Si està trencat, l'arreglen amb paciència. Després ponen els ous i, al cap d'unes setmanes, naixen els pollets, que obrin el bec cada vegada que els pares s'acosten.",
   qs:[{t:'Literal',q:"On passen l'hivern les orenetes?",o:["A l'Àfrica",'Al nostre poble','Al desert'],a:0},
       {t:'Inferencial',q:"Per què se'n van a l'Àfrica a l'hivern?",o:['Perquè no els agrada el poble','Perquè allà troben calor i menjar','Per a fer nius nous'],a:1},
@@ -949,7 +1012,7 @@ const TEXTS=[
   qs:[{t:'Literal',q:'¿Cuántos dientes de leche tienen los niños?',o:['Veinte','Treinta y dos','Diez'],a:0},
       {t:'Inferencial',q:'¿Por qué hay que cuidar tanto los dientes definitivos?',o:['Porque son más blancos','Porque ya no se vuelven a cambiar','Porque duelen más'],a:1},
       {t:'Crítica',q:'¿Qué pretende el texto?',o:['Contar una historia','Informar y dar consejos','Hacer reír'],a:1}]},
- {id:'paraules',lang:'ca',cicle:'C3',title:'Les paraules que viatgen',
+ {id:'paraules',lang:'ca',rec:'val-03-paraules',cicle:'C3',title:'Les paraules que viatgen',
   body:"Moltes paraules que fem servir cada dia han vingut de molt lluny. «Sucre», «arròs» i «taronja» ens van arribar de l'àrab fa més de mil anys, quan els andalusins conreaven estes terres i hi van portar noves plantes i tècniques de reg. «Xocolate» i «tomaca» van vindre d'Amèrica, amb els productes que arribaven en vaixell. I paraules més noves, com «futbol» o «esport», les hem agafades de l'anglés. Les llengües són com persones que viatgen: canvien, aprenen i es barregen amb les altres. Per això, quan busquem l'origen d'una paraula, descobrim també una part de la història.",
   qs:[{t:'Literal',q:"D'on ens va arribar la paraula «arròs»?",o:["De l'anglés","De l'àrab","D'Amèrica"],a:1},
       {t:'Inferencial',q:'Per què «xocolate» i «tomaca» van arribar amb els vaixells?',o:["Perquè arribaven alhora que els productes d'Amèrica",'Perquè eren paraules de mariners','Perquè es van inventar al port'],a:0},
@@ -959,12 +1022,12 @@ const TEXTS=[
   qs:[{t:'Literal',q:'¿De qué está formada la luz del sol?',o:['Solo de luz blanca','De todos los colores del arcoíris','De luz azul'],a:1},
       {t:'Inferencial',q:'¿Por qué el cielo se ve rojizo al atardecer?',o:['Porque el sol se enfría','Porque la luz recorre más atmósfera y pierde el azul','Porque hay más nubes'],a:1},
       {t:'Crítica',q:'¿Qué tipo de texto es?',o:['Un texto explicativo','Un cuento','Un poema'],a:0}]},
- {id:'columbretes',lang:'ca',cicle:'ESO',title:'El far de les Columbretes',
-  body:"A més de cinquanta quilòmetres de la costa de Castelló, enmig de la mar, s'alcen les illes Columbretes. Són les restes d'un volcà antic que fa milers d'anys que dorm. Durant molt de temps, els mariners temien estes aigües, perquè les roques amagades trencaven els vaixells a la nit. Per això, a mitjan segle XIX es va construir un far a l'illa Grossa. Els farers hi vivien amb les seues famílies, lluny de tot, i rebien provisions només quan el temps ho permetia. Hui el far funciona de manera automàtica i les illes són una reserva natural protegida. Només es pot desembarcar-hi amb autorització. Allà nien gavines i falcons, i viu una sargantana que no es troba en cap altre lloc del món.",
+ {id:'columbretes',lang:'ca',rec:'val-05-columbretes',cicle:'ESO',title:'El far de les Columbretes',
+  body:"A més de cinquanta quilòmetres de la costa de Castelló, enmig de la mar, s'alcen les illes Columbretes. Són les restes d'un volcà antic que fa milers d'anys que dorm. Durant molt de temps, els mariners temien estes aigües, perquè les roques amagades trencaven els vaixells de nit. Per això, a mitjan segle XIX es va construir un far a l'illa Grossa. Els farers hi vivien amb les seues famílies, lluny de tot, i rebien provisions només quan el temps ho permetia. Hui el far funciona de manera automàtica i les illes són una reserva natural protegida. Només s'hi pot desembarcar amb autorització. Allà hi ha gavines i falcons, i viu una sargantana que no es troba en cap altre lloc del món.",
   qs:[{t:'Literal',q:'Què són, en realitat, les illes Columbretes?',o:["Les restes d'un volcà antic",'Un escull de corall',"Trossos que s'han separat de la costa"],a:0},
       {t:'Inferencial',q:'Per què els farers rebien provisions només quan el temps ho permetia?',o:['Perquè no tenien diners per a comprar-ne',"Perquè amb mala mar els vaixells no podien arribar a l'illa",'Perquè el far ja funcionava sol'],a:1},
       {t:'Crítica',q:'Quin és el propòsit principal del text?',o:['Convéncer el lector de visitar les illes','Narrar una aventura de mariners','Informar sobre un lloc i la seua història'],a:2}]},
- {id:'badall',lang:'ca',cicle:'ESO',title:'Per què badallem?',
+ {id:'badall',lang:'ca',rec:'val-04-badallem',cicle:'ESO',title:'Per què badallem?',
   body:"Badallar és un gest que fem tots, però la ciència encara no sap del cert per a què servix. Durant anys es va pensar que badallàvem perquè al cos li faltava oxigen, però diversos experiments han descartat esta idea. Una altra hipòtesi proposa que el badall ajuda a refredar el cervell quan s'escalfa massa. El que sí que sabem és que badallar s'encomana. Si veus algú que badalla, és molt probable que tu també ho faces al cap de pocs segons. Fins i tot pot passar si només llegixes la paraula badall. Alguns investigadors relacionen este contagi amb l'empatia, la capacitat de posar-nos en el lloc dels altres. Per això, diuen, badallem més quan qui badalla és un amic o un familiar.",
   qs:[{t:'Literal',q:'Quina idea sobre el badall han descartat els experiments?',o:['Que servix per a refredar el cervell','Que servix per a obtindre més oxigen',"Que s'encomana"],a:1},
       {t:'Inferencial',q:'Què vol mostrar el text quan diu que pot passar «si només llegixes la paraula badall»?',o:['Que el contagi no depén només de veure algú','Que la paraula és difícil de llegir','Que llegir produïx cansament'],a:0},
@@ -978,8 +1041,42 @@ const TEXTS=[
   body:"Cuando una abeja exploradora encuentra un campo lleno de flores, vuelve a la colmena y avisa a sus compañeras con un baile. Si las flores están cerca, da vueltas en círculo. Si están lejos, dibuja una especie de ocho y, en el tramo central, mueve el abdomen de un lado a otro. La dirección de ese tramo indica hacia dónde hay que volar, con el sol como referencia. La duración del movimiento señala la distancia: cuanto más largo es, más lejos está el alimento. Este lenguaje lo descifró el científico austriaco Karl von Frisch, que recibió el Premio Nobel en 1973. Gracias a él sabemos que los insectos también pueden compartir información precisa.",
   qs:[{t:'Literal',q:'¿Qué indica la duración del movimiento central?',o:['La dirección del vuelo','La cantidad de flores','La distancia hasta el alimento'],a:2},
       {t:'Inferencial',q:'Si una abeja baila dando vueltas en círculo, ¿qué entienden sus compañeras?',o:['Que las flores están cerca','Que hay peligro','Que las flores están lejos'],a:0},
-      {t:'Crítica',q:'¿Por qué crees que el texto menciona el Premio Nobel?',o:['Para contar la vida del científico','Para destacar la importancia del descubrimiento','Para explicar qué es un premio'],a:1}]}
+      {t:'Crítica',q:'¿Por qué crees que el texto menciona el Premio Nobel?',o:['Para contar la vida del científico','Para destacar la importancia del descubrimiento','Para explicar qué es un premio'],a:1}]},
+ /* Mateix tema en tres nivells: el Tribunal de les Aigües. Textos i preguntes generats amb IA (Claude) i revisats per Sandra Fortanet. */
+ {id:'aigua1',lang:'ca',rec:"val-06-aigua-1",cicle:'C2',serie:'aigues',nivell:1,ia:true,title:"Un jutge per a l'aigua",
+  tip:"Les dos exclamacions no sonen igual. Una és d'enfadat i l'altra, de disculpa.",
+  body:"A València hi ha un tribunal molt especial. No es reunix dins de cap edifici: es reunix al carrer, davant d'una porta de la catedral. Els dijous, quan toquen les dotze, huit llauradors amb una brusa negra s'asseuen davant de la gent. Han vingut a escoltar els veïns que s'han barallat per l'aigua de regar. —M'has deixat el camp sec! —diu un. —No me n'he adonat! —contesta l'altre. Els huit llauradors escolten, pensen i parlen en veu baixa. Al final, decidixen qui té raó. I tots han de fer cas de la decisió.",
+  qs:[{t:'Literal',q:"On es reunix este tribunal?",o:["Dins d'un edifici.","Al carrer, davant de la catedral.","En un camp de tarongers."],a:1},
+      {t:'Literal',q:"Per què s'han barallat els veïns?",o:["Per l'aigua de regar.","Per una brusa negra.","Per una porta trencada."],a:0},
+      {t:'Inferencial',q:"Per què creus que els jutges són llauradors?",o:["Perquè no tenen res més a fer.","Perquè viuen a la catedral.","Perquè saben com és d'important regar."],a:2}]},
+ {id:'aigua2',lang:'ca',rec:"val-07-aigua-2",cicle:'C3',serie:'aigues',nivell:2,ia:true,title:"Justícia a les dotze en punt",
+  tip:"Cal respectar les comes de les enumeracions i fer una pausa clara als dos punts.",
+  body:"A les dotze en punt, la campana del Micalet avisa la gent que passa per la plaça. És dijous i, davant de la porta dels Apòstols, huit llauradors amb brusa negra s'asseuen per a fer justícia. Cada un parla en nom d'una séquia de l'Horta de València. Si un regant ha malgastat l'aigua o ha deixat sec el camp del veí, ha d'explicar-se ací, a la vista de tots. No cal portar cap escrit: tot es diu de paraula. Els llauradors pregunten, escolten i decidixen en pocs minuts. Fa segles que ho fan així. Per això, l'any 2009, la UNESCO va reconéixer el Tribunal de les Aigües com a patrimoni immaterial de la humanitat.",
+  qs:[{t:'Literal',q:"Què representa cada llaurador del tribunal?",o:["Una séquia.","Un apòstol.","Una campana."],a:0},
+      {t:'Inferencial',q:"Què vol dir que «tot es diu de paraula»?",o:["Que cal cridar molt.","Que les respostes es canten.","Que es parla i no cal portar res escrit."],a:2},
+      {t:'Inferencial',q:"Què valora la UNESCO d'este tribunal?",o:["Que els llauradors porten roba nova.","Que manté viva una manera antiga de fer justícia.","Que té un edifici molt gran."],a:1}]},
+ {id:'aigua3',lang:'ca',rec:"val-08-aigua-3",cicle:'ESO',serie:'aigues',nivell:3,ia:true,title:"El tribunal més ràpid de València",
+  tip:"Hi ha frases llargues. Convé agrupar les paraules per sentit i no parar al mig d'una idea.",
+  body:"Quan un conflicte arriba a un jutjat, és habitual esperar mesos per a tindre una resposta. A València, en canvi, hi ha un tribunal que ho resol en pocs minuts i al mig del carrer. El Tribunal de les Aigües es reunix cada dijous no festiu, a les dotze del migdia, davant de la porta dels Apòstols de la catedral. El formen huit síndics, que representen les séquies de l'Horta i que també són llauradors. La seua faena és tan antiga com delicada: decidir com es repartix una aigua que mai no ha sobrat. El judici és oral i públic. El denunciat s'explica, els síndics deliberen i dicten una sentència contra la qual no es pot recórrer. Potser el secret de la seua llarga vida és eixe: els qui jutgen coneixen la terra, i els qui són jutjats confien en ells.",
+  qs:[{t:'Literal',q:"Què passa amb la sentència?",o:["S'envia per carta.","Tarda mesos a arribar.","És definitiva."],a:2},
+      {t:'Inferencial',q:"Què vol dir que l'aigua «mai no ha sobrat»?",o:["Que sempre ha sigut un bé escàs.","Que sempre n'hi ha hagut de més.","Que ningú no la vol."],a:0},
+      {t:'Inferencial',q:"Segons el text, per què ha durat tant el tribunal?",o:["Perquè la gent confia en els qui jutgen.","Perquè els síndics cobren molt.","Perquè està al costat de la catedral."],a:0}]}
 ];
+
+/* Veu gravada dels textos. Per a cada gravació: d = durada (s), f = paraules de cada frase, t = segon en què comença cada paraula.
+   Els temps van dins del codi (i no en un JSON a part) perquè la versió descarregada, oberta des del disc, no pot fer fetch.
+   Per a afegir veu a un altre text (també en castellà): posa el fitxer en audio/<nom>.mp3, afig ací els seus temps
+   amb la clau <nom> i escriu rec:'<nom>' en el text. No cal tocar res més. */
+const VEUS={
+ "val-01-tortuga":{d:21.93,f:[8,7,8,6,14,4],t:[0.38,0.54,1.12,1.8,2.08,2.26,2.62,2.7,3.94,4.08,5.08,5.16,5.28,5.4,5.74,6.9,7.36,8.28,8.56,9.28,9.42,9.82,10.18,11.86,12.32,12.86,12.94,13.12,13.26,14.58,14.68,14.88,15.84,16.4,17.02,17.08,17.28,17.58,17.66,18.36,18.58,18.72,18.78,20.2,20.42,20.58,20.92]},
+ "val-02-orenetes":{d:37.89,f:[8,16,14,17,6,22],t:[0.42,0.74,1.58,1.8,2.82,3.12,3.22,3.58,4.6,4.76,5.1,5.42,5.56,6.7,6.8,7.08,7.54,7.72,7.8,7.98,8.2,8.96,9.04,9.19,10.22,10.42,10.88,11.22,11.52,12.46,12.94,13.02,13.44,13.56,13.68,14.6,15.26,15.6,16.72,17.02,17.8,18.1,18.32,18.46,18.64,18.88,19.84,20.1,20.34,20.86,21,21.62,22.36,22.92,23.32,25.28,25.44,25.66,26.42,26.82,27,28.36,29.26,29.48,29.68,31,31.42,31.54,31.76,32,32.74,33.02,33.2,34.04,34.18,34.62,34.76,35.12,35.54,36.04,36.2,36.4,36.68]},
+ "val-03-paraules":{d:38.99,f:[12,30,13,13,15,14],t:[0.42,0.86,1.24,1.38,1.58,1.92,2.18,2.42,2.68,3.14,3.3,3.48,3.92,4.6,5.1,5.48,6.04,6.62,6.94,7.54,7.66,8.1,8.38,8.58,8.72,8.86,9.24,9.42,9.62,10.46,11.04,11.4,12.16,12.28,12.5,12.76,13.18,13.66,14.28,14.42,14.94,15.04,15.88,16.56,16.64,17.28,17.56,17.94,18.86,18.94,19.14,19.78,19.88,20.28,20.43,21.14,21.29,22.12,22.54,23.04,23.16,23.98,24.18,24.66,24.9,24.95,25.5,25.6,26.32,26.64,27.38,27.98,28.22,28.78,28.86,29.48,30.44,31.12,31.22,31.4,31.86,32,32.23,33.1,33.36,34.14,34.4,34.84,35.38,35.68,36.28,36.78,37.12,37.34,37.72,37.96,38.18]},
+ "val-04-badallem":{d:49.83,f:[19,20,15,9,18,11,16,14],t:[0.42,1.5,1.7,1.84,2.14,2.32,2.58,3.12,3.54,3.66,4.36,4.76,4.96,5.22,5.34,5.68,5.94,5.99,6.2,7.08,7.82,8.18,8.38,8.6,8.98,9.1,9.82,10.14,10.29,10.52,10.64,11.14,12.26,12.64,13.24,14,14.2,14.68,14.94,15.46,15.64,16.22,17.14,17.9,18.1,18.18,19.16,19.56,19.61,19.92,19.98,20.44,20.66,21.26,22.42,22.56,22.7,22.98,23.19,23.54,23.88,23.98,24.58,25.72,25.92,26.4,26.62,26.78,27.34,27.46,27.64,28.12,28.36,28.41,28.84,28.92,29.26,29.42,29.7,29.78,30.18,31.7,31.96,32.06,32.78,33,33.68,33.88,34.26,34.96,35.08,35.36,36.78,37.12,37.98,38.76,38.9,39.5,39.8,40.46,40.6,41.22,41.3,41.98,42.08,42.3,42.54,42.86,44.1,44.22,44.86,45.74,46.32,46.74,47.04,47.2,47.78,47.96,48.11,48.44,48.64,48.72]},
+ "val-05-columbretes":{d:51.41,f:[18,12,18,14,20,15,6,20],t:[0.4,0.5,0.74,0.8,1.28,2.1,2.16,2.28,2.6,2.75,3.44,3.82,3.92,4.02,4.46,5.02,5.24,5.6,7.04,7.32,7.54,8.1,8.44,9.08,9.92,10.04,10.24,10.66,11,11.14,12.18,12.48,12.58,12.68,13.28,13.42,14.16,14.64,15.08,15.98,16.22,16.38,16.7,17.38,17.94,18.08,18.64,18.72,19.64,19.87,20.36,20.5,21.06,21.46,21.9,22.04,22.2,22.88,23.06,23.56,23.7,24.08,25.24,25.4,26.16,26.28,26.58,26.76,26.88,27.22,28.04,28.26,28.42,29.28,29.4,29.84,30.68,31.04,31.22,31.34,31.6,31.7,33.04,33.26,33.34,33.62,34.28,34.36,34.66,35.86,36,36.22,36.74,37.06,37.2,37.7,38.22,39.52,40.06,40.36,40.66,41.4,41.58,43.32,43.74,43.82,44.46,45.34,45.52,46.74,46.82,46.96,47.16,48.22,48.5,48.64,48.82,49.24,49.44,49.72,50.04,50.26,50.44]},
+ "val-06-aigua-1":{d:37.4,f:[8,17,17,13,7,6,10,6,9],t:[0.42,0.47,1.1,1.24,1.29,1.34,1.78,2,3.58,3.8,3.95,4.4,4.7,4.76,5,5.88,5.96,6.54,6.7,7.58,8.18,8.32,8.52,8.57,8.72,9.78,9.98,10.76,10.98,11.3,11.42,12.3,12.54,13.14,13.34,13.64,14.06,14.7,15.82,16.22,16.34,16.42,17.08,17.36,17.9,17.95,18.36,18.58,19.04,19.1,19.36,19.76,19.84,20.02,20.17,21.48,21.66,22.02,22.12,22.34,23.02,23.34,24.36,24.5,24.58,24.72,25.62,26.1,27.16,27.38,27.58,28.5,29.28,29.74,30.08,30.5,30.56,30.74,31.92,32.07,32.58,33.4,33.62,33.86,34.78,34.96,35.28,35.36,35.52,35.68,35.96,36.06,36.14]},
+ "val-07-aigua-2":{d:45.45,f:[17,19,11,22,10,9,6,20],t:[0.4,0.54,0.68,1.12,1.28,2.04,2.18,2.66,2.84,3.64,4.04,4.12,4.48,4.64,4.96,5.08,5.18,6.24,6.36,6.9,7.48,7.84,7.94,8.06,8.28,8.54,9.48,9.84,10.4,10.86,11.2,11.68,12.6,12.76,12.81,12.98,14.2,14.86,15.12,15.72,15.8,16.12,16.3,17.02,17.24,17.52,17.64,19,19.38,19.46,20.06,20.14,20.68,21.3,21.56,21.64,22,22.24,22.4,22.6,22.74,23.22,23.46,24.16,24.64,24.72,24.84,25.1,25.2,25.86,25.94,26.36,26.96,27.14,27.98,28.2,28.32,28.52,28.64,29.42,29.76,30.28,31.28,31.76,31.88,32.56,32.9,33.26,34.22,34.36,34.92,35.02,35.08,35.22,36.34,36.57,37.16,37.42,38.48,38.66,39.32,39.66,40.3,40.36,40.66,40.72,40.86,41.52,42.04,42.18,42.76,43.94,44.2,44.28]},
+ "val-08-aigua-3":{d:56.98,f:[16,19,25,15,19,6,17,24],t:[0.4,0.56,0.7,1.62,2.14,2.28,2.36,3.16,3.52,3.86,4.46,4.94,5.04,5.12,5.42,5.64,6.5,6.65,7.4,7.5,8.14,8.19,8.24,8.36,8.94,9.12,9.27,9.74,9.86,10.26,10.76,10.81,10.96,11.2,11.32,12,12.38,12.9,13.02,13.2,13.64,13.88,14.64,14.8,15.26,15.42,16.16,16.28,16.42,16.82,17.05,17.72,18.3,18.36,18.48,18.66,19,20.1,20.18,20.94,22.46,22.56,23.24,23.66,24.48,24.6,25.58,25.72,26.26,26.5,26.92,27.06,27.24,27.56,27.78,28.62,28.91,29.22,29.82,30.1,30.42,30.78,30.96,31.82,32.5,32.9,33.22,34.12,34.34,34.78,35.06,35.34,35.4,35.5,36.62,36.76,37.36,37.66,38.08,38.16,39.08,39.16,40.04,41.46,41.6,42.34,42.76,42.91,43.4,43.76,44.66,45.18,45.44,45.7,45.88,45.98,46.2,47.14,47.64,47.72,48.3,48.46,48.56,48.94,49.34,49.74,49.92,51.08,51.24,51.46,52.02,52.6,52.8,53.84,53.9,54.12,54.26,54.62,55.44,55.82,55.88]}
+};
 
 const MSG={
  ca:{sub:(h,w)=>`Has llegit «${h}» en lloc de «${w}». Escolta-la i fixa't en com s'escriu.`,om:()=>"T'has saltat esta paraula. Torna a llegir la frase seguint-la amb el dit.",ins:h=>`Has afegit «${h}», que no és al text. Llig amb calma, sense avançar-te.`,good:'Molt bé! Ara sí.',again:'Encara no. Escolta-la i torna-ho a provar.',listen:'Escoltant…',sample:"Hola! Sóc la veu que t'acompanyarà en la lectura."},
@@ -1131,7 +1228,7 @@ function fillTextSelect(keep){
   let h='';
   Object.entries(CICLES).forEach(([k,v])=>{
     const ts=TEXTS.filter(t=>t.cicle===k);
-    h+=`<optgroup label="${esc(v)}">`+ts.map(t=>`<option value="${t.id}">${esc(t.title)} · ${t.lang==='ca'?'valencià':'castellà'}</option>`).join('')+'</optgroup>';
+    h+=`<optgroup label="${esc(v)}">`+ts.map(t=>`<option value="${t.id}">${esc(t.title)} · ${t.lang==='ca'?'valencià':'castellà'}${t.serie?' · nivell '+t.nivell+' de 3':''}</option>`).join('')+'</optgroup>';
   });
   if(lib.length)h+='<optgroup label="Els meus textos">'+lib.map(t=>`<option value="${t.id}">${esc(t.title)} · ${t.lang==='ca'?'valencià':'castellà'}</option>`).join('')+'</optgroup>';
   h+='<optgroup label="Altres"><option value="quick">Text ràpid (enganxa\'l)</option></optgroup>';
@@ -1157,7 +1254,7 @@ function applyReadingLook(){
   $('ruler').hidden=!CFG.ruler;$('bRuler').classList.toggle('on',CFG.ruler);$('bRuler').setAttribute('aria-pressed',CFG.ruler);
 }
 function loadText(){
-  stopModel();
+  stopModel();pracReset();PR.step=1;KAR.slow=false;
   const t=currentText();S=blankState(t);
   $('customWrap').hidden=t.id!=='quick';
   $('tTitle').textContent=t.title;
@@ -1169,7 +1266,7 @@ function loadText(){
   $('exBanner').hidden=true;$('live').textContent='';$('timer').textContent='0:00';
   $('after').hidden=true;$('micNotice').hidden=true;$('prosBox').hidden=true;$('cheer').hidden=true;$('bRecPlay').hidden=true;
   ['bSave','bPrint','bPickLast'].forEach(id=>$(id).disabled=true);
-  renderReading();renderMetrics();refreshMyVoice();
+  renderReading();renderMetrics();renderExtras();refreshMyVoice();prepareSource();
 }
 /* Preparar la lectura (opcional): meta i paraules clau abans de llegir */
 function prepGoal(t){if(t.goal)return t.goal;const lit=(t.qs||[]).find(q=>/^lit/i.test(q.t))||(t.qs||[])[0];if(!lit)return null;return (t.lang==='es'?'Mientras lees, busca: ':'Mentre llegeixes, busca: ')+'«'+lit.q+'»';}
@@ -1331,10 +1428,25 @@ function liveHighlight(text){
    Entre resultat i resultat, el color avança al ritme de lectura de l'alumne/a (calculat amb els últims segons),
    només mentre parla, i mai més d'una paraula i mitja per davant de l'última paraula reconeguda. */
 const TRK={hist:[],disp:-1,shown:-2,raf:0,last:0,on:false};
-function paintTrack(idx){
-  document.querySelectorAll('#reading .w').forEach((el,i)=>{el.classList.toggle('reached',i<idx);el.classList.toggle('current',i===idx);});
-  const el=idx>=0?document.querySelector(`#reading .w[data-i="${idx}"]`):null;
-  if(el){const r=el.getBoundingClientRect();if(r.bottom>innerHeight-80||r.top<60)el.scrollIntoView({block:'center',behavior:'smooth'});}
+function paintTrack(idx,follow){
+  const els=document.querySelectorAll('#reading .w');
+  els.forEach((el,i)=>{el.classList.toggle('reached',i<idx);el.classList.toggle('current',i===idx);el.classList.remove('cursent');});
+  if(follow!==false&&idx>=0&&els[idx])followScroll(els[idx]);
+}
+function paintSentence(a,b){
+  const els=document.querySelectorAll('#reading .w');
+  els.forEach((el,i)=>{el.classList.toggle('reached',i<a);el.classList.toggle('cursent',i>=a&&i<=b);el.classList.remove('current');});
+  if(els[a])followScroll(els[b]||els[a],els[a]);
+}
+/* Si la paraula activa ix de la zona còmoda de la pantalla, la pàgina es desplaça a soles i suaument (sense bots). */
+const REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function followScroll(el,first){
+  const r=el.getBoundingClientRect(),r0=(first||el).getBoundingClientRect();
+  const hd=document.querySelector('header.top'),bar=PURPOSE==='prac'?$('pracBar'):null;
+  const top=(hd?Math.max(0,hd.getBoundingClientRect().bottom):0)+16,bot=innerHeight-(bar?bar.offsetHeight:0)-28;
+  if(r0.top>=top&&r.bottom<=bot)return;
+  const y=r0.top-top-Math.max(24,(bot-top)*0.25);
+  if(Math.abs(y)>4)window.scrollBy({top:y,behavior:REDUCE?'auto':'smooth'});
 }
 function trackLoop(now){
   if(!TRK.on)return;
@@ -1355,10 +1467,11 @@ function trackStart(){TRK.hist=[];TRK.disp=-1;TRK.shown=-2;TRK.last=performance.
 function trackStop(){TRK.on=false;cancelAnimationFrame(TRK.raf);}
 
 /* =========================================================
-   Practicar: lectura guiada amb marcapassos
-   El verd avança a un ritme fix que tria el docent (o amb un toc), sense reconeixement de veu.
-   Cada paraula dura segons les seues síl·labes i hi ha una pausa curta a les comes i més llarga als punts,
-   perquè el model de ritme respecte el fraseig. Si es tria «Espera si para», el micròfon només detecta si hi ha veu.
+   Practicar en tres passos
+   1. Escolta: la veu llig i el verd l'acompanya.
+   2. Llegim junts: el mateix, amb la veu més lenta, i l'alumne/a llig alhora.
+   3. Ara tu: sense veu i sense verd automàtic. L'alumne/a llig al seu ritme
+      (si vol, pot marcar ell mateix cada paraula amb un toc o amb la barra d'espai).
    ========================================================= */
 let PURPOSE='aval';
 try{PURPOSE=localStorage.getItem('resso.purpose')||'aval';}catch(e){}
@@ -1366,73 +1479,92 @@ function setPurpose(v){
   PURPOSE=v==='prac'?'prac':'aval';try{localStorage.setItem('resso.purpose',PURPOSE);}catch(e){}
   document.body.classList.toggle('prac',PURPOSE==='prac');document.body.classList.toggle('aval',PURPOSE==='aval');
   document.querySelectorAll('input[name=purpose]').forEach(r=>r.checked=r.value===PURPOSE);
-  const st=$('bStart').querySelector('span');if(st)st.textContent=PURPOSE==='prac'?'Comença a practicar':'Comença a llegir';
-  $('pracRes').hidden=true;$('micNotice').hidden=true;
+  $('micNotice').hidden=true;
+  stopModel();pracReset();PR.step=1;KAR.slow=false;
   try{if(S&&S.example&&PURPOSE==='prac'&&!running){loadText();}else if(S&&S.words&&!running&&!S.done){S.states=S.words.map(()=>'ok');renderReading();}}catch(e){}
-  pacUI();
+  if(S&&S.srcReady&&S.src&&S.src.fixed&&PURPOSE==='prac'&&player.paused)setPlayerSrc(S.src.url);
+  modelUI();
 }
-function pacUI(){$('pacRateF').hidden=$('pacSel').value==='key';$('pacWaitF').hidden=$('pacSel').value==='key';}
 function sylCount(w){const m=norm(w).match(/[aeiouàèéíòóúïü]+/g);return Math.max(1,m?m.length:1);}
-const PAC={durs:[],on:false,i:-1,tm:0,t0:0,wait:false,heard:false,mode:'auto',rate:70,holdFrom:0,held:0};
-/* Durada de cada paraula: segons les síl·labes, amb pausa a les comes i als punts.
-   Tot es reescala perquè el text sencer dure exactament el que marca el ritme triat (paraules/minut). */
-function pacPlan(){
-  const n=S.words.length,syl=S.words.reduce((a,w)=>a+sylCount(w),0)/Math.max(1,n);
-  const raw=S.words.map(w=>(0.55+0.45*sylCount(w)/syl)+(/[.!?…]["»”)]*$/.test(w)?0.9:/[,;:]["»”)]*$/.test(w)?0.45:0));
-  const k=(n*60000/PAC.rate)/raw.reduce((a,b)=>a+b,0);
-  PAC.durs=raw.map(r=>r*k);
+const ICO={
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 4-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>',
+  again:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>'
+};
+const PR={step:1,run:false,done:false,t0:0,tm:0,i:-1};
+function pracReset(){clearInterval(PR.tm);PR.run=false;PR.done=false;PR.i=-1;$('pracRes').hidden=true;$('pTime').textContent='0:00';}
+function setStep(n){
+  stopModel();pracReset();PR.step=n;KAR.slow=n===2;
+  paintTrack(-1,false);$('live').textContent='';pracUI();
 }
-function pacWordMs(i){return PAC.durs[i]||60000/PAC.rate;}
-function pacStep(){
-  if(!PAC.on)return;
-  if(PAC.wait&&MIC.ctx){
-    const now=performance.now(),quiet=now-(MIC.lastVoice||0);
-    if(!PAC.heard){if(quiet<200){PAC.heard=true;$('live').textContent='';}else{$('live').textContent="Comença a llegir: el verd t'esperarà.";PAC.tm=setTimeout(pacStep,80);return;}}
-    if(quiet>1100){if(!PAC.holdFrom)PAC.holdFrom=now;$('live').textContent="El verd t'espera… Continua quan vulgues.";PAC.tm=setTimeout(pacStep,80);return;}
-    if(PAC.holdFrom){PAC.held+=now-PAC.holdFrom;PAC.holdFrom=0;$('live').textContent='';}
+function pracUI(){
+  if(PURPOSE!=='prac'||!S||!S.words)return;
+  const has=!!S.src,ready=!!S.srcReady,n=S.words.length;
+  /* Sense cap veu de la llengua del text, només queda el pas «Ara tu». */
+  if(ready&&!has&&PR.step!==3){PR.step=3;KAR.slow=false;}
+  $('ps1').hidden=$('ps2').hidden=ready&&!has;
+  [1,2,3].forEach(k=>{const b=$('ps'+k);if(PR.step===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  const st=PR.step,sent=has&&S.src.kind==='tts';let label,ico,msg;
+  if(st<3){
+    if(KAR.active&&KAR.playing){label='Pausa';ico=ICO.pause;}
+    else if(KAR.active){label='Continua';ico=ICO.play;}
+    else if(KAR.ended){label=st===1?'Següent pas: Llegim junts':'Següent pas: Ara tu';ico=ICO.next;}
+    else{label=st===1?'Escolta':'Llegim junts';ico=ICO.play;}
+    msg=st===1?`Escolta com sona el text i seguix amb la vista la ${sent?'frase':'paraula'} marcada. Toca una paraula per a escoltar des d'allí.`
+      :`Ara llig en veu alta alhora que la veu, sense avançar-te. La veu va més lenta perquè la pugues seguir.`;
+  }else{
+    if(PR.run){label='He acabat';ico=ICO.stop;}
+    else if(PR.done){label='Torna a llegir';ico=ICO.again;}
+    else{label='Comence a llegir';ico=ICO.play;}
+    msg='Ara llig tu a soles, en veu alta i al teu ritme. Ací no hi ha veu ni verd que avance sol.';
   }
-  pacAdvance(1);
-  if(PAC.on&&PAC.i<S.words.length-1)PAC.tm=setTimeout(pacStep,pacWordMs(PAC.i));
-  else if(PAC.on)PAC.tm=setTimeout(()=>stopPractice(true),pacWordMs(PAC.i));
+  const main=$('pMain');main.innerHTML=ico+'<span>'+label+'</span>';main.disabled=!n||(st<3&&!has);
+  $('pMsg').textContent=n?msg:'Enganxa primer un text per a llegir.';
+  $('pVoice').hidden=st===3;$('pSolo').hidden=st!==3;$('pKeys').hidden=st===3;
+  $('pRestart').hidden=!(KAR.active||KAR.ended);
+  $('pSlow').setAttribute('aria-pressed',String(KAR.slow));$('pNorm').setAttribute('aria-pressed',String(!KAR.slow));
+  $('pTap').disabled=PR.run;
+  $('reading').classList.toggle('tappable',(st<3&&has)||(st===3&&PR.run&&$('pTap').checked));
 }
-function pacAdvance(d){
-  if(!PAC.on)return;
-  PAC.i=Math.max(0,Math.min(S.words.length-1,PAC.i+d));paintTrack(PAC.i);
-  if(PAC.mode==='key'&&PAC.i===S.words.length-1&&d>0)$('live').textContent="Última paraula. Prem «He acabat» o toca una vegada més.";
+function soloStart(){
+  stopModel();pracReset();paintTrack(-1,false);
+  PR.run=true;PR.t0=performance.now();
+  /* Rellotge de la lectura: només mostra el temps, no mou cap marca. */
+  PR.tm=setInterval(()=>{$('pTime').textContent=fmtTime((performance.now()-PR.t0)/1000);},250);
+  if($('pTap').checked){$('live').textContent="Toca el text (o prem la barra d'espai) cada vegada que lliges una paraula. La fletxa ← torna arrere.";tapAdvance(1);}
+  else $('live').textContent='';
+  pracUI();
 }
-async function startPractice(){
-  PAC.mode=$('pacSel').value;PAC.rate=Math.max(20,Math.min(220,+$('pacRate').value||70));
-  PAC.wait=PAC.mode==='auto'&&$('pacWait').checked;PAC.i=-1;pacPlan();PAC.heard=false;PAC.holdFrom=0;PAC.held=0;
-  $('pracRes').hidden=true;S.states=S.words.map(()=>'ok');renderReading();
-  if(PAC.wait){
-    try{const st=await getMic();MIC.stream=st;startMeter(st);}
-    catch(e){PAC.wait=false;toast("No s'ha pogut obrir el micròfon: el verd avançarà sense esperar.",4000);}
-  }
-  PAC.on=true;setRunning(true);startTimer();PAC.t0=performance.now();
-  if(PAC.mode==='key'){$('live').textContent="Toca el text (o prem la barra d'espai) per a avançar cada paraula. La fletxa ← torna arrere.";pacAdvance(1);}
-  else if(PAC.wait)pacStep();
-  else{$('live').textContent='Prepara\'t…';PAC.tm=setTimeout(()=>{$('live').textContent='';pacStep();},1200);}
+function tapAdvance(d){
+  if(!PR.run)return;
+  if(d>0&&PR.i>=S.words.length-1){soloStop();return;}
+  PR.i=Math.max(0,Math.min(S.words.length-1,PR.i+d));paintTrack(PR.i);
+  if(PR.i===S.words.length-1)$('live').textContent='Última paraula. Prem «He acabat» o toca una vegada més.';
 }
-function stopPractice(done){
-  if(!PAC.on)return;PAC.on=false;clearTimeout(PAC.tm);
-  if(timerId){clearInterval(timerId);timerId=null;}
-  setRunning(false);releaseMic();
-  const reached=PAC.i+1,secs=Math.max(1,(performance.now()-PAC.t0)/1000),total=S.words.length;
-  const end=done||reached>=total;
-  if(end)paintTrack(total);
-  $('timer').textContent=fmtTime(secs);$('live').textContent='';
-  const ppm=Math.round(reached/(secs/60));
-  const es=S.text&&S.text.lang==='es';
-  let msg;
-  if(PAC.mode==='key')msg=`<b>${end?'Text acabat!':'Pràctica aturada.'}</b> ${reached} paraules en ${fmtTime(secs)} (unes ${ppm} paraules/minut, guiant-te tu mateix/a).`;
-  else msg=`<b>${end?'Molt bé, has arribat al final!':'Pràctica aturada.'}</b> Ritme del verd: ${PAC.rate} paraules/minut.`+(PAC.held>1500?` El verd t'ha esperat ${Math.round(PAC.held/1000)} s en total.`:'');
+function soloStop(){
+  if(!PR.run)return;clearInterval(PR.tm);PR.run=false;PR.done=true;
+  const tap=$('pTap').checked,total=S.words.length,read=tap?PR.i+1:total,secs=Math.max(1,(performance.now()-PR.t0)/1000);
+  $('pTime').textContent=fmtTime(secs);$('live').textContent='';
+  if(tap&&read>=total)paintTrack(total,false);
+  const ppm=Math.round(read/(secs/60));
+  let msg=tap&&read<total?`<b>Pràctica aturada.</b> ${read} paraules en ${fmtTime(secs)}.`:`<b>Molt bé, has llegit el text sencer!</b> Temps: ${fmtTime(secs)}`+(secs>=5?` (unes ${ppm} paraules per minut).`:'.');
   const acts=[];
-  if(PAC.mode==='auto'&&end)acts.push(`<button class="btn sm primary" data-pac="up">Una altra vegada a ${PAC.rate+10} p/m</button>`);
-  acts.push(`<button class="btn sm" data-pac="again">Repeteix</button>`);
-  if(PAC.mode==='auto'&&PAC.rate>30)acts.push(`<button class="btn sm" data-pac="down">Més a poc a poc (${PAC.rate-10} p/m)</button>`);
-  acts.push(`<button class="btn sm" data-pac="aval">Ara, avalua la lectura</button>`);
-  $('pracRes').innerHTML=msg+`<div class="hint" style="margin:6px 0 0">La pràctica no es guarda en «Aula»: serveix per a guanyar fluïdesa. Quan l'alumne/a estiga preparat/da, passa a «Avaluar».</div><div class="acts">${acts.join('')}</div>`;
-  $('pracRes').hidden=false;
+  if(S.src)acts.push('<button class="btn" data-pr="listen">Torna a escoltar el model</button>');
+  acts.push('<button class="btn" data-pr="aval">Ara, avalua la lectura</button>');
+  $('pracRes').innerHTML=msg+`<div class="hint" style="margin:6px 0 0">La pràctica no es guarda en «Aula»: servix per a guanyar fluïdesa. Quan l'alumne/a estiga preparat/da, passa a «Avaluar».</div><div class="acts">${acts.join('')}</div>`;
+  $('pracRes').hidden=false;pracUI();
+}
+/* Text i consells que acompanyen el text obert: sèrie de nivells, consell de lectura i crèdit. */
+const SERIES={aigues:"Tres textos sobre el Tribunal de les Aigües de València."};
+function renderExtras(){
+  const t=S.text,sib=t.serie?TEXTS.filter(x=>x.serie===t.serie).sort((a,b)=>a.nivell-b.nivell):[];
+  $('tNivell').hidden=!sib.length;if(sib.length)$('tNivell').textContent=`Nivell ${t.nivell} de ${sib.length}`;
+  $('tSerie').hidden=!sib.length;
+  if(sib.length)$('tSerie').innerHTML=`<p><b>Mateix tema, ${sib.length===3?'tres':sib.length} nivells.</b> ${esc(SERIES[t.serie]||'')} Pots donar-ne un a cada alumne/a segons el seu nivell.</p><div class="lv">`+sib.map(x=>`<button type="button" class="btn sm${x.id===t.id?' on':''}" data-serie-text="${x.id}"${x.id===t.id?' aria-current="true"':''}>Nivell ${x.nivell} · ${esc(x.title)}</button>`).join('')+'</div>';
+  $('tTip').hidden=!t.tip;if(t.tip)$('tTip').innerHTML='<b>Consell per a llegir en veu alta:</b> '+esc(t.tip);
+  $('tCredit').hidden=!t.ia;
 }
 
 /* =========================================================
@@ -1443,7 +1575,7 @@ function startTimer(){
   timerId=setInterval(()=>{const s=(performance.now()-t0)/1000;$('timer').textContent=fmtTime(s);if(PURPOSE!=='prac'&&$('durSel').value==='60'&&s>=60)stopReading();},200);
 }
 function stopTimer(){if(!timerId)return;clearInterval(timerId);timerId=null;S.secs=Math.min((performance.now()-t0)/1000,$('durSel').value==='60'?60:Infinity);$('timer').textContent=fmtTime(S.secs);}
-function setRunning(on){running=on;$('bStart').hidden=on;$('bStop').hidden=!on;['textSel','modeSel','durSel','course','pacSel','pacRate','pacWait','pacMinus','pacPlus'].forEach(id=>$(id).disabled=on);document.querySelectorAll('input[name=purpose]').forEach(r=>r.disabled=on);}
+function setRunning(on){running=on;$('bStart').hidden=on;$('bStop').hidden=!on;['textSel','modeSel','durSel','course'].forEach(id=>$(id).disabled=on);document.querySelectorAll('input[name=purpose]').forEach(r=>r.disabled=on);}
 function notice(msg,ok){const n=$('micNotice');n.hidden=false;n.className='notice'+(ok?' ok':'');n.textContent=msg;}
 
 /* =========================================================
@@ -1577,9 +1709,9 @@ async function transcribeScribe(blob,lang){
    Flux de lectura
    ========================================================= */
 async function startReading(){
+  if(PURPOSE==='prac')return;
   loadText();
   if(!S.words.length){notice('Enganxa primer un text per a llegir.');return;}
-  if(PURPOSE==='prac'){startPractice();return;}
   const mode=$('modeSel').value;
   if(mode==='sim'){runSimulation(false);return;}
   if(mode==='manual'){
@@ -1605,7 +1737,6 @@ async function startReading(){
   setRunning(true);startTimer();
 }
 async function stopReading(){
-  if(PAC.on){stopPractice(false);return;}
   if(!running)return;trackStop();
   const mode=$('modeSel').value;stopTimer();setRunning(false);
   if(mode==='manual'){
@@ -1734,13 +1865,14 @@ function bestVoice(lang){
   return vs.find(v=>/natural|online|neural|premium|enhanced/i.test(v.name))||vs[0]||null;
 }
 const isEdge=/Edg\//.test(navigator.userAgent)||!!(navigator.userAgentData&&navigator.userAgentData.brands&&navigator.userAgentData.brands.some(b=>/Edge/i.test(b.brand)));
-function browserSpeak(text,lang,onBoundary,onEnd){
-  if(!('speechSynthesis' in window)){toast('Este navegador no pot llegir en veu alta.');onEnd&&onEnd();return;}
+function browserSpeak(text,lang,onEnd){
+  const v='speechSynthesis' in window?bestVoice(lang):null;
+  /* Si no hi ha cap veu de la llengua del text, no es llig amb una altra. */
+  if(!v){toast(NO_VOICE,5000);onEnd&&onEnd();return false;}
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ca'?'ca-ES':'es-ES';u.rate=CFG.rate;
-  const v=bestVoice(lang);if(v){try{u.voice=v;}catch(e){}}else if(lang==='ca')toast("Este navegador no té veu en català. Obri Ressò en Microsoft Edge per a tindre les veus Joana i Enric.",5000);
-  if(onBoundary)u.onboundary=onBoundary;u.onend=()=>onEnd&&onEnd();u.onerror=()=>onEnd&&onEnd();
-  speechSynthesis.speak(u);
+  const u=new SpeechSynthesisUtterance(text);try{u.voice=v;}catch(e){}u.lang=v.lang||(lang==='ca'?'ca-ES':'es-ES');u.rate=CFG.rate;
+  u.onend=()=>onEnd&&onEnd();u.onerror=()=>onEnd&&onEnd();
+  speechSynthesis.speak(u);return true;
 }
 function useEleven(lang){return CFG.tts==='eleven'&&CFG.elKey&&CFG.elVoice[lang];}
 function wordTimes(text,words,al,duration){
@@ -1782,11 +1914,12 @@ async function ensureTTS(){
   const lang=S.text.lang;toast('Generant la veu amb ElevenLabs…',6000);
   S.tts=await elevenTTS(S.words.join(' '),S.words,lang);$('toast').hidden=true;return S.tts;
 }
-const player=$('player');let segStop=null,modelRaf=0,modelOn=false;
+const player=$('player');let segStop=null;
 function playSegment(url,from,to,rate){
+  if(KAR.active||KAR.ended)stopModel();
   cancelAnimationFrame(segStop);player.pause();
-  if(player.src!==url)player.src=url;
-  player.playbackRate=rate||1;
+  setPlayerSrc(url);
+  player.defaultPlaybackRate=player.playbackRate=rate||1;
   const go=()=>{player.currentTime=Math.max(0,from);player.play().catch(()=>{});
     const chk=()=>{if(to!=null&&player.currentTime>=to){player.pause();return;}if(!player.paused)segStop=requestAnimationFrame(chk);};segStop=requestAnimationFrame(chk);};
   if(player.readyState>=1)go();else player.addEventListener('loadedmetadata',go,{once:true});
@@ -1805,62 +1938,182 @@ async function speakWords(i,j,fallbackText){
   }
   browserSpeak(fallbackText,lang);
 }
-function clearSpeaking(){document.querySelectorAll('#reading .w.speaking').forEach(el=>el.classList.remove('speaking'));}
-function markSpeaking(i){clearSpeaking();const el=document.querySelector(`#reading .w[data-i="${i}"]`);if(el)el.classList.add('speaking');}
+/* =========================================================
+   Veu model: un sol motor per a totes les veus
+   - Àudio (veu gravada del text, gravació pròpia o ElevenLabs): la paraula marcada es calcula
+     SEMPRE a partir de player.currentTime i dels temps de cada paraula, dins d'un requestAnimationFrame.
+     No hi ha cap temporitzador propi: per això continua al seu lloc en pausar, saltar o canviar la velocitat.
+   - Veu del dispositiu (només si és de la llengua del text): es llig frase a frase i es marca la frase sencera.
+   ========================================================= */
+const NO_VOICE='Este dispositiu no té cap veu en esta llengua.';
+const KAR={active:false,playing:false,ended:false,slow:false,raf:0,idx:-2,ck:0,token:0,utt:null};
+try{player.preservesPitch=true;player.mozPreservesPitch=true;player.webkitPreservesPitch=true;}catch(e){}
+/* Veu gravada publicada amb el text: fitxer audio/<rec>.mp3 i temps en VEUS[<rec>]. */
+function recOf(t,words){
+  const r=t&&t.rec&&VEUS[t.rec];if(!r)return null;
+  words=words||tokenize(t.body);if(r.t.length!==words.length)return null;
+  const sent=[];let a=0;r.f.forEach(n=>{sent.push([a,a+n-1]);a+=n;});
+  return {kind:'audio',fixed:true,url:'audio/'+t.rec+'.mp3',starts:r.t,dur:r.d,sent};
+}
+/* Tria la veu del text obert, per orde: gravació pròpia, veu gravada del text, ElevenLabs i veu del dispositiu de la mateixa llengua. */
+function prepareSource(){
+  const s=S;if(!s||!s.text)return Promise.resolve();
+  if(KAR.active&&s.srcReady)return s.srcP;
+  s.srcP=(async()=>{
+    let src=null;const lang=s.text.lang;
+    if(s.words.length){
+      try{const own=await ownRec(s);if(own)src={kind:'audio',own:true,url:own.url,dur:own.dur,starts:own.starts||ownTimes(s.words,own.dur),est:!own.starts};}catch(e){}
+      if(!src)src=recOf(s.text,s.words);
+      if(!src&&useEleven(lang))src={kind:'eleven'};
+      if(!src&&bestVoice(lang))src={kind:'tts'};
+    }
+    s.src=src;s.srcReady=true;
+    if(S!==s)return;
+    /* Només es carrega l'àudio del text obert, i només quan es practica (en avaluar, es carrega en prémer «Escolta el model»). */
+    if(src&&src.fixed&&PURPOSE==='prac'&&!running&&player.paused)setPlayerSrc(src.url);
+    modelUI();
+  })();
+  return s.srcP;
+}
+function setPlayerSrc(url){const abs=new URL(url,location.href).href;if(player.src!==abs)player.src=url;}
+function chunksOf(){
+  if(S.chunks)return S.chunks;
+  if(S.src&&S.src.sent)return S.chunks=S.src.sent;
+  const c=[];let a=0;while(a<S.words.length){const r=sentenceRange(a);c.push(r);a=r[1]+1;}
+  return S.chunks=c;
+}
+function chunkOfWord(i){const c=chunksOf();for(let k=0;k<c.length;k++)if(i<=c[k][1])return k;return Math.max(0,c.length-1);}
+function karRate(){const s=S.src;return s&&s.fixed?(KAR.slow?0.8:1):Math.max(0.5,(CFG.rate||1)*(KAR.slow?0.8:1));}
+function karScale(){const s=S.src;return s&&s.est&&s.dur&&isFinite(player.duration)&&player.duration>0?player.duration/s.dur:1;}
+/* Paraula que sona en el segon t: l'última que ha començat. */
+function karIndex(t){const st=S.src.starts;let lo=0,hi=st.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(st[m]<=t){k=m;lo=m+1;}else hi=m-1;}return k;}
+function karTick(){
+  if(!KAR.active||!S.src||S.src.kind!=='audio')return;
+  const k=karIndex(player.currentTime/karScale());
+  if(k!==KAR.idx){KAR.idx=k;paintTrack(k);}
+  KAR.raf=requestAnimationFrame(karTick);
+}
+function karSeek(t){
+  t=Math.max(0,t);
+  if(player.readyState>=1){try{player.currentTime=t;}catch(e){}}
+  else player.addEventListener('loadedmetadata',()=>{try{player.currentTime=t;}catch(e){}},{once:true});
+}
+function karFinish(){
+  cancelAnimationFrame(KAR.raf);KAR.token++;
+  if(PURPOSE!=='prac'){stopModel();return;}
+  KAR.active=false;KAR.playing=false;KAR.ended=true;KAR.idx=-2;
+  paintTrack(S.words.length,false);modelUI();
+}
+function ttsSpeak(k){
+  const ch=chunksOf();if(k>=ch.length){karFinish();return;}
+  const v=bestVoice(S.text.lang);if(!v||!('speechSynthesis' in window)){stopModel();toast(NO_VOICE,5000);return;}
+  KAR.ck=k;const [a,b]=ch[k];paintSentence(a,b);
+  const tok=++KAR.token;speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(S.words.slice(a,b+1).join(' '));
+  try{u.voice=v;}catch(e){}u.lang=v.lang||(S.text.lang==='ca'?'ca-ES':'es-ES');u.rate=karRate();
+  const next=()=>{if(tok===KAR.token&&KAR.active&&KAR.playing)ttsSpeak(k+1);};
+  u.onend=()=>setTimeout(next,120);
+  u.onerror=ev=>{if(tok!==KAR.token)return;if(ev&&(ev.error==='interrupted'||ev.error==='canceled'))return;stopModel();toast("La veu del dispositiu ha fallat. Torna-ho a provar.",4000);};
+  KAR.utt=u;speechSynthesis.speak(u);
+}
+/* Fa sonar la veu. Sense paràmetre: comença o continua. Amb una paraula: comença des d'allí. */
+async function modelPlay(from){
+  if(!S.text||!S.words.length)return;
+  if(!S.srcReady)await S.srcP;
+  if(!S.src){modelUI();return;}
+  cancelAnimationFrame(segStop);
+  if(S.src.kind==='eleven'){
+    try{const t=await ensureTTS();S.src={kind:'audio',url:t.url,starts:t.starts,dur:0};S.chunks=null;}
+    catch(e){toast(e.message,6000);return;}
+  }
+  const s=S.src,fresh=!KAR.active;
+  KAR.active=true;KAR.ended=false;KAR.playing=true;
+  if(s.kind==='audio'){
+    setPlayerSrc(s.url);
+    player.defaultPlaybackRate=player.playbackRate=karRate();
+    if(from!=null)karSeek(s.starts[from]*karScale());else if(fresh)karSeek(0);
+    const p=player.play();
+    if(p&&p.catch)p.catch(err=>{
+      if(!KAR.active||(err&&err.name==='AbortError'))return;
+      KAR.playing=false;modelUI();
+      toast(err&&err.name==='NotAllowedError'?'Toca el botó per a començar a escoltar.':"No s'ha pogut reproduir la veu. Torna-ho a provar.",4000);
+    });
+    cancelAnimationFrame(KAR.raf);KAR.idx=-2;KAR.raf=requestAnimationFrame(karTick);
+  }else{
+    ttsSpeak(from!=null?chunkOfWord(from):fresh?0:KAR.ck);
+  }
+  modelUI();
+}
+function modelPause(){
+  if(!KAR.active||!KAR.playing)return;
+  KAR.playing=false;
+  if(S.src.kind==='audio'){try{player.pause();}catch(e){}}
+  else{KAR.token++;if('speechSynthesis' in window)speechSynthesis.cancel();}
+  modelUI();
+}
+function modelToggle(){if(KAR.active&&KAR.playing)modelPause();else modelPlay(null);}
+function modelSeekSentence(d){
+  if(!S.src)return;const ch=chunksOf();if(!ch.length)return;
+  let c=0;
+  if(KAR.active){
+    if(S.src.kind==='audio'){
+      const k=Math.max(0,KAR.idx);c=chunkOfWord(k);
+      /* Cap arrere: si la frase ja ha avançat, primer torna al principi de la frase. */
+      if(d<0&&player.currentTime/karScale()-S.src.starts[ch[c][0]]>1.2)d=0;
+    }else c=KAR.ck;
+  }else if(d>0)c=-1;
+  modelPlay(ch[Math.max(0,Math.min(ch.length-1,c+d))][0]);
+}
+function modelSetSlow(b){
+  KAR.slow=!!b;
+  if(S.src&&S.src.kind==='audio')player.defaultPlaybackRate=player.playbackRate=karRate();
+  else if(S.src&&S.src.kind==='tts'&&KAR.active&&KAR.playing)ttsSpeak(KAR.ck);
+  modelUI();
+}
 function stopModel(){
-  modelOn=false;cancelAnimationFrame(modelRaf);cancelAnimationFrame(segStop);
+  const was=KAR.active||KAR.ended;
+  KAR.active=false;KAR.playing=false;KAR.ended=false;KAR.idx=-2;KAR.token++;
+  cancelAnimationFrame(KAR.raf);cancelAnimationFrame(segStop);
   try{player.pause();}catch(e){}if('speechSynthesis' in window)speechSynthesis.cancel();
-  clearSpeaking();const b=$('bModel');if(b){b.classList.remove('on');b.querySelector('span').textContent='Escolta el model';}
+  if(was)paintTrack(-1,false);
+  modelUI();
 }
-async function playModel(){
-  if(modelOn){stopModel();return;}
-  if(!S.words.length)return;
-  const lang=S.text.lang;const b=$('bModel');
-  modelOn=true;b.classList.add('on');b.querySelector('span').textContent='Atura el model';
-  const own=await ownVoice();
-  if(own){
-    if(!modelOn)return;
-    const t=own.starts||ownTimes(S.words,own.dur);
-    try{player.src=own.url;player.playbackRate=CFG.rate;player.currentTime=0;await player.play();}catch(e){toast("No s'ha pogut reproduir la gravació.");stopModel();return;}
-    const sc=!own.starts&&own.dur&&isFinite(player.duration)&&player.duration>0?player.duration/own.dur:1;
-    const tick=()=>{if(!modelOn)return;const ct=player.currentTime/sc;let k=-1;for(let x=0;x<t.length;x++){if(t[x]<=ct)k=x;else break;}if(k>=0)markSpeaking(k);
-      if(player.ended||player.paused){stopModel();return;}modelRaf=requestAnimationFrame(tick);};
-    tick();return;
-  }
-  if(useEleven(lang)){
-    try{
-      const t=await ensureTTS();if(!modelOn)return;
-      player.src=t.url;player.playbackRate=CFG.rate;player.currentTime=0;await player.play();
-      const tick=()=>{if(!modelOn)return;const ct=player.currentTime;let k=-1;for(let x=0;x<t.starts.length;x++){if(t.starts[x]<=ct)k=x;else break;}if(k>=0)markSpeaking(k);
-        if(player.ended||player.paused){stopModel();return;}modelRaf=requestAnimationFrame(tick);};
-      tick();return;
-    }catch(e){toast(e.message,6000);stopModel();return;}
-  }
-  /* Es llig frase a frase: així la veu no es talla en els textos llargs i el ressaltat va sincronitzat. */
-  const chunks=[];let a=0;while(a<S.words.length){const r=sentenceRange(a);chunks.push(r);a=r[1]+1;}
-  const speakChunk=k=>{
-    if(!modelOn)return;if(k>=chunks.length){stopModel();return;}
-    const [c0,c1]=chunks[k];const ws=S.words.slice(c0,c1+1);const offs=[];let p=0;ws.forEach(w=>{offs.push(p);p+=w.length+1;});
-    markSpeaking(c0);
-    browserSpeak(ws.join(' '),lang,ev=>{if(ev.name&&ev.name!=='word')return;let j=0;while(j+1<offs.length&&offs[j+1]<=ev.charIndex)j++;markSpeaking(c0+j);},()=>{if(modelOn)setTimeout(()=>speakChunk(k+1),120);});
-  };
-  speakChunk(0);
+function playModel(){if(KAR.active)stopModel();else modelPlay(null);}
+function modelUI(){
+  const b=$('bModel');if(!b||!S||!S.words)return;
+  const has=!!S.src;
+  b.hidden=!!S.srcReady&&!has;b.classList.toggle('on',KAR.active);b.querySelector('span').textContent=KAR.active?'Atura el model':'Escolta el model';
+  const nv=$('noVoice');nv.hidden=!(S.srcReady&&!has&&S.words.length);
+  nv.textContent=NO_VOICE+(PURPOSE==='prac'?' Pots practicar en el pas “Ara tu”.':'');
+  if(PURPOSE!=='prac')$('reading').classList.toggle('tappable',KAR.active);
+  pracUI();
 }
+player.addEventListener('ended',()=>{if(KAR.active&&S.src&&S.src.kind==='audio')karFinish();});
+player.addEventListener('pause',()=>{if(KAR.active&&KAR.playing&&S.src&&S.src.kind==='audio'&&!player.ended){KAR.playing=false;modelUI();}});
+player.addEventListener('play',()=>{if(KAR.active&&!KAR.playing&&S.src&&S.src.kind==='audio'){KAR.playing=true;modelUI();}});
+player.addEventListener('error',()=>{if(!KAR.active)return;stopModel();toast("No s'ha pogut carregar la veu gravada. Comprova la connexió i torna-ho a provar.",5000);});
 
 /* =========================================================
    Veu gravada: lectura model enregistrada per al text
    ========================================================= */
 let MV={rec:null,stream:null,chunks:[],t0:0,url:null};
-function myVoiceKey(){const t=S.text;return 'myvoice|'+t.id+'|'+hash(t.body||S.words.join(' '));}
+function myVoiceKey(s){s=s||S;const t=s.text;return 'myvoice|'+t.id+'|'+hash(t.body||s.words.join(' '));}
 function fmtSecs(x){x=Math.round(x||0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');}
 function realDuration(url){return new Promise(res=>{const a=new Audio();a.preload='metadata';
   a.onloadedmetadata=()=>{if(isFinite(a.duration)&&a.duration>0){res(a.duration);return;}
     a.ondurationchange=()=>{if(isFinite(a.duration)&&a.duration>0){res(a.duration);}};a.currentTime=1e7;setTimeout(()=>res(isFinite(a.duration)?a.duration:0),3000);};
   a.onerror=()=>res(0);a.src=url;});}
+/* Gravació pròpia del docent per al text (es guarda només en este navegador). */
+async function ownRec(s){
+  s=s||S;const key=myVoiceKey(s);const rec=await idb.get(key);if(!rec||!rec.blob)return null;
+  const tag=key+'|'+(rec.date||0)+'|'+rec.blob.size;
+  if(MV.tag!==tag){if(MV.url)URL.revokeObjectURL(MV.url);MV.url=URL.createObjectURL(rec.blob);MV.tag=tag;}
+  return {url:MV.url,dur:rec.dur||await realDuration(MV.url),kind:'device',starts:rec.starts&&rec.starts.length===s.words.length?rec.starts:null};
+}
+/* Àudio per a pronunciar paraules i frases en el tutor: la gravació pròpia o, si no n'hi ha, la veu gravada del text. */
 async function ownVoice(){
-  const rec=await idb.get(myVoiceKey());
-  if(rec&&rec.blob){if(MV.url)URL.revokeObjectURL(MV.url);MV.url=URL.createObjectURL(rec.blob);return {url:MV.url,dur:rec.dur||await realDuration(MV.url),kind:'device',starts:rec.starts&&rec.starts.length===S.words.length?rec.starts:null};}
-  if(S.text.audio){return {url:S.text.audio,dur:await realDuration(S.text.audio),kind:'published',starts:S.text.times&&S.text.times.length===S.words.length?S.text.times:null};}
+  const own=await ownRec(S);if(own)return own;
+  const r=recOf(S.text,S.words);if(r)return {url:r.url,dur:r.dur,kind:'published',starts:r.starts};
   return null;
 }
 /* Completa les marques de temps que falten interpolant entre les conegudes. Torna null si n'hi ha massa poques. */
@@ -1920,10 +2173,10 @@ function ownTimes(words,dur){
 async function refreshMyVoice(){
   const b=$('bMyVoice');if(!b||!S||!S.text)return;
   const rec=await idb.get(myVoiceKey());
-  b.classList.toggle('has',!!(rec&&rec.blob)||!!S.text.audio);
+  b.classList.toggle('has',!!(rec&&rec.blob));
   $('mvDel').disabled=!(rec&&rec.blob);
   $('mvState').textContent=rec&&rec.blob?`Hi ha una gravació d'este text (${fmtSecs(rec.dur)}), guardada en este dispositiu.`:
-    S.text.audio?"Este text ja té una lectura model gravada.":"Encara no hi ha cap gravació d'este text.";
+    recOf(S.text,S.words)?"Este text ja porta una veu gravada. Si en graves una de teua, sonarà la teua.":"Encara no hi ha cap gravació teua d'este text.";
 }
 $('bMyVoice').onclick=()=>{const p=$('myVoice');p.hidden=!p.hidden;$('bMyVoice').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)refreshMyVoice();};
 $('mvRec').onclick=async()=>{
@@ -1955,7 +2208,7 @@ $('mvRec').onclick=async()=>{
     $('mvState').textContent='Sincronitzant la gravació paraula a paraula…';
     const sync=await syncRecording(blob,dur,MV.first);
     await idb.set(myVoiceKey(),{blob,dur,starts:sync.starts,sync:sync.how,kind:'rec',date:Date.now()});
-    refreshMyVoice();toast(sync.how==='precise'?'Gravació guardada i sincronitzada amb precisió. Prem «Escolta el model».':'Gravació guardada i sincronitzada. Prem «Escolta el model».',4500);
+    refreshMyVoice();prepareSource();toast(sync.how==='precise'?'Gravació guardada i sincronitzada amb precisió. Prem «Escolta el model».':'Gravació guardada i sincronitzada. Prem «Escolta el model».',4500);
   };
   MV.t0=performance.now();MV.rec.start(1000);btn.classList.add('rec-on');btn.textContent='Atura la gravació';
   $('mvState').textContent='Gravant… Llig el text en veu alta i prem «Atura la gravació» en acabar.';
@@ -1969,9 +2222,9 @@ $('mvFile').onchange=async e=>{
   $('mvState').textContent="Sincronitzant l'àudio paraula a paraula…";
   const sync=await syncRecording(f,dur,null);
   await idb.set(myVoiceKey(),{blob:f,dur,starts:sync.starts,sync:sync.how,kind:'file',date:Date.now()});
-  refreshMyVoice();toast(sync.how==='precise'?"Àudio guardat i sincronitzat amb precisió. Prem «Escolta el model».":"Àudio guardat. Prem «Escolta el model» per a escoltar-lo. Amb una clau d'ElevenLabs, la sincronització és més precisa.",5000);
+  refreshMyVoice();prepareSource();toast(sync.how==='precise'?"Àudio guardat i sincronitzat amb precisió. Prem «Escolta el model».":"Àudio guardat. Prem «Escolta el model» per a escoltar-lo. Amb una clau d'ElevenLabs, la sincronització és més precisa.",5000);
 };
-$('mvDel').onclick=async()=>{stopModel();await idb.del(myVoiceKey());refreshMyVoice();toast('Gravació esborrada.');};
+$('mvDel').onclick=async()=>{stopModel();await idb.del(myVoiceKey());refreshMyVoice();prepareSource();toast('Gravació esborrada.');};
 
 /* =========================================================
    Tutor, comprensió i prosòdia
@@ -2108,13 +2361,13 @@ function seedIfEmpty(){
     const th=thFor(course),dec=Math.min(100,Math.round(100*pcpm/th.hi)),er=Math.max(0,Math.min(100,Math.round((acc-80)/20*100))),pr=Math.round(100*(pros-4)/12);
     const idx=Math.round((40*dec+35*er+25*pr)/100),routes={desc:Math.ceil(sub/2),antic:Math.floor(sub/4),lex:sub-Math.ceil(sub/2)-Math.floor(sub/4)};
     list.push({id:'ex'+list.length,date:new Date(now-day*daysAgo).toISOString(),course,student,textId,title:t.title,lang:t.lang,secs:Math.round(words/(pcpm/60)),pcpm,acc,sub,om,ins,selfc:(student+daysAgo)%3,routes,idx,dif:textDifficulty(t.body),comp,pros,errs,example:true});};
-  add('1E',1,2,'columbretes',138,97.2,2,1,0,'3/3',14,['sargantana','desembarcar-hi']);
+  add('1E',1,2,'columbretes',138,97.2,2,1,0,'3/3',14,['sargantana','desembarcar']);
   add('1E',2,30,'badall',72,86.1,7,4,2,'1/3',7,['badallàvem','hipòtesi','encomana','empatia','refredar']);
-  add('1E',2,16,'columbretes',79,88.9,6,3,1,'2/3',8,['sargantana','provisions','desembarcar-hi','automàtica']);
+  add('1E',2,16,'columbretes',79,88.9,6,3,1,'2/3',8,['sargantana','provisions','desembarcar','automàtica']);
   add('1E',2,2,'badall',84,90.4,5,2,1,'2/3',9,['badallàvem','hipòtesi','empatia']);
   add('1E',3,3,'columbretes',112,94.1,4,2,1,'2/3',11,['provisions','Columbretes']);
   add('1E',4,2,'badall',126,96.3,2,1,1,'3/3',13,['hipòtesi']);
-  add('1E',5,3,'columbretes',97,91.8,5,2,0,'1/3',10,['automàtica','provisions','desembarcar-hi']);
+  add('1E',5,3,'columbretes',97,91.8,5,2,0,'1/3',10,['automàtica','provisions','desembarcar']);
   add('1E',6,2,'badall',146,98.6,1,0,0,'3/3',15,[]);
   add('3P',1,4,'orenetes',58,92.5,3,2,1,'2/3',9,['travessen','teulades','paciència']);
   add('3P',2,4,'orenetes',94,97.0,1,1,0,'3/3',13,['teulades']);
@@ -2230,7 +2483,7 @@ $('bPrint').onclick=()=>{
    ========================================================= */
 function renderLibrary(){
   const lib=store.get('resso.library',[]);let h='';
-  const card=(t,own)=>`<div class="tcard"><h4>${esc(t.title)}</h4><div class="meta"><span class="chip">${t.lang==='ca'?'Valencià':'Castellà'}</span><span class="chip">${tokenize(t.body).length} paraules</span>${textDifficulty(t.body)!=null?`<span class="chip dif">Dificultat ${textDifficulty(t.body)} · ${difLabel(textDifficulty(t.body))}</span>`:''}${t.audio?'<span class="chip ex">lectura gravada</span>':''}${own?'<span class="chip ex">meu</span>':''}</div><p>${esc(t.body)}</p><div class="acts"><button class="btn sm primary" data-read="${t.id}">Llig-lo</button><button class="btn sm" data-listen="${t.id}">Escolta'l</button>${own?`<button class="btn sm" data-edittext="${t.id}">Edita</button><button class="btn sm" data-deltext="${t.id}">Esborra</button>`:''}</div></div>`;
+  const card=(t,own)=>`<div class="tcard"><h4>${esc(t.title)}</h4><div class="meta"><span class="chip">${t.lang==='ca'?'Valencià':'Castellà'}</span><span class="chip">${tokenize(t.body).length} paraules</span>${textDifficulty(t.body)!=null?`<span class="chip dif">Dificultat ${textDifficulty(t.body)} · ${difLabel(textDifficulty(t.body))}</span>`:''}${recOf(t)?'<span class="chip ex">veu gravada</span>':''}${t.serie?`<span class="chip ex">mateix tema · nivell ${t.nivell} de 3</span>`:''}${own?'<span class="chip ex">meu</span>':''}</div><p>${esc(t.body)}</p>${t.ia?'<p style="font-size:.78rem;color:var(--muted);margin-top:-4px">Generat amb IA (Claude) i revisat per Sandra Fortanet.</p>':''}<div class="acts"><button class="btn sm primary" data-read="${t.id}">Llig-lo</button><button class="btn sm" data-listen="${t.id}">Escolta'l</button>${own?`<button class="btn sm" data-edittext="${t.id}">Edita</button><button class="btn sm" data-deltext="${t.id}">Esborra</button>`:''}</div></div>`;
   Object.entries(CICLES).forEach(([k,v])=>{
     const ts=TEXTS.filter(t=>t.cicle===k).map(t=>card(t,false)).concat(lib.filter(t=>t.cicle===k).map(t=>card(t,true)));
     h+=`<h3 class="cicle-h">${esc(v)}</h3><div class="cards">${ts.join('')}</div>`;
@@ -2404,6 +2657,8 @@ function fillBrowserVoices(){
   });
   if(isEdge&&!voicesFor('ca').some(v=>/natural|online/i.test(v.name)))$('edgeHint').textContent="Estàs en Edge, però encara no apareixen les veus naturals en català. Comprova la connexió a internet i torna a carregar la pàgina.";
   renderDiag();
+  /* Les veus del dispositiu arriben tard en alguns navegadors: es torna a mirar si n'hi ha de la llengua del text. */
+  if(S&&S.text&&!KAR.active)prepareSource();
 }
 function fillElevenVoices(){
   const opts=CFG.elVoices.length?CFG.elVoices.map(v=>`<option value="${esc(v.id)}">${esc(v.name)}${v.cat?' · '+esc(v.cat):''}</option>`).join(''):'<option value="">Connecta primer la clau</option>';
@@ -2427,7 +2682,7 @@ $('voicesIn').onchange=async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   try{const j=JSON.parse(await f.text());if(!j||j.kind!=='gravacions'||!Array.isArray(j.items))throw 0;
     let n=0;for(const it of j.items){if(!it.id||!it.b64)continue;await idb.set('myvoice|'+it.id+'|'+it.h,{blob:b64ToBlob(it.b64,it.mime||'audio/webm'),dur:it.dur,starts:it.starts||null,kind:'import',date:Date.now()});n++;}
-    renderVoicesInfo();refreshMyVoice();toast(`Carregades ${n} gravacions.`);
+    renderVoicesInfo();refreshMyVoice();prepareSource();toast(`Carregades ${n} gravacions.`);
   }catch(err){toast('El fitxer no és un paquet de gravacions de Ressò.');}
 };
 function renderSettings(){
@@ -2539,7 +2794,7 @@ function showTab(k){
   document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===k));
   ['llig','guia','aula','bib','aj','sobre'].forEach(t=>$('p-'+t).hidden=t!==k);
   if(k==='aula')renderAula();if(k==='bib')renderLibrary();if(k==='aj')renderSettings();
-  if(k!=='llig')stopModel();
+  if(k!=='llig')stopModel();else if(S&&S.text&&!KAR.active)prepareSource();
 }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);window.scrollTo({top:0,behavior:'smooth'});});
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{showTab(b.dataset.goto);window.scrollTo({top:0,behavior:'smooth'});});
@@ -2547,7 +2802,7 @@ document.querySelectorAll('.g-switch button').forEach(b=>b.onclick=()=>{document
 if(!store.get('resso.seenGuide',false)){store.set('resso.seenGuide',true);setTimeout(()=>toast("Primera vegada? Mira la pestanya «Guia».",5000),1200);}
 $('bStart').onclick=startReading;
 $('bStop').onclick=stopReading;
-$('bReset').onclick=()=>{if(PAC.on){PAC.on=false;clearTimeout(PAC.tm);}$('pracRes').hidden=true;if(running){if(REC.on){REC.on=false;try{REC.r.abort();}catch(e){}}stopRecorder().then(releaseMic);if(timerId){clearInterval(timerId);timerId=null;}setRunning(false);}loadText();};
+$('bReset').onclick=()=>{if(running){if(REC.on){REC.on=false;try{REC.r.abort();}catch(e){}}stopRecorder().then(releaseMic);if(timerId){clearInterval(timerId);timerId=null;}setRunning(false);}loadText();};
 $('bModel').onclick=playModel;
 $('bRecPlay').onclick=()=>{if(!S.recUrl)return;if(!player.paused&&player.src===S.recUrl){player.pause();return;}playSegment(S.recUrl,0,null,1);};
 $('bPickLast').onclick=()=>{S.pickLast=!S.pickLast;$('bPickLast').classList.toggle('on',S.pickLast);$('live').textContent=S.pickLast?"Clica l'última paraula que ha llegit l'alumne/a.":'';};
@@ -2560,24 +2815,51 @@ $('fontSel').onchange=()=>{CFG.font=$('fontSel').value;saveCfg();applyReadingLoo
 $('bSmaller').onclick=()=>{CFG.size=Math.max(1,+(CFG.size-0.12).toFixed(2));saveCfg();applyReadingLook();};
 $('bBigger').onclick=()=>{CFG.size=Math.min(2.4,+(CFG.size+0.12).toFixed(2));saveCfg();applyReadingLook();};
 $('bRuler').onclick=()=>{CFG.ruler=!CFG.ruler;saveCfg();applyReadingLook();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')stopModel();});
 document.addEventListener('keydown',e=>{
-  if(!PAC.on||PAC.mode!=='key'||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;
-  if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();if(PAC.i>=S.words.length-1)stopPractice(true);else pacAdvance(1);}
-  else if(e.key==='ArrowLeft'){e.preventDefault();pacAdvance(-1);}
+  if(e.key==='Escape'){stopModel();return;}
+  if(e.altKey||e.ctrlKey||e.metaKey||$('p-llig').hidden||/INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY/.test((e.target.tagName||'')))return;
+  /* «Ara tu» amb tocs: espai o → avança una paraula; ← torna arrere. */
+  if(PURPOSE==='prac'&&PR.step===3){
+    if(!PR.run||!$('pTap').checked)return;
+    if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();tapAdvance(1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();tapAdvance(-1);}
+    return;
+  }
+  /* Amb veu: espai pausa o continua; ← i → canvien de frase. */
+  if(!(KAR.active||(PURPOSE==='prac'&&S.src)))return;
+  if(e.key===' '){e.preventDefault();modelToggle();}
+  else if(e.key==='ArrowRight'){e.preventDefault();modelSeekSentence(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();modelSeekSentence(-1);}
 });
-$('reading').addEventListener('click',e=>{if(!PAC.on||PAC.mode!=='key')return;if(PAC.i>=S.words.length-1)stopPractice(true);else pacAdvance(1);},true);
+/* Tocar una paraula: la veu comença des d'allí (o, en «Ara tu» amb tocs, avança la marca). */
+$('reading').addEventListener('click',e=>{
+  const el=e.target.closest('.w');
+  if(PURPOSE==='prac'){
+    e.stopImmediatePropagation();
+    if(PR.step===3){if(PR.run&&$('pTap').checked)tapAdvance(1);return;}
+    if(el&&S.src)modelPlay(+el.dataset.i);
+    return;
+  }
+  if(KAR.active&&el){e.stopImmediatePropagation();modelPlay(+el.dataset.i);}
+},true);
 document.querySelectorAll('input[name=purpose]').forEach(r=>r.onchange=()=>{if(!running)setPurpose(r.value);});
-$('pacSel').onchange=pacUI;
-const pacStepBtn=d=>{$('pacRate').value=Math.max(20,Math.min(220,(+$('pacRate').value||70)+d));pacSave();};
-const pacSave=()=>{try{localStorage.setItem('resso.pac',JSON.stringify({rate:+$('pacRate').value,mode:$('pacSel').value,wait:$('pacWait').checked}));}catch(e){}};
-$('pacMinus').onclick=()=>pacStepBtn(-5);$('pacPlus').onclick=()=>pacStepBtn(5);
-['pacRate','pacSel','pacWait'].forEach(id=>$(id).addEventListener('change',pacSave));
-try{const pj=JSON.parse(localStorage.getItem('resso.pac')||'null');if(pj){if(pj.rate)$('pacRate').value=pj.rate;if(pj.mode)$('pacSel').value=pj.mode;$('pacWait').checked=!!pj.wait;}else $('pacRate').value=Math.round(thFor($('course').value).lo/5)*5||70;}catch(e){}
-$('pracRes').addEventListener('click',e=>{const b=e.target.closest('[data-pac]');if(!b)return;const a=b.dataset.pac;
-  if(a==='up')pacStepBtn(10);if(a==='down')pacStepBtn(-10);
-  if(a==='aval'){setPurpose('aval');S.states=S.words.map(()=>'ok');renderReading();$('reading').scrollIntoView({block:'center',behavior:'smooth'});return;}
-  startPractice();});
+[1,2,3].forEach(k=>$('ps'+k).onclick=()=>setStep(k));
+$('pMain').onclick=()=>{
+  if(PR.step<3){
+    if(!KAR.active&&KAR.ended){setStep(PR.step+1);return;}
+    modelToggle();return;
+  }
+  if(PR.run)soloStop();else soloStart();
+};
+$('pSlow').onclick=()=>modelSetSlow(true);$('pNorm').onclick=()=>modelSetSlow(false);
+$('pPrev').onclick=()=>modelSeekSentence(-1);$('pNext').onclick=()=>modelSeekSentence(1);
+$('pRestart').onclick=()=>modelPlay(0);
+$('pTap').onchange=()=>{try{localStorage.setItem('resso.tap',$('pTap').checked?'1':'');}catch(e){}pracUI();};
+try{$('pTap').checked=!!localStorage.getItem('resso.tap');}catch(e){}
+$('pracRes').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;
+  if(b.dataset.pr==='listen'){setStep(1);$('reading').scrollIntoView({block:'start',behavior:'smooth'});return;}
+  setPurpose('aval');S.states=S.words.map(()=>'ok');renderReading();$('reading').scrollIntoView({block:'center',behavior:'smooth'});});
+$('tSerie').addEventListener('click',e=>{const b=e.target.closest('[data-serie-text]');if(!b||running)return;$('textSel').value=b.dataset.serieText;loadText();});
 setPurpose(PURPOSE);
 $('bPrep').onclick=()=>{CFG.prep=!CFG.prep;saveCfg();if(S.example&&!running)loadText();else renderPrep();toast(CFG.prep?'Preparació activada: la lectura es desarà com a «preparada».':'Preparació desactivada.');};
 $('prepBox').addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(!b)return;const w=b.dataset.vw;const i=S.words.findIndex(x=>cleanWord(x)===w);speakWords(i>=0?i:null,i>=0?i:null,w);});
