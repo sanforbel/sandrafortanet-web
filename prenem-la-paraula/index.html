@@ -42,6 +42,7 @@ select,input[type=search],input[type=text],input[type=number],textarea{backgroun
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn{border:0;border-radius:999px;padding:11px 20px;min-height:44px;font-weight:600;background:var(--blue);color:#fff}
 .btn2{border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;background:var(--card);font-weight:500}
+.lgsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}.lgsw button{border:0;background:none;padding:8px 12px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--muted)}.lgsw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <header>
 <div class="wrap">
@@ -52,6 +53,7 @@ select,input[type=search],input[type=text],input[type=number],textarea{backgroun
 </div>
 <div class="tctl">
 <div class="cicle-g"><label for="cicle">Treballe amb</label><select id="cicle"></select></div>
+<div class="lgsw" role="group" aria-label="Llengua"><button data-lg="va" aria-pressed="false">VAL</button><button data-lg="es" aria-pressed="false">CAS</button></div>
 <button class="btn2" id="atzar">Activitat a l'atzar</button>
 </div>
 </div>
@@ -376,12 +378,23 @@ pre.prompt{white-space:pre-wrap;background:var(--card);border-radius:12px;paddin
 <div class="toast" id="toast" role="status"></div>
 
 <script src="data.js"></script>
+<script src="es-data.js"></script>
+<script src="ui-es.js"></script>
+<script>
+{
+/* ---------- Llengua ---------- */
+let LG='va';try{LG=(JSON.parse(localStorage.getItem('oral-st')||'{}').lang)||'va'}catch(e){}
+if(new URLSearchParams(location.search).get('lang')==='es')LG='es';
+window.LG=LG;document.documentElement.lang=LG==='es'?'es':'ca';
+if(LG==='es'){const R={CICLES,CCURT,DIMS,TIPUS,OBJ,TEMPS,AGR,A,SAB,CE,IND,DESC,CR,INSTR,PROG,EINES,CRIT,PERF,PERF_BASE,PERF_TP,DUA_P,TEMES,GUSTOS,RAONS,TRAMPES,TIPUS_TRAMPA,AFIRM,DAU,DILEMES,CRONO,MAT,BAST_GEN,ROLS,SITU,EMOCIONS,VOLUM,CONNECT,BINGOC};for(const n in ES_DATA)if(R[n])deepSet(R[n],ES_DATA[n]);document.title='Tomamos la palabra · Banco de actividades orales';startUITr()}
+}
+</script>
 <script>
 {
 /* ---------- Estat ---------- */
 let st={cicle:'2',obj:'conversar',temps:'m',agr:'gran',q:'',tp:'',tm:'',dims:[],favOnly:false,fav:[],prop:[],tit:'',aAct:'',aTip:'rub',aN:25,aCrit:null,obert:null,adC:null,perf:'tea',joc:'ruleta',mTip:'bastida',mAct:'',iN:6,iSeed:1};
 try{Object.assign(st,JSON.parse(localStorage.getItem('oral-st')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('oral-st',JSON.stringify({cicle:st.cicle,prop:st.prop,tit:st.tit,obj:st.obj,temps:st.temps,agr:st.agr,fav:st.fav,perf:st.perf,joc:st.joc}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('oral-st',JSON.stringify({cicle:st.cicle,prop:st.prop,tit:st.tit,obj:st.obj,temps:st.temps,agr:st.agr,fav:st.fav,perf:st.perf,joc:st.joc,lang:LG}))}catch(e){}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=id=>A.find(a=>a.id===id);
@@ -392,7 +405,7 @@ const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floo
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)};
 const fitsC=a=>a.c.includes(st.cicle);
 const dimTags=a=>[...a.d].map(k=>`<span class="tag dim d${k}">${DIMS[k]}</span>`).join('');
-const durTxt=t=>t>=90?'Diverses sessions':t+' min';
+const durTxt=t=>t>=90?(LG==='es'?'Varias sesiones':'Diverses sessions'):t+' min';
 const sabOf=(a,c)=>[...new Set(a.s.map(k=>(k==='CO2'&&c!=='3'&&c!=='E')?'CO1':k))];
 
 /* ---------- Cicle i navegació ---------- */
@@ -401,6 +414,7 @@ $('cicle').addEventListener('change',e=>{st.cicle=e.target.value;save();renderAl
 const VIEWS=['triar','banc','jugar','eines','avaluar','material','itinerari','proposta','progressio'];
 function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='triar';VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===h));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(h!=='jugar')stopTimers()}
 addEventListener('hashchange',route);
+document.querySelectorAll('.lgsw button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.lg===LG);b.onclick=()=>{if(b.dataset.lg===LG)return;LG=b.dataset.lg;save();const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.toString())}});
 $('atzar').onclick=()=>{const L=A.filter(fitsC);openA(rnd(L).id)};
 
 /* ---------- Assistent ---------- */
@@ -424,7 +438,7 @@ function critBlock(a,c){if(c==='I'||c==='E')return{tit:'Indicadors orientatius',
 function descOf(a){const s=new Set(['CCL1']);if(a.ce.includes(2))s.add('CCL2');if(a.ce.includes(6)||a.ce.includes(7)){s.add('CCL5');s.add('CPSAA')}if(a.d.includes('S'))s.add('CPSAA');if(['critic','debat','formats'].includes(a.tp)||a.id==='filosofic')s.add('CC');if(a.tp==='digital'||a.id==='ia')s.add('CD');if(a.ce.includes(9)||a.ce.includes(1)||a.tp==='veu')s.add('CCEC');if(a.tp==='arees')s.add('STEM');return[...s]}
 DESC.STEM='STEM · Competència matemàtica i en ciència, tecnologia i enginyeria';
 function decOf(c){return c==='I'?'Decret 100/2022, d\u2019ordenació i currículum d\u2019Educació Infantil · Àrea Comunicació i representació de la realitat':c==='E'?'Decret 107/2022 (ESO), modificat pel Decret 66/2024 · Valencià: Llengua i Literatura i Llengua Castellana i Literatura':'Decret 106/2022 (Primària), modificat pel Decret 96/2026 · Valencià: Llengua i Literatura i Llengua Castellana i Literatura'}
-function promptOf(a,c){return `Actua com a mestre o mestra especialista en didàctica de l'oralitat a ${CICLES[c]}.
+function promptOf(a,c){if(LG==='es')return promptES(a,c);return `Actua com a mestre o mestra especialista en didàctica de l'oralitat a ${CICLES[c]}.
 Vull preparar l'activitat «${a.n}»: ${a.desc}
 Crea'm el material per a fer-la amb un grup de 25 alumnes:
 1. Les instruccions per a l'alumnat, en frases curtes.
@@ -465,7 +479,7 @@ $('d-fav').onclick=()=>{st.fav=fv?st.fav.filter(x=>x!==id):[...st.fav,id];save()
 if(jc)$('d-joc').onclick=()=>{st.joc=jc;save();closeA();location.hash='jugar';renderJocs()};
 if(mt)$('d-mat').onclick=()=>{st.mTip=mt;st.mAct=id;closeA();location.hash='material';renderMat(true)};
 $('d-av').onclick=()=>{st.aAct=id;st.aCrit=null;closeA();location.hash='avaluar';renderAv();scrollTo(0,0)};
-$('d-pr').onclick=()=>{const p=promptOf(a,c);$('d-prompt').innerHTML=`<div class="sec"><h3>Prompt per a crear el material</h3><pre class="prompt">${esc(p)}</pre><button class="btn2" id="d-pc">Copia el prompt</button></div>`;$('d-pc').onclick=()=>copyTxt(p)};
+$('d-pr').onclick=()=>{const p=promptOf(a,c);$('d-prompt').innerHTML=`<div class="sec"><h3>Prompt per a crear el material</h3><pre class="prompt">${esc(p)}</pre><button class="btn2" id="d-pc">Copia el prompt</button></div>`;$('d-pc').onclick=()=>copyTxt($('d-prompt').querySelector('pre').innerText)};
 $('d-ct').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.adC=b.dataset.c;openA(id)};
 $('d-dua').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;st.perf=b.dataset.p;save();$('d-dua').innerHTML=duaHTML(a)}}
 function closeA(){$('dlg').classList.remove('on');st.obert=null;st.adC=null}
@@ -522,7 +536,7 @@ function renderAv(){renderAvForm();renderAvOut()}
 $('a-copy').onclick=()=>copyRich($('a-out'));$('a-copyt').onclick=()=>copyTxt($('a-out').innerText);
 
 /* ---------- Material ---------- */
-let bingoTxt='rogle, escoltar, torn, idea, raó, exemple, pregunta, company, acord, opinió, veu, paraula';
+let bingoTxt=LG==='es'?'corro, escuchar, turno, idea, razón, ejemplo, pregunta, compañero, acuerdo, opinión, voz, palabra':'rogle, escoltar, torn, idea, raó, exemple, pregunta, company, acord, opinió, veu, paraula';
 function renderMatForm(){$('m-tipus').innerHTML=Object.entries(MAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('m-tipus').value=st.mTip;$('m-act').innerHTML='<option value="">Cap en concret</option>'+A.filter(fitsC).map(a=>`<option value="${a.id}">${esc(a.n)}</option>`).join('');$('m-act').value=fitsC(byId(st.mAct)||{c:''})?st.mAct:'';
 $('m-extra').innerHTML=st.mTip==='bingo'?`<label for="m-words">Paraules (separades per comes, almenys 8)</label><textarea id="m-words" rows="4">${esc(bingoTxt)}</textarea><label for="m-nb">Nombre de cartons</label><input type="number" id="m-nb" min="1" max="12" value="6">`:'';
 if($('m-words')){$('m-words').oninput=e=>{bingoTxt=e.target.value;renderMatOut()};$('m-nb').oninput=renderMatOut}}
@@ -540,7 +554,7 @@ if(t==='tertulia')return h+`<p style="margin:10px 0 0">Nom: ____________________
 if(t==='entrevista')return h+`<p style="margin:10px 0 0">Persona entrevistada: ____________________ Tema: ____________________</p><table><tr><th style="width:8%">#</th><th>Pregunta oberta (que no es puga respondre amb sí o no)</th><th style="width:34%">El que ha respost</th></tr>${[1,2,3,4,5].map(i=>`<tr><td>${i}</td><td style="height:56px"></td><td></td></tr>`).join('')}</table><table><tr><th style="width:30%">Una repregunta que he fet</th><td style="height:56px">«Em pot posar un exemple?» · «Per què?»</td></tr><tr><th>El que més m\u2019ha sorprés</th><td style="height:56px"></td></tr></table><p style="margin-top:10px">Recorda: presenta\u2019t, demana permís si vols gravar i dona les gràcies al final.</p>`;
 if(t==='debatprep')return h+`<p style="margin:10px 0 0">Tema: ________________________________ Postura: a favor / en contra</p>${[1,2,3].map(i=>`<table><tr><th style="width:22%">Argument ${i} · A</th><td style="height:42px">Pensem que…</td></tr><tr><th>R</th><td style="height:42px">…perquè…</td></tr><tr><th>E</th><td style="height:42px">Per exemple,…</td></tr></table>`).join('')}<table><tr><th style="width:30%">Què dirà l\u2019altre equip?</th><td style="height:60px"></td></tr><tr><th>La nostra rèplica</th><td style="height:60px">L\u2019altre equip ha dit que…, però…</td></tr><tr><th>Conclusió</th><td style="height:60px">En resum,…</td></tr><tr><th>Qui fa cada torn</th><td>Exposició: ________ Rèplica: ________ Conclusió: ________</td></tr></table>`;
 if(t==='daupreg')return h+`<p style="margin:10px 0 0">Retalleu, plegueu i enganxeu. Llanceu-lo després d\u2019una lectura o en una conversa.</p>`+cubeNet(DAU.map(d=>`<b style="font-size:18px">${esc(d[0])}</b><br><span style="font-weight:400;font-size:11px">${esc(d[1])}</span>`),['#FFE58F','#FFC48A','#BCD8FF','#B7E4BC','#E0D2FF','#FFB3C9']);
-if(t==='dausimp'){const L=st.cicle==='E'?'es':'va';const ks=Object.keys(DAUS);return h+`<p style="margin:10px 0 0">Un dau per categoria. Retalleu, plegueu i llanceu-los per a inventar una història. Esquelet: ${esc(SPINE.va.join(' '))}</p>`+ks.map((k,i)=>`<p style="margin:16px 0 0;font-weight:700">${esc(DAUS[k].va)}</p>`+cubeNet(shuffle(DAUS[k].items).slice(0,6).map(it=>`<span style="font-size:34px">${it[0]}</span><br><span style="font-size:13px">${esc(it[1])}</span>`),[['#FFE58F','#FFC48A','#BCD8FF','#B7E4BC','#E0D2FF','#FFB3C9'][i]])).join('')}
+if(t==='dausimp'){const L=LG;const ks=Object.keys(DAUS);return h+`<p style="margin:10px 0 0">Un dau per categoria. Retalleu, plegueu i llanceu-los per a inventar una història. Esquelet: ${esc(SPINE[L].join(' '))}</p>`+ks.map((k,i)=>`<p style="margin:16px 0 0;font-weight:700">${esc(DAUS[k].va)}</p>`+cubeNet(shuffle(DAUS[k].items).slice(0,6).map(it=>`<span style="font-size:34px">${it[0]}</span><br><span style="font-size:13px">${esc(it[1])}</span>`),[['#FFE58F','#FFC48A','#BCD8FF','#B7E4BC','#E0D2FF','#FFB3C9'][i]])).join('')}
 if(t==='gustoscartes'){const T=shuffle(GUSTOS).slice(0,10);return h+`<div class="cards">${T.map(x=>`<div style="font-size:18px">${esc(x[0])}</div>`).join('')}</div><p style="margin:18px 0 4px"><b>Solucionari</b></p><table><tr><th>Frase</th><th>Gust o fet</th><th>Per què</th></tr>${T.map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]==='g'?'Gust':'Fet'}</td><td>${esc(x[2])}</td></tr>`).join('')}</table>`}
 if(t==='embcartes')return h+`<div class="cards">${EMBARB.map(e=>`<div style="flex-direction:column;gap:6px"><span>${esc(e[0])}</span><span style="font-family:Arial;font-size:12px;color:#6E665D">${e[1]==='va'?'Valencià':'Castellà'} · tortuga, conill, guepard</span></div>`).join('')}</div>`;
 if(t==='passaport'){const L=shuffle(A.filter(fitsC)).slice(0,12);return h+`<div style="border:4px solid #25211E;border-radius:18px;padding:20px;margin-top:14px"><p style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;margin:0">El meu passaport de l\u2019oralitat</p><p style="margin:6px 0 14px">Nom: ________________________ Curs: ______</p><table>${[0,1,2].map(r=>'<tr>'+L.slice(r*4,r*4+4).map(a=>`<td style="height:120px;width:25%;text-align:center;vertical-align:bottom;font-size:13px"><div style="width:70px;height:70px;border:2px dashed #A64B27;border-radius:50%;margin:0 auto 8px"></div>${esc(a.n)}</td>`).join('')+'</tr>').join('')}</table><p style="margin:12px 0 0">Cada vegada que fas una activitat, la mestra hi posa un segell. Quan el tens ple, ets orador o oradora de la classe!</p></div>`}
@@ -597,7 +611,7 @@ if(j==='ruleta'){const T=TEMES[c]||TEMES['2'];G.rot=G.rot||0;const N=T.length;le
 S(head('La ruleta del minut boig')+`<div class="split"><div class="wheel"><span class="pin"></span><svg viewBox="0 0 420 420" id="g-w" style="transform:rotate(${G.rot}deg)"><circle cx="210" cy="210" r="206" fill="#fff"/>${seg}</svg><button class="hub" id="g-spin">GIRA</button></div><div style="display:flex;flex-direction:column;gap:20px"><div class="tcard" id="g-card"><span class="lbl">El tema és…</span><p id="g-tema">Toca girar!</p></div><div class="row" style="justify-content:center"><button class="sbtn" id="g-60" disabled>Un minut</button><button class="sbtn" id="g-30" disabled style="background:var(--b)">30 segons</button></div>${ringHTML(true)}</div></div><details class="temes"><summary>Veure tots els temes</summary><ol>${T.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`);
 $('g-spin').onclick=()=>{const bt=$('g-spin');if(bt.disabled)return;bt.disabled=true;stopTimers();$('g-ring').hidden=true;const k=Math.floor(Math.random()*N);G.rot=Math.floor(G.rot/360)*360+360*6+(360-(k+.5)*360/N);$('g-w').style.transform=`rotate(${G.rot}deg)`;const card=$('g-card');card.classList.remove('pop');$('g-tema').textContent='…';let d=60;const tick=()=>{beep(700,.03);d*=1.18;if(d<700)setTimeout(tick,d)};tick();setTimeout(()=>{$('g-tema').textContent=T[k];void card.offsetWidth;card.classList.add('pop');yay();confetti();mood('ok');$('g-60').disabled=false;$('g-30').disabled=false;bt.disabled=false},4300)};
 $('g-60').onclick=()=>runRing(60);$('g-30').onclick=()=>runRing(30)}
-if(j==='daus'){G.lg=G.lg||'va';G.n=G.n||4;const cats=Object.keys(DAUS);const L=G.lg;
+if(j==='daus'){G.lg=G.lg||LG;G.n=G.n||4;const cats=Object.keys(DAUS);const L=G.lg;
 const dieH=(k,it,i)=>`<div class="die" style="background:${KC[i%KC.length]}"><small>${esc(DAUS[k][L])}</small><i>${it[0]}</i><b>${esc(it[L==='va'?1:2])}</b></div>`;
 S(head('Daus d\u2019històries')+`<div class="row"><button class="sbtn2" data-l="va" aria-pressed="${L==='va'}">Valencià</button><button class="sbtn2" data-l="es" aria-pressed="${L==='es'}">Castellano</button><span class="sub" style="margin-left:8px">Daus:</span>${[3,4,5,6].map(n=>`<button class="sbtn2" data-n="${n}" aria-pressed="${G.n===n}">${n}</button>`).join('')}</div><div class="dice" id="g-dice">${G.roll?G.roll.map((r,i)=>dieH(r[0],r[1],i)).join(''):cats.slice(0,G.n).map((k,i)=>`<div class="die" style="background:${KC[i%KC.length]}"><small>${esc(DAUS[k][L])}</small><i>🎲</i><b>?</b></div>`).join('')}</div><div class="row" style="justify-content:center"><button class="sbtn" id="g-roll">Llança els daus</button><button class="sbtn" id="g-rep" style="background:var(--l)">Un repte</button><button class="sbtn" id="g-t" style="background:var(--g)">Un minut</button></div><p class="fb" id="g-fb" style="text-align:center">${G.rep?'<b>Repte:</b> '+esc(G.rep):''}</p><div class="split"><div><p class="sub" style="margin-bottom:8px">L\u2019esquelet de la història</p><div class="spine">${SPINE[L].map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>${ringHTML(true)}</div>`);
 $('stage').onclick=e=>{const l=e.target.closest('[data-l]'),n=e.target.closest('[data-n]');if(l){G.lg=l.dataset.l;G.roll=null;G.rep=null;joc()}if(n){G.n=+n.dataset.n;G.roll=null;joc()}};
@@ -637,7 +651,7 @@ S(head('Cronòmetre de debat')+`<div class="row" id="g-fmt">${[['mini','Minideba
 setRing(cur[1]);
 $('g-fmt').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;G.f=b.dataset.f;G.k=0;stopTimers();joc()};
 $('g-go').onclick=()=>{beep(660,.1);runRing(cur[1],null,()=>mood('ok'))};$('g-next').onclick=()=>{stopTimers();G.k=Math.min(P.length-1,G.k+1);joc()};$('g-reset').onclick=()=>{stopTimers();G.k=0;joc()}}
-if(j==='embarb'){G.lg=G.lg||'va';const L=EMBARB.filter(e=>e[1]===G.lg);G.it=G.it&&G.it[1]===G.lg?G.it:rnd(L);const w=G.it[0].split(' ');
+if(j==='embarb'){G.lg=G.lg||LG;const L=EMBARB.filter(e=>e[1]===G.lg);G.it=G.it&&G.it[1]===G.lg?G.it:rnd(L);const w=G.it[0].split(' ');
 S(head('Embarbussaments')+`<div class="row"><button class="sbtn2" data-l="va" aria-pressed="${G.lg==='va'}">En valencià</button><button class="sbtn2" data-l="es" aria-pressed="${G.lg==='es'}">En castellà</button></div><div class="bubble" id="g-e">${w.map((x,i)=>`<span class="word">${esc(x)}</span>`).join(' ')}</div><div class="row" style="margin-top:18px;justify-content:center"><button class="opt" data-s="1100" style="background:var(--g)">🐢 Tortuga</button><button class="opt" data-s="650" style="background:var(--y)">🐇 Conill</button><button class="opt" data-s="330" style="background:var(--c)">🐆 Guepard</button><button class="sbtn2" id="g-alt">Un altre</button></div><p class="sub" style="text-align:center">Llegiu-lo tots junts seguint la paraula marcada. Equivocar-se forma part del joc!</p>`);
 $('stage').onclick=e=>{const l=e.target.closest('[data-l]'),s=e.target.closest('[data-s]');if(l){G.lg=l.dataset.l;G.it=null;joc()}if(s){clearInterval(anim);let i=0;const ws=$('g-e').querySelectorAll('.word');anim=setInterval(()=>{ws.forEach(x=>x.classList.remove('on'));if(i>=ws.length){clearInterval(anim);anim=null;yay();if(+s.dataset.s<400){confetti();mood('ok')}return}ws[i].classList.add('on');beep(500+i*15,.03);i++},+s.dataset.s)}};
 $('g-alt').onclick=e=>{e.stopPropagation();clearInterval(anim);G.it=rnd(L.filter(x=>x!==G.it))||G.it;joc()}}
