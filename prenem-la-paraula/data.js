@@ -343,7 +343,7 @@ p:['Trieu una idea que valga la pena compartir.','Estructura: inici d\u2019impac
 
 /* Jocs i enllaços a les fitxes */
 const JOC_DE={minut:'ruleta',gustos:'gustos','raons-opinio':'raons',cacadors:'trampes','o-sigui':'trampes',dau:'dau',minidebat:'crono','debat-lectures':'crono',repliques:'crono',are:'are',torre:'are',embarbussaments:'embarb',costat:'costat',linia:'costat',filosofic:'costat'};
-const EXT_OLD={muntanya:['La muntanya russa de la veu','https://claude.ai/artifact/PMiEQkEYu4ZbZ5TxsgweUA'],minut:['La ruleta del curs','https://claude.ai/artifact/Xr6ScgMWzTJvYDdS8qBHqY'],bola:['El semàfor','https://claude.ai/artifact/S9iK2H7AyexRyAyqVR3isp'],ia:['El semàfor','https://claude.ai/artifact/S9iK2H7AyexRyAyqVR3isp'],minidebat:['L\u2019entrenador de minidebat','https://claude.ai/artifact/Y6DkAjnNZDQVxbjcJQqGXo']};
+const EXT_OLD={muntanya:['La muntanya russa de la veu','https://sandrafortanet.netlify.app/jocs-curs/muntanya-veu/'],minut:['La ruleta del curs','https://sandrafortanet.netlify.app/jocs-curs/ruleta-formiguer/'],bola:['El semàfor','https://sandrafortanet.netlify.app/jocs-curs/semafor/'],ia:['El semàfor','https://sandrafortanet.netlify.app/jocs-curs/semafor/'],minidebat:['L\u2019entrenador de minidebat','https://sandrafortanet.netlify.app/jocs-curs/entrenador-minidebat/']};
 
 /* Criteris d'avaluació oficials (Decret 106/2022, annex II). Redacció resumida. */
 const CRIT={
@@ -518,9 +518,9 @@ const EINES=[
 ['Skills per a docents','Skills d\u2019IA sobre la normativa valenciana: programacions, DUA, rúbriques, jocs…','https://sandrafortanet.netlify.app/skills-docents','IA per a docents'],
 ['Generador de fitxes','Prompts per a fitxes per a imprimir amb temàtiques que motiven l\u2019alumnat.','https://sanforbel.github.io/generador-fitxes/','Material'],
 ['Taller d\u2019avaluació','Instruments d\u2019avaluació i comentaris de retroacció amb IA.','https://sandrafortanet.netlify.app/taller-avaluacio/','Avaluació'],
-['La muntanya russa de la veu','Joc del curs per a treballar l\u2019entonació.','https://claude.ai/artifact/PMiEQkEYu4ZbZ5TxsgweUA','Jocs del curs'],
-['El semàfor','Joc del curs per a valorar la fiabilitat de la informació.','https://claude.ai/artifact/S9iK2H7AyexRyAyqVR3isp','Jocs del curs'],
-['L\u2019entrenador de minidebat','Joc del curs per a practicar el minidebat.','https://claude.ai/artifact/Y6DkAjnNZDQVxbjcJQqGXo','Jocs del curs']];
+['La muntanya russa de la veu','Joc del curs per a treballar l\u2019entonació.','https://sandrafortanet.netlify.app/jocs-curs/muntanya-veu/','Jocs del curs'],
+['El semàfor','Joc del curs per a valorar la fiabilitat de la informació.','https://sandrafortanet.netlify.app/jocs-curs/semafor/','Jocs del curs'],
+['L\u2019entrenador de minidebat','Joc del curs per a practicar el minidebat.','https://sandrafortanet.netlify.app/jocs-curs/entrenador-minidebat/','Jocs del curs']];
 const EI=n=>EINES.find(e=>e[0].startsWith(n));
 const EXT={};
 const lk=(ids,names)=>ids.forEach(id=>{EXT[id]=(EXT[id]||[]).concat(names.map(n=>EI(n)).filter(Boolean))});

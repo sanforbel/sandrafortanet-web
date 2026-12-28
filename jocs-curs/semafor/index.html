@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semàfor: fet o opinió?</title>
+<meta name="claude:search" content="Joc de semàfor per a la pissarra digital de Primària: es mostra una frase i la classe decideix si és un fet comprovable, una opinió disfressada de fet o una opinió. Les frases es poden canviar. En valencià.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#F4F6FB;color:#1F2433;display:flex;flex-direction:column;align-items:center;padding:28px;min-height:100vh}
+  h1{font-size:46px;margin:0 0 4px;color:#1F2433}
+  .compta{font-size:20px;color:#5A6072;margin-bottom:18px}
+  .frase{font-size:36px;font-weight:600;background:#FFFFFF;border-radius:24px;padding:30px 40px;max-width:980px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.08);min-height:130px;display:flex;align-items:center;justify-content:center}
+  .botons{display:flex;gap:24px;margin-top:28px}
+  .botons button{width:230px;border:0;border-radius:24px;padding:18px 12px;font-size:24px;font-weight:700;color:#FFFFFF;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+  .botons button span{display:block;font-size:54px;line-height:1.1}
+  .verd{background:#3FA34D}.groc{background:#E8A317}.roig{background:#E5483B}
+  .resposta{margin-top:26px;font-size:26px;max-width:980px;text-align:center;min-height:80px;line-height:1.4}
+  .resposta b{font-size:30px}
+  .seg{margin-top:12px;font-size:24px;font-weight:700;padding:12px 32px;border:0;border-radius:30px;background:#4A6FE3;color:#FFFFFF;cursor:pointer}
+  details{margin-top:24px;font-size:18px;color:#5A6072;max-width:980px;width:100%}
+  textarea{width:100%;font-size:17px;border-radius:10px;padding:8px}
+</style>
+</head>
+<body>
+<h1>🚦 Semàfor: fet o opinió?</h1>
+<div class="compta" id="compta"></div>
+<div class="frase" id="frase"></div>
+<div class="botons">
+  <button class="verd" data-r="verd"><span>🟢</span>Fet<br>comprovable</button>
+  <button class="groc" data-r="groc"><span>🟡</span>Opinió disfressada<br>de fet</button>
+  <button class="roig" data-r="roig"><span>🔴</span>Opinió</button>
+</div>
+<div class="resposta" id="resposta"></div>
+<button class="seg" id="seg">Frase següent ▶</button>
+<details>
+  <summary>Canvia les frases (una per línia: frase | verd/groc/roig | explicació)</summary>
+  <textarea id="edita" rows="8"></textarea>
+  <button class="seg" id="aplica">Usa estes frases</button>
+</details>
+<script>
+let F=[
+ ['El pati de la nostra escola fa 40 metres de llarg.','verd','Es pot comprovar amb una cinta mètrica. Atenció: comprovable no vol dir cert!'],
+ ['El pati de la nostra escola és el més divertit del món.','roig','És un gust: cadascú pot pensar diferent.'],
+ ['Jugar a futbol és millor que llegir perquè ho fa més gent.','groc','Sembla una raó, però és la trampa del ramat: que ho faça molta gent no ho fa millor.'],
+ ['A la Terra hi ha més aigua que terra ferma.','verd','Es pot comprovar en un atles o una enciclopèdia.'],
+ ['Tots els videojocs són dolents per als xiquets.','groc','És la trampa del «tots»: una generalització que es presenta com si fóra un fet.'],
+ ['La xocolata amb llet és la més bona.','roig','És un gust.'],
+ ['Els gats dormen moltes hores al dia.','verd','Es pot comprovar en un llibre d\u2019animals o preguntant a un veterinari.'],
+ ['Ho diu un youtuber famós, així que és veritat.','groc','És la trampa del famós: ser conegut no vol dir tindre raó.']
+];
+let i=0;
+const $=id=>document.getElementById(id);
+const nom={verd:'🟢 Fet comprovable',groc:'🟡 Opinió disfressada de fet',roig:'🔴 Opinió'};
+function mostra(){ $('frase').textContent=F[i][0]; $('resposta').innerHTML=''; $('compta').textContent='Frase '+(i+1)+' de '+F.length; }
+document.querySelectorAll('.botons button').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.r===F[i][1];
+  $('resposta').innerHTML=(ok?'✅ <b>Molt bé!</b> ':'🤔 <b>Pensem-ho:</b> ')+'És «'+nom[F[i][1]]+'». '+F[i][2]+'<br>I tu, com ho saps?';
+});
+$('seg').onclick=()=>{i=(i+1)%F.length;mostra();};
+$('edita').value=F.map(f=>f.join(' | ')).join('\n');
+$('aplica').onclick=()=>{const n=$('edita').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(f=>f.length>=2&&f[0]);
+  if(n.length){F=n.map(f=>[f[0],(f[1]||'roig').toLowerCase(),f[2]||'']);i=0;mostra();}};
+mostra();
+if(location.hash==='#demo'){i=2;mostra();document.querySelector('.groc').click();}
+</script>
+</body>
+</html>

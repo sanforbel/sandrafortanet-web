@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruleta del llibre formiguer</title>
+<meta name="claude:search" content="Ruleta per a la pissarra digital d’una aula de Primària: es gira, dona una consigna per a parlar de la imatge d’un llibre formiguer i compta 30 segons. Joc oral de gran grup en valencià, com una roda de la fortuna.">
+<style>
+  :root{--violeta:#5146D9;--taronja:#F26B3A;--blau:#4A6FE3;--cel:#1F9FC4;--verd:#4FA63A;--groc:#F2A91E}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;background:#F4F7FF;color:#1F2433;display:flex;flex-direction:column;align-items:center;padding:24px}
+  h1{color:var(--violeta);font-size:clamp(28px,4vw,52px);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.02em;text-align:center}
+  p.sub{margin:0 0 20px;font-size:clamp(16px,2vw,24px);color:#5A6072;text-align:center}
+  .zona{display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:1400px}
+  .roda-cont{position:relative;width:min(520px,80vw);aspect-ratio:1}
+  svg{width:100%;height:100%;transition:transform 3.2s cubic-bezier(.17,.67,.2,1)}
+  .fletxa{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:44px solid #1F2433}
+  .panell{flex:1;min-width:300px;max-width:620px;display:flex;flex-direction:column;gap:20px;align-items:stretch}
+  button{font-size:clamp(24px,3vw,40px);font-weight:700;padding:22px 32px;border:none;border-radius:999px;background:var(--taronja);color:#fff;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .tasca{background:#fff;border-radius:24px;padding:28px;min-height:170px;font-size:clamp(24px,3vw,40px);font-weight:700;line-height:1.25;border-left:14px solid var(--violeta)}
+  .temps{display:flex;align-items:center;gap:16px;font-size:clamp(22px,2.6vw,34px);font-weight:700}
+  .barra{flex:1;height:22px;background:#E3E8F5;border-radius:999px;overflow:hidden}
+  .barra i{display:block;height:100%;width:100%;background:var(--verd);transition:width 1s linear}
+  .temps.final .barra i{background:var(--taronja)}
+</style>
+</head>
+<body>
+<h1>Ruleta del llibre formiguer</h1>
+<p class="sub">Gira la ruleta, mira la imatge i parla durant 30 segons.</p>
+<div class="zona">
+  <div class="roda-cont">
+    <div class="fletxa" aria-hidden="true"></div>
+    <svg id="roda" viewBox="-100 -100 200 200" role="img" aria-label="Ruleta de sis tasques orals"></svg>
+  </div>
+  <div class="panell">
+    <button id="girar">Girar la ruleta</button>
+    <div class="tasca" id="tasca" aria-live="polite">Prem el botó per a començar.</div>
+    <div class="temps" id="temps"><span id="segons">30 s</span><div class="barra"><i id="barra"></i></div></div>
+  </div>
+</div>
+<script>
+const tasques=[
+  "Descriu el personatge més estrany que veus.",
+  "Inventa la veu d'un dels animals de la imatge.",
+  "Busca dos objectes que comencen per la lletra M.",
+  "Què ha passat just abans d'esta escena?",
+  "Quina emoció té el personatge del centre? Per què ho penses?",
+  "Fes una pregunta al teu company sobre la imatge."
+];
+const colors=["#F26B3A","#4A6FE3","#1F9FC4","#4FA63A","#5146D9","#F2A91E"];
+const roda=document.getElementById('roda');
+const n=tasques.length, ang=360/n;
+function punt(a,r){const rad=(a-90)*Math.PI/180;return [r*Math.cos(rad),r*Math.sin(rad)];}
+let html='';
+for(let i=0;i<n;i++){
+  const [x1,y1]=punt(i*ang,96),[x2,y2]=punt((i+1)*ang,96);
+  html+=`<path d="M0 0 L${x1} ${y1} A96 96 0 0 1 ${x2} ${y2} Z" fill="${colors[i]}" stroke="#fff" stroke-width="2"/>`;
+  const [tx,ty]=punt(i*ang+ang/2,62);
+  html+=`<text x="${tx}" y="${ty}" fill="#fff" font-size="26" font-weight="700" text-anchor="middle" dominant-baseline="middle">${i+1}</text>`;
+}
+html+='<circle r="14" fill="#fff"/>';
+roda.innerHTML=html;
+let gir=0, rellotge=null;
+const boto=document.getElementById('girar'), caixa=document.getElementById('tasca');
+const seg=document.getElementById('segons'), barra=document.getElementById('barra'), temps=document.getElementById('temps');
+function so(){
+  try{const c=new (window.AudioContext||window.webkitAudioContext)();
+  [0,0.25,0.5].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(0.3,c.currentTime+t);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+t+0.2);o.start(c.currentTime+t);o.stop(c.currentTime+t+0.2);});}catch(e){}
+}
+function compte(){
+  clearInterval(rellotge); let s=30; temps.classList.remove('final');
+  seg.textContent=s+' s'; barra.style.width='100%';
+  rellotge=setInterval(()=>{s--; seg.textContent=s+' s'; barra.style.width=(s/30*100)+'%';
+    if(s<=10) temps.classList.add('final');
+    if(s<=0){clearInterval(rellotge); so(); caixa.textContent+=' · Temps!'; boto.disabled=false;}
+  },1000);
+}
+boto.addEventListener('click',()=>{
+  boto.disabled=true; clearInterval(rellotge);
+  const tria=Math.floor(Math.random()*n);
+  const objectiu=360-(tria*ang+ang/2);
+  gir+=360*5+((objectiu-(gir%360))+360)%360;
+  roda.style.transform=`rotate(${gir}deg)`;
+  caixa.textContent='…';
+  setTimeout(()=>{caixa.textContent=tasques[tria]; compte();},3300);
+});
+</script>
+</body>
+</html>

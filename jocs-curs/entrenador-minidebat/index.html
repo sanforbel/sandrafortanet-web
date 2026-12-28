@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrenador de minidebat</title>
+<meta name="claude:search" content="Entrenador de minidebat per a la pissarra digital de Primària: sis torns amb compte enrere, minut de preparació, argument en tres passos, frases de respecte i papereta del jurat amb cares. En valencià.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#F4F6FB;color:#1F2433;padding:22px}
+  h1{margin:0;font-size:40px;color:#5146D9}
+  .tema{font-size:24px;margin:6px 0 16px}
+  .tema input{font-size:24px;width:70%;border:2px solid #D9DDF0;border-radius:10px;padding:6px 10px}
+  .graella{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+  .caixa{background:#FFFFFF;border-radius:20px;padding:18px 22px;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+  .torns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .torn{padding:8px 12px;border-radius:14px;font-size:17px;font-weight:700;background:#EEF0F7;color:#5A6072}
+  .torn.a{border-left:6px solid #F26B3A}.torn.b{border-left:6px solid #4A6FE3}
+  .torn.ara{background:#1F2433;color:#FFFFFF}
+  .torn.fet{opacity:.45}
+  .actual{font-size:34px;font-weight:800;margin:4px 0}
+  .rellotge{font-size:110px;font-weight:800;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
+  .rellotge.poc{color:#E5483B}
+  .botons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  button{font-size:20px;font-weight:700;border:0;border-radius:24px;padding:10px 20px;cursor:pointer;background:#4A6FE3;color:#FFFFFF}
+  button.sec{background:#EEF0F7;color:#1F2433}
+  h2{font-size:22px;margin:0 0 8px;color:#5146D9}
+  .are p{font-size:21px;margin:6px 0}
+  .are b{color:#F26B3A}
+  .respecte{font-size:19px;line-height:1.5;margin:0;padding-left:20px}
+  table{width:100%;border-collapse:collapse;font-size:19px}
+  td,th{padding:6px;text-align:center}
+  td:first-child,th:first-child{text-align:left}
+  .cara{font-size:32px;cursor:pointer;user-select:none}
+  .total{font-weight:800;font-size:22px}
+</style>
+</head>
+<body>
+<h1>🎤 Entrenador de minidebat</h1>
+<div class="tema">Tema: <input id="tema" value="Quina lectura hauria de llegir 5é este trimestre?"></div>
+<div class="graella">
+  <div class="caixa">
+    <div class="torns" id="torns"></div>
+    <div class="actual" id="actual"></div>
+    <div class="rellotge" id="rellotge">1:00</div>
+    <div class="botons">
+      <button id="comenca">▶ Comença</button>
+      <button class="sec" id="pausa">⏸ Pausa</button>
+      <button class="sec" id="seguent">Torn següent ⏭</button>
+      <button class="sec" id="prepara">⏳ 1 minut per a preparar</button>
+    </div>
+    <p style="text-align:center;font-size:17px;color:#5A6072">Durada de cada torn:
+      <select id="durada"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="90">1 min 30 s</option><option value="120">2 min</option></select></p>
+  </div>
+  <div>
+    <div class="caixa are"><h2>L'argument en tres passos</h2>
+      <p><b>Afirmació:</b> «Opine que…»</p>
+      <p><b>Raonament:</b> «… perquè…»</p>
+      <p><b>Evidència:</b> «… per exemple…»</p>
+    </div>
+    <div class="caixa" style="margin-top:14px"><h2>Frases de respecte</h2>
+      <ul class="respecte">
+        <li>Entenc el que dius, però…</li>
+        <li>Has dit que…, però…, per això…</li>
+        <li>Puc fer-te una pregunta?</li>
+        <li>Estic d'acord en…, però no en…</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="caixa" style="margin-top:20px">
+  <h2>Papereta del jurat <span style="font-weight:400;color:#5A6072;font-size:17px">(toca les cares per a canviar-les)</span></h2>
+  <table id="papereta">
+    <tr><th>Criteri</th><th>Equip A</th><th>Equip B</th></tr>
+  </table>
+</div>
+<script>
+const TORNS=[['Introducció','a'],['Introducció','b'],['Rèplica','a'],['Rèplica','b'],['Conclusió','a'],['Conclusió','b']];
+const CRIT=['Arguments amb raó i exemple','Veu clara i mirada al públic','Respecte i escolta'];
+const CARES=['😐','🙂','😃'];
+let t=0,resta=60,interval=null,preparant=false;
+const $=id=>document.getElementById(id);
+function pinta(){
+  $('torns').innerHTML=TORNS.map((x,i)=>`<span class="torn ${x[1]} ${i===t?'ara':''} ${i<t?'fet':''}">${i+1}. ${x[0]} ${x[1].toUpperCase()}</span>`).join('');
+  $('actual').textContent=preparant?'Temps per a preparar la rèplica':`Torn ${t+1}: ${TORNS[t][0]} de l'equip ${TORNS[t][1].toUpperCase()}`;
+  const m=Math.floor(resta/60),s=resta%60;
+  $('rellotge').textContent=m+':'+String(s).padStart(2,'0');
+  $('rellotge').classList.toggle('poc',resta<=10);
+}
+function so(){try{const c=new AudioContext(),o=c.createOscillator();o.frequency.value=660;o.connect(c.destination);o.start();o.stop(c.currentTime+0.6);}catch(e){}}
+function para(){clearInterval(interval);interval=null;}
+$('comenca').onclick=()=>{if(interval)return;interval=setInterval(()=>{resta--;if(resta<=0){resta=0;para();so();}pinta();},1000);};
+$('pausa').onclick=para;
+$('seguent').onclick=()=>{para();preparant=false;t=Math.min(t+1,TORNS.length-1);resta=+$('durada').value;pinta();};
+$('prepara').onclick=()=>{para();preparant=true;resta=60;pinta();$('comenca').click();};
+$('durada').onchange=()=>{if(!interval){resta=+$('durada').value;pinta();}};
+$('papereta').innerHTML+=CRIT.map((c,i)=>`<tr><td>${c}</td><td class="cara" data-v="0">😐</td><td class="cara" data-v="0">😐</td></tr>`).join('')+'<tr><td class="total">Total</td><td class="total" id="ta">0</td><td class="total" id="tb">0</td></tr>';
+function totals(){const f=[...document.querySelectorAll('#papereta tr')].slice(1,-1);let a=0,b=0;f.forEach(r=>{a+=+r.children[1].dataset.v;b+=+r.children[2].dataset.v;});$('ta').textContent=a;$('tb').textContent=b;}
+document.querySelectorAll('.cara').forEach(c=>c.onclick=()=>{const v=(+c.dataset.v+1)%3;c.dataset.v=v;c.textContent=CARES[v];totals();});
+pinta();
+if(location.hash==='#demo'){t=2;resta=38;pinta();const c=document.querySelectorAll('.cara');[2,1,2,1,2,2].forEach((v,i)=>{c[i].dataset.v=v;c[i].textContent=CARES[v];});totals();}
+</script>
+</body>
+</html>

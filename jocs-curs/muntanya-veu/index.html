@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La muntanya russa de la veu</title>
+<meta name="claude:search" content="Joc per a la pissarra digital de Primària: una frase i una muntanya russa que tria l’emoció, el volum i la velocitat amb què s’ha de llegir en veu alta. Lectura expressiva en valencià.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#F4F1FF;color:#1F2433;display:flex;flex-direction:column;align-items:center;padding:28px;min-height:100vh}
+  h1{font-size:46px;margin:0 0 6px;color:#5146D9}
+  .frase{font-size:30px;background:#FFFFFF;border-radius:20px;padding:18px 30px;margin:12px 0 26px;box-shadow:0 8px 24px rgba(0,0,0,.08);max-width:900px;text-align:center}
+  .cartes{display:flex;gap:26px}
+  .carta{width:250px;height:250px;border-radius:26px;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-shadow:0 10px 24px rgba(0,0,0,.15);transition:transform .3s}
+  .carta.gira{transform:rotateY(180deg)}
+  .carta .tipus{font-size:18px;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+  .carta .ico{font-size:80px;line-height:1.1}
+  .carta .nom{font-size:30px;font-weight:700}
+  .e{background:#F26B3A}.v{background:#4A6FE3}.r{background:#1F9FC4}
+  button{font-size:28px;font-weight:700;padding:16px 40px;border:0;border-radius:40px;background:#F2A91E;color:#1F2433;cursor:pointer;margin-top:28px}
+  textarea{font-size:20px;width:640px;margin-top:20px;border-radius:12px;padding:10px;border:2px solid #D9D4F5}
+  small{font-size:18px;color:#5A6072}
+</style>
+</head>
+<body>
+<h1>La muntanya russa de la veu</h1>
+<div class="frase" id="frase">Demà a les nou del matí eixirà l’autobús de l’excursió.</div>
+<div class="cartes">
+  <div class="carta e" id="ce"><div class="tipus">Emoció</div><div class="ico" id="ie">😊</div><div class="nom" id="ne">Alegria</div></div>
+  <div class="carta v" id="cv"><div class="tipus">Volum</div><div class="ico" id="iv">🔉</div><div class="nom" id="nv">Normal</div></div>
+  <div class="carta r" id="cr"><div class="tipus">Velocitat</div><div class="ico" id="ir">🚶</div><div class="nom" id="nr">Normal</div></div>
+</div>
+<button id="boto">🎢 Puja a la muntanya russa</button>
+<textarea id="text" rows="2" placeholder="Escriu ací una altra frase o un fragment de la lectura d’aula"></textarea>
+<small>Canvia la frase i prem el botó: llig-la amb l’emoció, el volum i la velocitat que toquen.</small>
+<script>
+const E=[['😊','Alegria'],['😢','Tristesa'],['😠','Enuig'],['😨','Por'],['😲','Sorpresa'],['🤫','Secret'],['😴','Son'],['🤩','Emoció']];
+const V=[['🔈','Molt fluix'],['🔉','Normal'],['🔊','Fort, sense cridar']];
+const R=[['🐢','Molt a poc a poc'],['🚶','Normal'],['🐇','Ràpid']];
+const tria=a=>a[Math.floor(Math.random()*a.length)];
+function posa(c,i,n,v){const el=document.getElementById(c);el.classList.add('gira');
+  setTimeout(()=>{document.getElementById(i).textContent=v[0];document.getElementById(n).textContent=v[1];el.classList.remove('gira');},300);}
+document.getElementById('boto').onclick=()=>{
+  const t=document.getElementById('text').value.trim();if(t)document.getElementById('frase').textContent=t;
+  posa('ce','ie','ne',tria(E));posa('cv','iv','nv',tria(V));posa('cr','ir','nr',tria(R));};
+if(location.hash==='#demo'){document.getElementById('ie').textContent='😨';document.getElementById('ne').textContent='Por';
+document.getElementById('iv').textContent='🔈';document.getElementById('nv').textContent='Molt fluix';
+document.getElementById('ir').textContent='🐇';document.getElementById('nr').textContent='Ràpid';}
+</script>
+</body>
+</html>
