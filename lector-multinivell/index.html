@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ca-valencia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lector multinivell</title>
-<meta name="description" content="Un text sobre Ángela Ruiz Robles en tres nivells, amb paraules explicades, lectura en veu alta i una mateixa pregunta final.">
-<meta property="og:title" content="Lector multinivell"><meta property="og:description" content="Un text sobre Ángela Ruiz Robles en tres nivells, amb paraules explicades, lectura en veu alta i una mateixa pregunta final."><meta property="og:type" content="website"><meta property="og:url" content="https://sandrafortanet.netlify.app/lector-multinivell/">
+<meta name="description" content="Un text sobre Ángela Ruiz Robles en tres nivells, amb paraules explicades, lectura en veu alta i una mateixa pregunta final. En valencià i castellà.">
+<meta property="og:title" content="Lector multinivell"><meta property="og:description" content="Un text sobre Ángela Ruiz Robles en tres nivells, amb paraules explicades, lectura en veu alta i una mateixa pregunta final. En valencià i castellà."><meta property="og:type" content="website"><meta property="og:url" content="https://sandrafortanet.netlify.app/lector-multinivell/">
 <link rel="canonical" href="https://sandrafortanet.netlify.app/lector-multinivell/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
@@ -31,11 +31,11 @@ main.w{padding-top:34px;padding-bottom:60px}
 .preg button{display:block;width:100%;text-align:left;font:17px/1.4 'IBM Plex Sans',Arial,sans-serif;text-transform:none;letter-spacing:0;border-radius:12px;margin-top:8px}.preg button.be{background:#DCEFD9;font-weight:600}.preg button.no{text-decoration:line-through;color:var(--muted)}
 .preg .r{margin:12px 0 0;font-weight:600}
 .fi{background:var(--suau);border-radius:18px;padding:28px 30px;margin-top:34px}.fi p{margin:0}.fi .g{font:600 clamp(26px,4.6vw,38px)/1.2 'Fraunces',Georgia,serif;letter-spacing:-.02em;margin:8px 0 12px}
-section{margin-top:40px}[hidden]{display:none!important}
+section{margin-top:40px}header h1{flex:1 1 280px}.def button{flex:none}header .w{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap-reverse}.idi{display:flex;gap:4px;background:var(--band);border-radius:99px;padding:4px}.idi button{text-transform:none;letter-spacing:0;font:600 14px/1.2 'IBM Plex Sans',Arial,sans-serif;padding:9px 16px;min-height:44px;background:transparent}.idi button[aria-pressed=true]{background:var(--ink);color:var(--paper)}[hidden]{display:none!important}
 footer{background:var(--ink);color:var(--paper);padding:24px 0;font-size:15px}footer .w{max-width:820px;display:grid;gap:8px}footer a{color:var(--paper)}footer strong{font:600 22px 'Fraunces',Georgia,serif}footer strong span{background:linear-gradient(transparent 80%,var(--marker) 80%)}
 @media(max-width:480px){.lec{padding:20px 18px}.tria button{font-size:16px;padding:12px 6px}.fi{padding:22px 20px}}
 </style></head><body>
-<header><div class="w"><h1 id="t"></h1></div></header>
+<header><div class="w"><h1 id="t"></h1><div class="idi" role="group" aria-label="Idioma"><button type="button" data-l="va" aria-pressed="true" lang="ca">Valencià</button><button type="button" data-l="es" aria-pressed="false" lang="es">Castellano</button></div></div></header>
 <div class="abans"><div class="w"><h2>Abans de llegir</h2><div id="ab"></div></div></div>
 <main class="w">
 <div class="tria" id="tria" role="group" aria-label="Tria per on comences"></div>
@@ -46,147 +46,290 @@ footer{background:var(--ink);color:var(--paper);padding:24px 0;font-size:15px}fo
 <section><h2>Ara, tots junts</h2><div class="lec"><p id="ju" style="margin:0"></p></div></section>
 <div class="fi"><p>Per a parlar-ne en classe, hages llegit la versió que hages llegit:</p><p class="g" id="fin"></p><p>Pensa-ho un minut i busca una frase del text que t'ajude a explicar-ho.</p></div>
 </main>
-<footer><div class="w"><strong><span>Sandra Fortanet</span></strong><span>Exemple del curs «Aprende a multinivelar textos con herramientas digitales». Text propi sobre <a href="https://intef.es/Noticias/angela-ruiz-robles-y-la-invencion-del-libro-mecanico/">Ángela Ruiz Robles</a>, fet amb ajuda d'IA (Claude). <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>.</span><span>No demana ni guarda cap dada. <a href="https://sandrafortanet.netlify.app">sandrafortanet.netlify.app</a></span></div></footer>
+<footer><div class="w"><strong><span>Sandra Fortanet</span></strong><span>Exemple del curs «Aprende a multinivelar textos con herramientas digitales». Text propi sobre <a href="https://intef.es/Noticias/angela-ruiz-robles-y-la-invencion-del-libro-mecanico/">Ángela Ruiz Robles</a>, fet amb ajuda d'IA (Claude). <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>.</span><span>No demana ni guarda cap dada.</span></div></footer>
 <script>
 {
-// ---- CANVIA AÇÒ PEL TEU TEXT ----
-const T = {
- "titol": "La mestra que va inventar un llibre amb botons",
- "abans": [
-  "Obri la motxilla. Quant pesa?",
-  "Una mestra va viure este problema fa més de setanta anys. No hi havia ni ordinadors ni tauletes.",
-  "Què creus que va inventar?"
- ],
- "versions": {
-  "accessible": {
-   "nom": "Per a començar",
-   "p": [
-    "Ángela Ruiz Robles era mestra. Treballava a Ferrol, una ciutat de Galícia. Els seus alumnes portaven massa llibres en la cartera, i els llibres eren cars. Per això va tindre una idea: un llibre amb botons.",
-    "El 1949 va demanar una patent. Una patent és un document que diu de qui és un invent.",
-    "L’invent tenia la forma d’un llibre. Dins hi havia bobines. Una bobina és un rotlle amb paper: n’hi havia una per a cada matèria. El lector pitjava un botó i el text avançava. Quan volia, parava.",
-    "El llibre també tenia un llum, un vidre per a veure la lletra més gran i explicacions en veu alta. Per això s’adaptava al lector: ajudava cada persona d’una manera.",
-    "El 1962 es va fer un prototip. Un prototip és el primer model d’un invent. Però el llibre no va arribar mai a les botigues, perquè costava massa diners. Hui el prototip és en un museu de la Corunya."
-   ]
+const ES={"Lector multinivell":"Lector multinivel","Idioma":"Idioma","Abans de llegir":"Antes de leer","Tria per on comences":"Elige por dónde empiezas","Escolta":"Escucha","Para":"Para","Lletra més gran":"Letra más grande","Lletra normal":"Letra normal","On és la resposta?":"¿Dónde está la respuesta?","Ara, tots junts":"Ahora, todos juntos",
+"Per a parlar-ne en classe, hages llegit la versió que hages llegit:":"Para hablarlo en clase, hayas leído la versión que hayas leído:","Pensa-ho un minut i busca una frase del text que t'ajude a explicar-ho.":"Piénsalo un minuto y busca una frase del texto que te ayude a explicarlo.",
+"Exemple del curs «Aprende a multinivelar textos con herramientas digitales». Text propi sobre":"Ejemplo del curso «Aprende a multinivelar textos con herramientas digitales». Texto propio sobre",", fet amb ajuda d'IA (Claude).":", hecho con ayuda de IA (Claude).","No demana ni guarda cap dada.":"No pide ni guarda ningún dato.",
+"Tanca":"Cierra","Este dispositiu no pot llegir en veu alta.":"Este dispositivo no puede leer en voz alta.","Este dispositiu no té cap veu en valencià o català. Millor que ho llija una persona.":"Este dispositivo no tiene ninguna voz en castellano. Mejor que lo lea una persona.",
+"Ara sí. Has tornat al text i ho has trobat.":"Ahora sí. Has vuelto al texto y lo has encontrado.","Sí. Assenyala en el text on ho has vist.":"Sí. Señala en el texto dónde lo has visto."};
+// ---- Idioma: valencià o castellà ----
+let IDI='va'; const KIDI='idioma-apps', falten=new Set(), bi=(va,es)=>IDI==='es'?es:va;
+const VA=Object.fromEntries(Object.entries(ES).map(([a,b])=>[b,a]));
+const tr=s=>IDI==='va'||!s||!/[a-zà-ú]{2}/i.test(s)?s:ES[s]??(falten.add(s),s);
+const fons=o=>typeof o==='string'?tr(o):Array.isArray(o)?o.map(fons):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,fons(v)])):o;
+const canviaDe=(s,l)=>typeof s==='string'?((l==='es'?ES:VA)[s]??s):s;
+function paginaIdi(l){ const M=l==='es'?ES:VA, w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)||n.parentElement.closest(".idi")?2:1);
+  for(let n;n=w.nextNode();){const t=n.data.trim();if(t&&M[t]!==undefined)n.data=n.data.replace(t,()=>M[t]);else if(l==='es'&&t&&/[a-zà-ú]{3}/i.test(t))falten.add('DOM: '+t)}
+  document.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{for(const a of ['placeholder','aria-label']){const t=e.getAttribute(a);if(t&&M[t]!==undefined)e.setAttribute(a,M[t]);else if(l==='es'&&t)falten.add('ATR: '+t)}});
+  document.title=M[document.title]??document.title; document.documentElement.lang=l==='es'?'es':'ca-valencia'; document.querySelectorAll('.idi button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l))); }
+function idioma(l,fet){ if(l!==IDI){IDI=l;paginaIdi(l)} try{localStorage.setItem(KIDI,l)}catch{} fet?.(); }
+const idiInicial=()=>{let l=new URLSearchParams(location.search).get('lang');if(l!=='es'&&l!=='va'){l=null;try{l=localStorage.getItem(KIDI)}catch{}}return l==='es'?'es':'va'};
+
+// ---- CANVIA AÇÒ PEL TEU TEXT: «va» és el valencià i «es», el castellà ----
+const TT = {
+ "va": {
+  "titol": "La mestra que va inventar un llibre amb botons",
+  "abans": [
+   "Obri la motxilla. Quant pesa?",
+   "Una mestra va viure este problema fa més de setanta anys. No hi havia ni ordinadors ni tauletes.",
+   "Què creus que va inventar?"
+  ],
+  "versions": {
+   "accessible": {
+    "nom": "Per a començar",
+    "p": [
+     "Ángela Ruiz Robles era mestra. Treballava a Ferrol, una ciutat de Galícia. Els seus alumnes portaven massa llibres en la cartera, i els llibres eren cars. Per això va tindre una idea: un llibre amb botons.",
+     "El 1949 va demanar una patent. Una patent és un document que diu de qui és un invent.",
+     "L’invent tenia la forma d’un llibre. Dins hi havia bobines. Una bobina és un rotlle amb paper: n’hi havia una per a cada matèria. El lector pitjava un botó i el text avançava. Quan volia, parava.",
+     "El llibre també tenia un llum, un vidre per a veure la lletra més gran i explicacions en veu alta. Per això s’adaptava al lector: ajudava cada persona d’una manera.",
+     "El 1962 es va fer un prototip. Un prototip és el primer model d’un invent. Però el llibre no va arribar mai a les botigues, perquè costava massa diners. Hui el prototip és en un museu de la Corunya."
+    ]
+   },
+   "intermedia": {
+    "nom": "Un pas més",
+    "p": [
+     "El 1949, la mestra Ángela Ruiz Robles va patentar un llibre mecànic que es llegia pitjant botons. Treballava a Ferrol i li preocupava un problema: l’alumnat portava massa llibres i els materials eren cars.",
+     "L’invent tenia la grandària d’un llibre i contenia bobines (rotlles amb el text), una per a cada matèria. El lector feia avançar el text al seu ritme i parava on volia. També hi havia un llum per a llegir a les fosques, un vidre d’augment i explicacions en veu alta. Així, el llibre s’adaptava al lector.",
+     "El 1962 es va construir un prototip, és a dir, un primer model. Tanmateix, l’invent no es va fabricar mai en sèrie, perquè era massa car i va rebre poc suport. Hui el prototip és en un museu de la Corunya, i molta gent considera Ángela Ruiz Robles una precursora del llibre electrònic."
+    ]
+   },
+   "original": {
+    "nom": "El text original",
+    "p": [
+     "El 1949, la mestra Ángela Ruiz Robles va patentar un invent que semblava vingut del futur: un llibre mecànic que es llegia pitjant botons. Havia nascut a Villamanín (Lleó) el 1895, treballava a Ferrol i feia temps que li preocupava un problema ben concret: l’alumnat carregava amb massa llibres i els materials eren cars.",
+     "El disseny tenia la grandària d’un llibre i contenia bobines intercanviables, una per a cada matèria. Qui llegia feia avançar el contingut al seu ritme i podia aturar-se on volguera. A més, preveia un llum per a llegir a les fosques, un vidre d’augment per a veure millor la lletra i fins i tot explicacions en veu alta de cada tema. Encara que aleshores ningú no en parlava així, l’invent apuntava una idea molt actual: que el llibre s’adapte al lector, i no el lector al llibre.",
+     "El 1962 se’n va construir un prototip, més senzill, sota la seua direcció. L’invent, però, no es va arribar a fabricar mai en sèrie, perquè costava massa diners i va rebre poc suport. Hui el prototip es conserva en el Museu Nacional de Ciència i Tecnologia, a la Corunya, i Ángela Ruiz Robles és considerada una precursora del llibre electrònic."
+    ]
+   }
   },
-  "intermedia": {
-   "nom": "Un pas més",
-   "p": [
-    "El 1949, la mestra Ángela Ruiz Robles va patentar un llibre mecànic que es llegia pitjant botons. Treballava a Ferrol i li preocupava un problema: l’alumnat portava massa llibres i els materials eren cars.",
-    "L’invent tenia la grandària d’un llibre i contenia bobines (rotlles amb el text), una per a cada matèria. El lector feia avançar el text al seu ritme i parava on volia. També hi havia un llum per a llegir a les fosques, un vidre d’augment i explicacions en veu alta. Així, el llibre s’adaptava al lector.",
-    "El 1962 es va construir un prototip, és a dir, un primer model. Tanmateix, l’invent no es va fabricar mai en sèrie, perquè era massa car i va rebre poc suport. Hui el prototip és en un museu de la Corunya, i molta gent considera Ángela Ruiz Robles una precursora del llibre electrònic."
-   ]
-  },
-  "original": {
-   "nom": "El text original",
-   "p": [
-    "El 1949, la mestra Ángela Ruiz Robles va patentar un invent que semblava vingut del futur: un llibre mecànic que es llegia pitjant botons. Havia nascut a Villamanín (Lleó) el 1895, treballava a Ferrol i feia temps que li preocupava un problema ben concret: l’alumnat carregava amb massa llibres i els materials eren cars.",
-    "El disseny tenia la grandària d’un llibre i contenia bobines intercanviables, una per a cada matèria. Qui llegia feia avançar el contingut al seu ritme i podia aturar-se on volguera. A més, preveia un llum per a llegir a les fosques, un vidre d’augment per a veure millor la lletra i fins i tot explicacions en veu alta de cada tema. Encara que aleshores ningú no en parlava així, l’invent apuntava una idea molt actual: que el llibre s’adapte al lector, i no el lector al llibre.",
-    "El 1962 se’n va construir un prototip, més senzill, sota la seua direcció. L’invent, però, no es va arribar a fabricar mai en sèrie, perquè costava massa diners i va rebre poc suport. Hui el prototip es conserva en el Museu Nacional de Ciència i Tecnologia, a la Corunya, i Ángela Ruiz Robles és considerada una precursora del llibre electrònic."
-   ]
-  }
+  "junts": "l’invent apuntava una idea molt actual: que el llibre s’adapte al lector, i no el lector al llibre",
+  "paraules": [
+   {
+    "p": "invent",
+    "f": [
+     "invent",
+     "invents"
+    ],
+    "d": "Una cosa nova que algú ha creat i que abans no existia.",
+    "e": "El telèfon és un invent."
+   },
+   {
+    "p": "patent",
+    "f": [
+     "patent",
+     "patentar"
+    ],
+    "d": "Un document que diu de qui és un invent.",
+    "e": "Ángela va demanar una patent el 1949."
+   },
+   {
+    "p": "bobina",
+    "f": [
+     "bobina",
+     "bobines"
+    ],
+    "d": "Un rotlle. En este invent, un rotlle de paper amb el text.",
+    "e": "Hi havia una bobina per a cada matèria."
+   },
+   {
+    "p": "adaptar",
+    "f": [
+     "adapte",
+     "adaptava",
+     "adaptar"
+    ],
+    "d": "Canviar una cosa perquè li vaja bé a algú.",
+    "e": "Hem adaptat la taula perquè hi arribe tothom."
+   },
+   {
+    "p": "prototip",
+    "f": [
+     "prototip"
+    ],
+    "d": "El primer model d’un invent, per a provar-lo.",
+    "e": "Van fer un prototip el 1962."
+   }
+  ],
+  "preguntes": [
+   {
+    "t": "Ací mateix",
+    "q": "Què hi havia dins de l’invent?",
+    "o": [
+     "Bobines amb el text",
+     "Una pantalla de televisió",
+     "Fulls solts sense lletra"
+    ],
+    "b": 0,
+    "pi": "Busca el tros que explica com era per dins."
+   },
+   {
+    "t": "Pensa i busca",
+    "q": "Per què diem que s’adaptava al lector?",
+    "o": [
+     "Perquè era molt barat",
+     "Perquè cadascú podia triar el ritme, veure millor la lletra o escoltar",
+     "Perquè només hi cabia un text"
+    ],
+    "b": 1,
+    "pi": "Ajunta tot el que podia fer qui llegia."
+   },
+   {
+    "t": "Pensa i busca",
+    "q": "Què li faltava a l’invent per a arribar a les botigues?",
+    "o": [
+     "Que algú el pagara i li donara suport",
+     "Que funcionara el prototip",
+     "Que Ángela en tinguera la patent"
+    ],
+    "b": 0,
+    "pi": "Mira l’últim paràgraf: què diu després de «però» o «tanmateix»?"
+   }
+  ],
+  "final": "Què hauria de tindre un llibre perquè s’adaptara a tu?"
  },
- "junts": "l’invent apuntava una idea molt actual: que el llibre s’adapte al lector, i no el lector al llibre",
- "paraules": [
-  {
-   "p": "invent",
-   "f": [
-    "invent",
-    "invents"
-   ],
-   "d": "Una cosa nova que algú ha creat i que abans no existia.",
-   "e": "El telèfon és un invent."
+ "es": {
+  "titol": "La maestra que inventó un libro con botones",
+  "abans": [
+   "Abre la mochila. ¿Cuánto pesa?",
+   "Una maestra vivió este problema hace más de setenta años. No había ni ordenadores ni tabletas.",
+   "¿Qué crees que inventó?"
+  ],
+  "versions": {
+   "accessible": {
+    "nom": "Para empezar",
+    "p": [
+     "Ángela Ruiz Robles era maestra. Trabajaba en Ferrol, una ciudad de Galicia. Sus alumnos llevaban demasiados libros en la cartera, y los libros eran caros. Por eso tuvo una idea: un libro con botones.",
+     "En 1949 pidió una patente. Una patente es un documento que dice de quién es un invento.",
+     "El invento tenía la forma de un libro. Dentro había bobinas. Una bobina es un rollo con papel: había una para cada materia. El lector pulsaba un botón y el texto avanzaba. Cuando quería, paraba.",
+     "El libro también tenía una luz, un cristal para ver la letra más grande y explicaciones en voz alta. Por eso se adaptaba al lector: ayudaba a cada persona de una manera.",
+     "En 1962 se hizo un prototipo. Un prototipo es el primer modelo de un invento. Pero el libro no llegó nunca a las tiendas, porque costaba demasiado dinero. Hoy el prototipo está en un museo de A Coruña."
+    ]
+   },
+   "intermedia": {
+    "nom": "Un paso más",
+    "p": [
+     "En 1949, la maestra Ángela Ruiz Robles patentó un libro mecánico que se leía pulsando botones. Trabajaba en Ferrol y le preocupaba un problema: el alumnado llevaba demasiados libros y los materiales eran caros.",
+     "El invento tenía el tamaño de un libro y contenía bobinas (rollos con el texto), una para cada materia. El lector hacía avanzar el texto a su ritmo y paraba donde quería. También había una luz para leer a oscuras, un cristal de aumento y explicaciones en voz alta. Así, el libro se adaptaba al lector.",
+     "En 1962 se construyó un prototipo, es decir, un primer modelo. Sin embargo, el invento no se fabricó nunca en serie, porque era demasiado caro y recibió poco apoyo. Hoy el prototipo está en un museo de A Coruña, y mucha gente considera a Ángela Ruiz Robles una precursora del libro electrónico."
+    ]
+   },
+   "original": {
+    "nom": "El texto original",
+    "p": [
+     "En 1949, la maestra Ángela Ruiz Robles patentó un invento que parecía venido del futuro: un libro mecánico que se leía pulsando botones. Había nacido en Villamanín (León) en 1895, trabajaba en Ferrol y hacía tiempo que le preocupaba un problema muy concreto: el alumnado cargaba con demasiados libros y los materiales eran caros.",
+     "El diseño tenía el tamaño de un libro y contenía bobinas intercambiables, una para cada materia. Quien leía hacía avanzar el contenido a su ritmo y podía detenerse donde quisiera. Además, preveía una luz para leer a oscuras, un cristal de aumento para ver mejor la letra e incluso explicaciones en voz alta de cada tema. Aunque entonces nadie hablaba de ello así, el invento apuntaba una idea muy actual: que el libro se adapte al lector, y no el lector al libro.",
+     "En 1962 se construyó un prototipo, más sencillo, bajo su dirección. El invento, sin embargo, no llegó a fabricarse nunca en serie, porque costaba demasiado dinero y recibió poco apoyo. Hoy el prototipo se conserva en el Museo Nacional de Ciencia y Tecnología, en A Coruña, y Ángela Ruiz Robles está considerada una precursora del libro electrónico."
+    ]
+   }
   },
-  {
-   "p": "patent",
-   "f": [
-    "patent",
-    "patentar"
-   ],
-   "d": "Un document que diu de qui és un invent.",
-   "e": "Ángela va demanar una patent el 1949."
-  },
-  {
-   "p": "bobina",
-   "f": [
-    "bobina",
-    "bobines"
-   ],
-   "d": "Un rotlle. En este invent, un rotlle de paper amb el text.",
-   "e": "Hi havia una bobina per a cada matèria."
-  },
-  {
-   "p": "adaptar",
-   "f": [
-    "adapte",
-    "adaptava",
-    "adaptar"
-   ],
-   "d": "Canviar una cosa perquè li vaja bé a algú.",
-   "e": "Hem adaptat la taula perquè hi arribe tothom."
-  },
-  {
-   "p": "prototip",
-   "f": [
-    "prototip"
-   ],
-   "d": "El primer model d’un invent, per a provar-lo.",
-   "e": "Van fer un prototip el 1962."
-  }
- ],
- "preguntes": [
-  {
-   "t": "Ací mateix",
-   "q": "Què hi havia dins de l’invent?",
-   "o": [
-    "Bobines amb el text",
-    "Una pantalla de televisió",
-    "Fulls solts sense lletra"
-   ],
-   "b": 0,
-   "pi": "Busca el tros que explica com era per dins."
-  },
-  {
-   "t": "Pensa i busca",
-   "q": "Per què diem que s’adaptava al lector?",
-   "o": [
-    "Perquè era molt barat",
-    "Perquè cadascú podia triar el ritme, veure millor la lletra o escoltar",
-    "Perquè només hi cabia un text"
-   ],
-   "b": 1,
-   "pi": "Ajunta tot el que podia fer qui llegia."
-  },
-  {
-   "t": "Pensa i busca",
-   "q": "Què li faltava a l’invent per a arribar a les botigues?",
-   "o": [
-    "Que algú el pagara i li donara suport",
-    "Que funcionara el prototip",
-    "Que Ángela en tinguera la patent"
-   ],
-   "b": 0,
-   "pi": "Mira l’últim paràgraf: què diu després de «però» o «tanmateix»?"
-  }
- ],
- "final": "Què hauria de tindre un llibre perquè s’adaptara a tu?"
+  "junts": "el invento apuntaba una idea muy actual: que el libro se adapte al lector, y no el lector al libro",
+  "paraules": [
+   {
+    "p": "invento",
+    "f": [
+     "invento",
+     "inventos"
+    ],
+    "d": "Una cosa nueva que alguien ha creado y que antes no existía.",
+    "e": "El teléfono es un invento."
+   },
+   {
+    "p": "patente",
+    "f": [
+     "patente",
+     "patentó"
+    ],
+    "d": "Un documento que dice de quién es un invento.",
+    "e": "Ángela pidió una patente en 1949."
+   },
+   {
+    "p": "bobina",
+    "f": [
+     "bobina",
+     "bobinas"
+    ],
+    "d": "Un rollo. En este invento, un rollo de papel con el texto.",
+    "e": "Había una bobina para cada materia."
+   },
+   {
+    "p": "adaptar",
+    "f": [
+     "adapte",
+     "adaptaba",
+     "adaptar"
+    ],
+    "d": "Cambiar una cosa para que le vaya bien a alguien.",
+    "e": "Hemos adaptado la mesa para que todos lleguen."
+   },
+   {
+    "p": "prototipo",
+    "f": [
+     "prototipo"
+    ],
+    "d": "El primer modelo de un invento, para probarlo.",
+    "e": "Hicieron un prototipo en 1962."
+   }
+  ],
+  "preguntes": [
+   {
+    "t": "Aquí mismo",
+    "q": "¿Qué había dentro del invento?",
+    "o": [
+     "Bobinas con el texto",
+     "Una pantalla de televisión",
+     "Hojas sueltas sin letra"
+    ],
+    "b": 0,
+    "pi": "Busca el trozo que explica cómo era por dentro."
+   },
+   {
+    "t": "Piensa y busca",
+    "q": "¿Por qué decimos que se adaptaba al lector?",
+    "o": [
+     "Porque era muy barato",
+     "Porque cada cual podía elegir el ritmo, ver mejor la letra o escuchar",
+     "Porque solo cabía un texto"
+    ],
+    "b": 1,
+    "pi": "Junta todo lo que podía hacer quien leía."
+   },
+   {
+    "t": "Piensa y busca",
+    "q": "¿Qué le faltaba al invento para llegar a las tiendas?",
+    "o": [
+     "Que alguien lo pagara y le diera apoyo",
+     "Que funcionara el prototipo",
+     "Que Ángela tuviera la patente"
+    ],
+    "b": 0,
+    "pi": "Mira el último párrafo: ¿qué dice después de «pero» o «sin embargo»?"
+   }
+  ],
+  "final": "¿Qué debería tener un libro para que se adaptara a ti?"
+ }
 };
 // ---- FI DEL QUE HAS DE CANVIAR ----
 const $=i=>document.getElementById(i), el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k);return e};
-let v='accessible', m=1, parla=false;
-$('t').textContent=T.titol; $('ab').replaceChildren(...T.abans.map(x=>el('p',{textContent:x}))); $('fin').textContent=T.final; $('ju').textContent='«'+T.junts[0].toUpperCase()+T.junts.slice(1)+'.»';
+let T=TT.va, v='accessible', m=1, parla=false;
 const par=()=>speechSynthesis&&speechSynthesis.cancel();
-function defi(w){ const d=$('def'); d.hidden=false; d.replaceChildren(el('div',{},el('b',{textContent:w.p}),w.d+' ',el('i',{textContent:w.e})),el('button',{textContent:'Tanca',onclick(){d.hidden=true}})); }
+function defi(w){ const d=$('def'); d.hidden=false; d.replaceChildren(el('div',{},el('b',{textContent:w.p}),w.d+' ',el('i',{textContent:w.e})),el('button',{textContent:tr('Tanca'),onclick(){d.hidden=true}})); }
 function text(){ const re=new RegExp('(?<![\\p{L}])('+T.paraules.flatMap(w=>w.f).sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}])','giu');
-  $('lec').replaceChildren(...T.versions[v].p.map(p=>{ const e=el('p'); p.split(/(?<=[.!?])\s+/).forEach(fr=>{ const s=el('span',{className:'fr'}); s.dataset.t=fr; fr.split(re).forEach((x,i)=>{ if(i%2){const w=T.paraules.find(w=>w.f.includes(x.toLowerCase()));s.append(el('button',{type:'button',className:'p',textContent:x,ariaLabel:x+', mira què vol dir',onclick(){defi(w)}}))}else s.append(x) }); e.append(s,' '); }); return e; }));
+  $('lec').replaceChildren(...T.versions[v].p.map(p=>{ const e=el('p'); p.split(/(?<=[.!?])\s+/).forEach(fr=>{ const s=el('span',{className:'fr'}); s.dataset.t=fr; fr.split(re).forEach((x,i)=>{ if(i%2){const w=T.paraules.find(w=>w.f.includes(x.toLowerCase()));s.append(el('button',{type:'button',className:'p',textContent:x,ariaLabel:x+bi(', mira què vol dir',', mira qué significa'),onclick(){defi(w)}}))}else s.append(x) }); e.append(s,' '); }); return e; }));
   $('tria').replaceChildren(...Object.entries(T.versions).map(([k,o])=>el('button',{textContent:o.nom,ariaPressed:String(k===v),onclick(){v=k;atura();$('def').hidden=true;text()}}))); }
-function atura(){ parla=false; try{par()}catch{} $('veu').textContent='Escolta'; document.querySelectorAll('.ara').forEach(e=>e.classList.remove('ara')); }
-$('veu').onclick=()=>{ if(parla){atura();return} if(!('speechSynthesis' in window)){$('av').textContent='Este dispositiu no pot llegir en veu alta.';return}
-  const veus=speechSynthesis.getVoices(), ve=veus.find(x=>/^ca[-_]?(ES[-_])?valencia/i.test(x.lang))||veus.find(x=>/^ca/i.test(x.lang)); if(!ve){$('av').textContent='Este dispositiu no té cap veu en valencià o català. Millor que ho llija una persona.';return}
-  $('av').textContent=/valencia/i.test(ve.lang)?'':'La veu és en català, no específicament valenciana.'; parla=true; $('veu').textContent='Para'; const f=[...document.querySelectorAll('#lec .fr')]; let i=0;
+function atura(){ parla=false; try{par()}catch{} $('veu').textContent=tr('Escolta'); document.querySelectorAll('.ara').forEach(e=>e.classList.remove('ara')); }
+$('veu').onclick=()=>{ if(parla){atura();return} if(!('speechSynthesis' in window)){$('av').textContent=tr('Este dispositiu no pot llegir en veu alta.');return}
+  const veus=speechSynthesis.getVoices(), ve=IDI==='es'?veus.find(x=>/^es[-_]ES/i.test(x.lang))||veus.find(x=>/^es/i.test(x.lang)):veus.find(x=>/^ca[-_]?(ES[-_])?valencia/i.test(x.lang))||veus.find(x=>/^ca/i.test(x.lang)); if(!ve){$('av').textContent=tr('Este dispositiu no té cap veu en valencià o català. Millor que ho llija una persona.');return}
+  $('av').textContent=IDI==='es'||/valencia/i.test(ve.lang)?'':'La veu és en català, no específicament valenciana.'; parla=true; $('veu').textContent=tr('Para'); const f=[...document.querySelectorAll('#lec .fr')]; let i=0;
   const seg=()=>{ document.querySelectorAll('.ara').forEach(e=>e.classList.remove('ara')); if(!parla||i>=f.length){atura();return} const u=new SpeechSynthesisUtterance(f[i].dataset.t); u.voice=ve;u.lang=ve.lang;u.rate=.85; f[i].classList.add('ara'); u.onend=()=>{i++;if(parla)seg()}; u.onerror=()=>{if(parla)atura()}; speechSynthesis.speak(u); }; seg(); };
-$('lla').onclick=()=>{ m=m>=1.4?1:m+.2; document.documentElement.style.setProperty('--m',m); $('lla').textContent=m>=1.4?'Lletra normal':'Lletra més gran'; };
-$('pr').replaceChildren(...T.preguntes.map(q=>{ const r=el('p',{className:'r',role:'status'}); let n=0; const bs=q.o.map((o,i)=>el('button',{type:'button',textContent:o,onclick(){ if(i===q.b){bs.forEach(b=>b.disabled=true);bs[i].classList.add('be');r.textContent=n?'Ara sí. Has tornat al text i ho has trobat.':'Sí. Assenyala en el text on ho has vist.'}else{n++;bs[i].classList.add('no');bs[i].disabled=true;r.textContent='Encara no. '+q.pi} }})); return el('div',{className:'preg'},el('span',{className:'t',textContent:q.t}),el('h3',{textContent:q.q}),...bs,r); }));
+$('lla').onclick=()=>{ m=m>=1.4?1:m+.2; document.documentElement.style.setProperty('--m',m); $('lla').textContent=tr(m>=1.4?'Lletra normal':'Lletra més gran'); };
 if('speechSynthesis' in window) speechSynthesis.getVoices();
-text(); window.__llest=1;
+const pinta=()=>{ T=TT[IDI]; $('t').textContent=T.titol; $('ab').replaceChildren(...T.abans.map(x=>el('p',{textContent:x}))); $('fin').textContent=T.final; $('ju').textContent='«'+T.junts[0].toUpperCase()+T.junts.slice(1)+'.»';
+$('pr').replaceChildren(...T.preguntes.map(q=>{ const r=el('p',{className:'r',role:'status'}); let n=0; const bs=q.o.map((o,i)=>el('button',{type:'button',textContent:o,onclick(){ if(i===q.b){bs.forEach(b=>b.disabled=true);bs[i].classList.add('be');r.textContent=n?tr('Ara sí. Has tornat al text i ho has trobat.'):tr('Sí. Assenyala en el text on ho has vist.')}else{n++;bs[i].classList.add('no');bs[i].disabled=true;r.textContent=bi('Encara no. ','Todavía no. ')+q.pi} }})); return el('div',{className:'preg'},el('span',{className:'t',textContent:q.t}),el('h3',{textContent:q.q}),...bs,r); }));
+$('def').hidden=true; $('av').textContent=''; text(); };
+const posaIdioma=l=>idioma(l,()=>{atura();pinta()});
+document.querySelectorAll('.idi button').forEach(b=>b.onclick=()=>posaIdioma(b.dataset.l));
+posaIdioma(idiInicial()); window.__llest=1; window.__falten=()=>[...falten];
 }
 </script></body></html>
