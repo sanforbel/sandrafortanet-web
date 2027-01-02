@@ -19,7 +19,7 @@ const T = {
     empty: 'No s\'ha sentit cap veu. Acosta\'t al micròfon i torna-ho a provar.', err: 'No ha funcionat. Pots escriure el text a mà i continuar igualment.',
     t2: 'Comprova el text', d2: 'El programa s\'equivoca en algunes paraules. Canvia el que no hages dit. També pots escriure ací directament, sense gravar.', ph: 'Ací apareixerà el que has dit…',
     fix: '✅ Corregeix el text', fixing: 'Corregint…',
-    t3: 'El teu text corregit', d3: 'Toca una paraula marcada per a saber per què canvia o per a deixar-la com estava.', none: 'No he trobat cap error. Recorda que un programa no els detecta tots.', copy: '📋 Copia el text', copied: 'Copiat!', was: VEU ? 'Has dit' : 'Has escrit', keep: 'Deixa-ho com estava',
+    t3: 'El teu text corregit', d3: 'Toca una paraula marcada per a saber per què canvia o per a deixar-la com estava. Les que tenen punts davall no han canviat: només són suggeriments.', none: 'No he marcat cap paraula.', sense: 'Un text sense marques pot tindre errors.', rev: 'Revisa tu:', copy: '📋 Copia el text', copied: 'Copiat!', was: VEU ? 'Has dit' : 'Has escrit', keep: 'Deixa-ho com estava',
     warn: 'Correcció automàtica orientativa, basada en la normativa de l\'AVL. Pot passar per alt errors o equivocar-se: davant del dubte, consulta el <a href="https://www.avl.gva.es/lexicval/" target="_blank" rel="noopener">Diccionari normatiu valencià</a> o pregunta a la teua professora o al teu professor.',
     t4: 'Com ho has dit', d4: 'Dades calculades al teu dispositiu. Són orientatives: no són cap nota.', speed: 'Velocitat', wpm: 'paraules/min', pauses: 'Pauses', long: 'llargues', mel: 'Entonació', st: 'semitons', legend: 'Blau: intensitat de la veu. Groc: melodia. Verd: pauses.',
     sSlow: 'Vas a poc a poc. Està bé per a entendre\'t; prova de lligar més les paraules de cada grup.', sOk: 'Bona velocitat: se\'t pot seguir bé.', sFast: 'Vas de pressa. Respira després de cada idea.',
@@ -37,7 +37,7 @@ const T = {
     empty: 'No se ha oído ninguna voz. Acércate al micrófono y vuelve a probar.', err: 'No ha funcionado. Puedes escribir el texto a mano y continuar igualmente.',
     t2: 'Comprueba el texto', d2: 'El programa se equivoca en algunas palabras. Cambia lo que no hayas dicho. También puedes escribir aquí directamente, sin grabar.', ph: 'Aquí aparecerá lo que has dicho…',
     fix: '✅ Corrige el texto', fixing: 'Corrigiendo…',
-    t3: 'Tu texto corregido', d3: 'Toca una palabra marcada para saber por qué cambia o para dejarla como estaba.', none: 'No he encontrado errores. Recuerda que un programa no los detecta todos.', copy: '📋 Copia el texto', copied: '¡Copiado!', was: VEU ? 'Has dicho' : 'Has escrito', keep: 'Déjalo como estaba',
+    t3: 'Tu texto corregido', d3: 'Toca una palabra marcada para saber por qué cambia o para dejarla como estaba. Las que tienen puntos debajo no han cambiado: solo son sugerencias.', none: 'No he marcado ninguna palabra.', sense: 'Un texto sin marcas puede tener errores.', rev: 'Revisa tú:', copy: '📋 Copia el texto', copied: '¡Copiado!', was: VEU ? 'Has dicho' : 'Has escrito', keep: 'Déjalo como estaba',
     warn: 'Corrección automática orientativa, basada en la normativa de la AVL. Puede pasar por alto errores o equivocarse: ante la duda, consulta el <a href="https://www.avl.gva.es/lexicval/" target="_blank" rel="noopener">Diccionari normatiu valencià</a> o pregunta a tu profesora o a tu profesor.',
     t4: 'Cómo lo has dicho', d4: 'Datos calculados en tu dispositivo. Son orientativos: no son una nota.', speed: 'Velocidad', wpm: 'palabras/min', pauses: 'Pausas', long: 'largas', mel: 'Entonación', st: 'semitonos', legend: 'Azul: intensidad de la voz. Amarillo: melodía. Verde: pausas.',
     sSlow: 'Vas despacio. Está bien para que se te entienda; prueba a unir más las palabras de cada grupo.', sOk: 'Buena velocidad: se te puede seguir bien.', sFast: 'Vas deprisa. Respira después de cada idea.',
@@ -55,7 +55,7 @@ const T = {
     empty: 'No voice was heard. Move closer to the microphone and try again.', err: 'That did not work. You can type the text and carry on.',
     t2: 'Check the text', d2: 'The program gets some words wrong. Change anything you did not say. You can also type here without recording.', ph: 'What you said will appear here…',
     fix: '✅ Correct the text', fixing: 'Correcting…',
-    t3: 'Your corrected text', d3: 'Tap a marked word to see why it changes, or to keep it as it was.', none: 'I found no mistakes. Remember that a program cannot find them all.', copy: '📋 Copy the text', copied: 'Copied!', was: VEU ? 'You said' : 'You wrote', keep: 'Keep it as it was',
+    t3: 'Your corrected text', d3: 'Tap a marked word to see why it changes, or to keep it as it was. Words with dots underneath have not changed: they are only suggestions.', none: 'I have not marked any words.', sense: 'A text with no marks can still have mistakes.', rev: 'Check this yourself:', copy: '📋 Copy the text', copied: 'Copied!', was: VEU ? 'You said' : 'You wrote', keep: 'Keep it as it was',
     warn: 'This automatic correction is a guide based on the AVL standard. It can miss mistakes or be wrong: if in doubt, check the <a href="https://www.avl.gva.es/lexicval/" target="_blank" rel="noopener">Diccionari normatiu valencià</a> or ask your teacher.',
     t4: 'How you said it', d4: 'Worked out on your device. This is a guide, not a mark.', speed: 'Speed', wpm: 'words/min', pauses: 'Pauses', long: 'long', mel: 'Intonation', st: 'semitones', legend: 'Blue: loudness. Yellow: melody. Green: pauses.',
     sSlow: 'You speak slowly. That makes you easy to understand; try linking the words in each group more.', sOk: 'Good speed: you are easy to follow.', sFast: 'You speak fast. Breathe after each idea.',
@@ -73,7 +73,7 @@ const T = {
     empty: "Aucune voix n'a été détectée. Rapproche-toi du micro et réessaie.", err: "Cela n'a pas fonctionné. Tu peux écrire le texte et continuer.",
     t2: 'Vérifie le texte', d2: "Le programme se trompe sur certains mots. Change ce que tu n'as pas dit. Tu peux aussi écrire ici directement, sans enregistrer.", ph: 'Ce que tu as dit apparaîtra ici…',
     fix: '✅ Corriger le texte', fixing: 'Correction…',
-    t3: 'Ton texte corrigé', d3: "Touche un mot marqué pour savoir pourquoi il change ou pour le laisser comme avant.", none: "Je n'ai trouvé aucune erreur. Un programme ne les détecte pas toutes.", copy: '📋 Copier le texte', copied: 'Copié !', was: VEU ? 'Tu as dit' : 'Tu as écrit', keep: 'Laisser comme avant',
+    t3: 'Ton texte corrigé', d3: "Touche un mot marqué pour savoir pourquoi il change ou pour le laisser comme avant. Les mots soulignés en pointillés n'ont pas changé : ce sont de simples suggestions.", none: "Je n'ai marqué aucun mot.", sense: 'Un texte sans marques peut contenir des erreurs.', rev: 'À vérifier toi-même :', copy: '📋 Copier le texte', copied: 'Copié !', was: VEU ? 'Tu as dit' : 'Tu as écrit', keep: 'Laisser comme avant',
     warn: "Correction automatique indicative, fondée sur la norme de l'AVL. Elle peut manquer des erreurs ou se tromper : en cas de doute, consulte le <a href=\"https://www.avl.gva.es/lexicval/\" target=\"_blank\" rel=\"noopener\">Diccionari normatiu valencià</a> ou demande à ton enseignant ou enseignante.",
     t4: "Comment tu l'as dit", d4: "Calculé sur ton appareil. C'est une indication, pas une note.", speed: 'Vitesse', wpm: 'mots/min', pauses: 'Pauses', long: 'longues', mel: 'Intonation', st: 'demi-tons', legend: 'Bleu : intensité. Jaune : mélodie. Vert : pauses.',
     sSlow: 'Tu parles lentement. On te comprend bien ; essaie de mieux lier les mots de chaque groupe.', sOk: 'Bonne vitesse : on te suit bien.', sFast: 'Tu parles vite. Respire après chaque idée.',
@@ -163,6 +163,8 @@ function pintaText() {
   let r = '', p = 0;
   errors.forEach((e, i) => { r += h(text.slice(p, e.a)) + `<button class="xm x-${e.cat} ${e.tria < 0 ? 'no' : ''}" data-i="${i}" aria-expanded="${i === obert}">${h(e.tria < 0 ? e.orig : e.sug[e.tria])}</button>`; p = e.b; });
   $('#xFinal').innerHTML = r + h(text.slice(p)); $('#xNone').hidden = errors.length > 0;
+  const rv = errors.filter(e => e.cat === 'rev'); $('#xRev').hidden = !rv.length;
+  $('#xRev').innerHTML = rv.length ? `<b>👀 ${h(t('rev'))}</b> ${rv.map(e => `<b lang="ca-valencia">«${h(e.orig)}»</b>`).join(', ')}. ${h(CATEGORIES.rev[L])}` : '';
   const e = errors[obert], box = $('#xWhy'); box.hidden = !e;
   if (e) { const va = CATEGORIES[e.cat].va, al = CATEGORIES[e.cat][L];
     box.innerHTML = `<div>${h(t('was'))}: <b lang="ca-valencia">«${h(e.orig)}»</b></div><p>${h(al)}${L !== 'va' ? `<br><small lang="ca-valencia">${h(va)}</small>` : ''}</p><div class="seg">` +

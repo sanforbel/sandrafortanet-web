@@ -1,5 +1,5 @@
 /* Motor de correcció i d'anàlisi de la veu. Tot s'executa al dispositiu. */
-import { PARAULES, PATRONS } from './regles.js';
+import { PARAULES, PATRONS, ADJ } from './regles.js';
 const sense = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·'’-]/g, '').normalize('NFC');
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const caixa = (orig, nou) => /^\p{Lu}/u.test(orig) && nou ? nou[0].toUpperCase() + nou.slice(1) : nou;
@@ -8,13 +8,38 @@ const RX = PARAULES.map(([a, b, c]) => [new RegExp(`(?<![\\p{L}\\p{N}·-])${esc(
 export function neteja(t) {
   return t.replace(/’/g, "'").replace(/\s+/g, ' ').replace(/([.!?…,;:])(?=\p{L})/gu, '$1 ').replace(/\s+([,.;:!?])/g, '$1').trim();
 }
+/* Adjectius que seguixen «avantatge»: «un avantatge clara», «la ventaja és econòmica», «…clara i justa».
+   Si se sap la forma masculina, es corregeix; si no, es marca ('rev') perquè ho revise l'alumnat. */
+const NOM = /(?<![\p{L}·'-]|\p{L}')(?:\p{L}')?(?:des)?a?(?:vantatge|ventaja)s?(?![\p{L}·'-])/giu;
+const PAS_ADJ = /^ (?:(?:és|són|era|eren|seria|serien|serà|seran|sembla|semblen|pareix|pareixen|resulta|resulten|i|o|ni|però|més|molt|tan|ben|massa|prou|poc|quasi|no|també) )*(\p{L}+)(?![\p{L}·'-])/iu;
+const NO_ADJ = /^(una|la|les|esta|estes|aquesta|aquestes|eixa|eixes|aquella|aquelles|cada|para|contra|hasta|sobre|entre|unes|altres|moltes|totes|tota|algunes|dues|tres|sinó|dona|dones|porta|ajuda|aporta|millora|genera|provoca|facilita|evita|afecta|canvia|costa|compensa|supera|suposa|demostra|justifica|explica|implica|indica|significa|representa|consta|permet|hauria|seria|podria|nostra|ara|fora|mentres|perquè|abans|només|després|potser|vegades|ja|a|les|que|es|és|era|persones|alumnes|famílies|classes)$/i;
+function masculi(w, sp) {
+  const x = w.toLowerCase(); if (ADJ[x]) return ADJ[x]; if (!sp || x.length < 5) return null;
+  for (const [f, m] of [[/iques$/, 'ics'], [/ica$/, 'ic'], [/ives$/, 'ius'], [/iva$/, 'iu'], [/oses$/, 'osos'], [/osa$/, 'ós'], [/àries$/, 'aris'], [/ària$/, 'ari'], [/òries$/, 'oris'], [/òria$/, 'ori'], [/ades$/, 'ats'], [/ada$/, 'at'], [/ides$/, 'its'], [/ida$/, 'it'], [/udes$/, 'uts'], [/uda$/, 'ut']])
+    if (f.test(x)) { const r = x.replace(f, m); return sp.ok(r) ? r : null; }
+  return null;
+}
+function genere(text, sp, posa) {
+  for (const n of text.matchAll(NOM)) {
+    let p = n.index + n[0].length;
+    for (let k = 0; k < 3; k++) {
+      const m = text.slice(p).match(PAS_ADJ); if (!m || NO_ADJ.test(m[1])) break;
+      const w = m[1], a = p + m[0].length - w.length, v = masculi(w, sp), coord = /^ (i|o|ni|però|més) /i.test(m[0]);
+      if (k && !coord) break;                                             // segon adjectiu: només amb «i», «o»…
+      if (!v) { if (/(a|es)$/i.test(w) && !/(ista|istes|aire|ble|bles|ants|ents|als)$/i.test(w) && (!sp || sp.ok(w))) posa(a, w, [], 'rev', -1); break; }
+      if (v !== w.toLowerCase()) posa(a, w, [caixa(w, v)], 'gen');
+      p = a + w.length;
+    }
+  }
+}
 /* Retorna [{a, b, orig, sug:[…], tria, cat}] sense solapaments. tria = -1 vol dir «es deixa com estava». */
 export function revisa(text, sp) {
   const out = [], lliure = (a, b) => !out.some(e => a < e.b && b > e.a);
-  const posa = (a, orig, sug, cat, tria = 0) => { const b = a + orig.length; if (orig && lliure(a, b)) out.push({ a, b, orig, sug, tria, cat }); };
-  for (const [rx, f, cat] of PATRONS) for (const m of text.matchAll(rx)) posa(m.index, m[0], [caixa(m[0], f(m))], typeof cat === 'function' ? cat(m) : cat);
+  const posa = (a, orig, sug, cat, tria = cat === 'val' ? -1 : 0) => { const b = a + orig.length; if (orig && lliure(a, b)) out.push({ a, b, orig, sug, tria, cat }); };
+  for (const [rx, f, cat] of PATRONS) for (const m of text.matchAll(rx)) posa(m.index, m[0], [].concat(f(m)).map(x => caixa(m[0], x)), typeof cat === 'function' ? cat(m) : cat);
   for (const [rx, b, cat] of RX) for (const m of text.matchAll(rx)) posa(m.index, m[0], [caixa(m[0], b)], cat);
   for (const m of text.matchAll(/(?:^|[.,;:!?]\s+)(pues)(?=[\s,])/giu)) posa(m.index + m[0].length - 4, m[1], [caixa(m[1], 'doncs')], 'cast');
+  genere(text, sp, posa);
   if (sp) for (const m of text.matchAll(/[\p{L}·]+(?:['-][\p{L}·]+)*/gu)) {
     const w = m[0], a = m.index; if (!lliure(a, a + w.length)) continue;
     if (sp.ok(w)) {
