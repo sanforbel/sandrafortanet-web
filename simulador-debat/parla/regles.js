@@ -77,7 +77,7 @@ export const CATEGORIES = {
 
 /* Frases d'ajuda per a cada torn: [valencià, castellà, anglés, francés]. */
 export const FRASES = {
-  exp: [['Hui defensarem que…', 'Hoy defenderemos que…', 'Today we will argue that…', "Aujourd'hui, nous défendrons l'idée que…"],
+  exp: [['Hui defendrem que…', 'Hoy defenderemos que…', 'Today we will argue that…', "Aujourd'hui, nous défendrons l'idée que…"],
     ['Entenem per … el fet de…', 'Entendemos por … el hecho de…', 'By … we mean…', 'Par …, nous entendons…'],
     ['El nostre primer argument és que…', 'Nuestro primer argumento es que…', 'Our first argument is that…', 'Notre premier argument est que…'],
     ['Segons un estudi de…', 'Según un estudio de…', 'According to a study by…', 'Selon une étude de…'],
