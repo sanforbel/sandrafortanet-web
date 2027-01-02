@@ -18,8 +18,8 @@ export function revisa(text, sp) {
   if (sp) for (const m of text.matchAll(/[\p{L}·]+(?:['-][\p{L}·]+)*/gu)) {
     const w = m[0], a = m.index; if (!lliure(a, a + w.length)) continue;
     if (sp.ok(w)) {
-      const v = w.replace(/eix(o|es|en|)$/u, (_, t) => t === 'o' ? 'isc' : 'ix' + t);
-      if (v !== w && !/^(corregeix|mateix|deix|eix|neix|peix|creix|coneix|pareix|mereix|apareix)/i.test(w) && sp.ok(v)) posa(a, w, [v], 'val');
+      const v = w.replace(/eixo$/u, 'isc');
+      if (v !== w && !/^(mateix|deix|eix|neix|peix|creix|coneix|pareix|mereix|apareix)/i.test(w) && sp.ok(v)) posa(a, w, [v], 'val');
       continue;
     }
     if (/^\p{Lu}{2,}$/u.test(w)) continue;                                            // sigles
