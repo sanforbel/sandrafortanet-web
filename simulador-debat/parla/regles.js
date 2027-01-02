@@ -48,7 +48,10 @@ const LEX = Object.fromEntries(PARAULES.filter(r => !/ /.test(r[0])).map(r => [r
 // Davant de «hui», «huit», «iogurt»… no s'apostrofa.
 const apos = (art, w) => { const r = (LEX[w.toLowerCase()] || [0, w])[1]; return (/^h?[iu][aeiouàèéíòóú]/i.test(r) ? { "l'": 'el ', "d'": 'de ' }[art] : art) + r; };
 const cat = w => (LEX[w.toLowerCase()] || [0, 0, 'ort'])[2];
+// «Avantatge» i «desavantatge» són masculins: es canvia també el determinant.
+const MASC = { una: 'un', la: "l'", esta: 'este', aquesta: 'aquest', eixa: 'eixe', aquella: 'aquell', alguna: 'algun', ninguna: 'ningun', altra: 'altre', les: 'els', unes: 'uns', estes: 'estos', aquestes: 'aquests', eixes: 'eixos', aquelles: 'aquells', algunes: 'alguns', moltes: 'molts', poques: 'pocs', altres: 'altres' };
 export const PATRONS = [
+  [new RegExp(`${B}(${Object.keys(MASC).join('|')}) (des)?a?(?:vantatge|ventaja)(s?)${F}`, 'giu'), m => { const a = MASC[m[1].toLowerCase()]; return (a !== "l'" ? a + ' ' : m[2] ? 'el ' : a) + (m[2] ? 'desavantatge' : 'avantatge') + m[3]; }, 'gram'],
   [new RegExp(`${B}(té|tenen|tenia|tenien) que vore${F}|${B}(té|tenen|tenia|tenien) que veure${F}`, 'giu'), m => (m[1] || m[2]) + ' a veure', 'cast'],
   [new RegExp(`${B}hi ha que ${INF}`, 'giu'), m => 'cal ' + m[1], 'cast'],
   [new RegExp(`${B}hi havia que ${INF}`, 'giu'), m => 'calia ' + m[1], 'cast'],

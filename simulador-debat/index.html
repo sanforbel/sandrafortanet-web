@@ -28,7 +28,10 @@ h1 span{color:var(--gold)}
 .topic .q{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3.2vw,32px);font-weight:900;flex:1;min-width:240px}
 .topic small{display:block;font:800 12px Inter;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
 .topic select{background:transparent;border:2px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 10px;color:inherit;max-width:100%}
-.topic select option{color:#14213d}
+.topic select option,.topic select optgroup{color:#14213d}
+#topicOwn{flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px} #topicOwn label{font-weight:700}
+#topicOwn input{flex:1;min-width:200px;background:transparent;border:2px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 10px;color:inherit;font:inherit} #topicOwn input::placeholder{color:inherit;opacity:.75}
+#topicOwn .pill{background:transparent;color:inherit;border-color:rgba(255,255,255,.35)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tab{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 16px;font-weight:800}
 .tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#14213d}
@@ -133,8 +136,10 @@ body.proj .clock{font-size:min(26vw,300px)}
 
 <section class="topic">
   <div class="q"><small id="topicLbl">Tema oficial 2027</small><span id="topicTxt">La IA perjudica l'aprenentatge?</span></div>
+  <select id="topicCat" aria-label="Tria una categoria"></select>
   <select id="topicSel" aria-label="Tria un tema"></select>
   <button class="pill" id="topicRnd" style="background:transparent;color:inherit;border-color:rgba(255,255,255,.35)">🎲 Tema a l'atzar</button>
+  <form id="topicOwn"><label for="topicOwnTxt">Tema propi</label><input id="topicOwnTxt" maxlength="160" placeholder="Escriu ací un altre tema…" autocomplete="off"><button class="pill">Usa este tema</button><span id="topicLeft" aria-live="polite"></span></form>
 </section>
 
 <nav class="tabs" role="tablist">
@@ -376,14 +381,48 @@ const TOPICS=[
  {q:"Hauria de ser obligatori el servei comunitari a l'ESO?",lbl:"Tema d'assaig"},
  {q:"La setmana laboral de quatre dies és viable?",lbl:"Tema d'assaig"}
 ];
+TOPICS.forEach(t=>t.cat='Lliga de debat');
+/* Temes per categories: per a afegir-ne, escriu una línia nova dins de la categoria. */
+const PER_CATEGORIA={
+ "Escola":[
+  "S'haurien d'eliminar els deures?",
+  "El mòbil ha d'estar prohibit també a l'hora del pati?",
+  "Les notes numèriques haurien de desaparéixer?",
+  "L'uniforme escolar afavorix la igualtat?",
+  "Les classes haurien de començar a les deu?",
+  "L'oratòria hauria de ser una assignatura obligatòria?"],
+ "Tecnologia":[
+  "Hauria d'estar prohibit tindre xarxes socials abans dels 16 anys?",
+  "Els influenciadors són un bon model per als jóvens?",
+  "Els videojocs ajuden a aprendre?",
+  "Una obra feta amb IA és art?",
+  "Les famílies haurien de poder mirar el mòbil dels fills?",
+  "Confiem massa en la tecnologia?"],
+ "Societat i medi ambient":[
+  "El voluntariat hauria de ser obligatori per a l'alumnat?",
+  "El transport públic hauria de ser gratuït per a tothom?",
+  "S'haurien de tancar els zoològics?",
+  "El turisme beneficia els pobles?",
+  "S'hauria de prohibir la moda ràpida?",
+  "Els esportistes d'elit cobren massa?"],
+ "Ràpids i divertits":[
+  "La pizza amb pinya hauria d'estar prohibida?",
+  "És millor la platja que la muntanya?",
+  "Els gats són millors que els gossos?",
+  "És millor el llibre que la pel·lícula?",
+  "Ens hauríem de poder teletransportar a classe?",
+  "El dilluns hauria de ser festiu?"]
+};
+for(const [cat,qs] of Object.entries(PER_CATEGORIA)) qs.forEach(q=>TOPICS.push({q,lbl:cat,cat}));
+const CATS=[...new Set(TOPICS.map(t=>t.cat))], PROPI='Temes propis';
 const GENERIC_DEFS=[["Paraules clau","Quines paraules de la pregunta poden entendre's de més d'una manera? Defineix-les."],["Abast","De qui parlem, on i quan? Tot el món, Espanya, el teu centre?"],["Criteri","Què hauria de passar per a dir que la resposta és «sí»? Pacteu-ho al principi."]];
 let topicI=0;
 function renderTopic(){
-  const t=TOPICS[topicI];
+  const t=TOPICS[topicI], clau=t.cat===PROPI?'propi-'+encodeURIComponent(t.q).replace(/'/g,'%27'):topicI;
   $('#topicTxt').textContent=t.q; $('#topicLbl').textContent=t.lbl; $('#topicSel').value=topicI;
   const box=(side,title,list)=>`<h3>${title}</h3>`+(list?list.map(a=>`<div class="arg"><b>${a[0]}</b>${a[1]}<div class="ev">Busca evidència: ${a[2]}</div></div>`).join(''):
     `<p class="d">Per a este tema no hi ha línies preparades. Fes una pluja d'idees en equip: escriu tres arguments i, per a cadascun, quina prova necessites.</p>`+
-    [1,2,3].map(i=>`<div class="arg"><b>Argument ${i}</b><textarea data-k="${side}${i}-${topicI}" placeholder="Idea + quina evidència la demostra" style="min-height:60px"></textarea></div>`).join(''));
+    [1,2,3].map(i=>`<div class="arg"><b>Argument ${i}</b><textarea data-k="${side}${i}-${clau}" placeholder="Idea + quina evidència la demostra" style="min-height:60px"></textarea></div>`).join(''));
   $('#afBox').innerHTML=box('af','A favor (sí)',t.af);
   $('#ecBox').innerHTML=box('ec','En contra (no)',t.ec);
   $('#prepNote').innerHTML=t.af?'<b>Són punts de partida, no arguments acabats.</b> El reglament obliga a tindre la prova de cada dada que digueu: busqueu fonts fiables, apunteu d\'on trau cada dada i prepareu les dos postures, perquè la posició se sorteja.':
@@ -391,9 +430,35 @@ function renderTopic(){
   $('#defs').innerHTML=(t.defs||GENERIC_DEFS).map((d,i)=>`<li><b class="n">${i+1}</b><div><b>${d[0]}.</b> ${d[1]}</div></li>`).join('');
   $$('#v-prep textarea[data-k]').forEach(ta=>{try{ta.value=localStorage.getItem('lliga-'+ta.dataset.k)||''}catch(e){} ta.oninput=()=>{try{localStorage.setItem('lliga-'+ta.dataset.k,ta.value)}catch(e){}}});
 }
-$('#topicSel').innerHTML=TOPICS.map((t,i)=>`<option value="${i}">${t.q}</option>`).join('');
+function pintaTemes(){
+  const sel=$('#topicSel'), c=$('#topicCat').value; sel.textContent='';
+  for(const cat of [...CATS,PROPI]){
+    const ts=TOPICS.map((t,i)=>[t,i]).filter(([t,i])=>t.cat===cat&&(!c||c===cat||cat===PROPI||i===topicI)); if(!ts.length)continue;
+    const g=document.createElement('optgroup'); g.label=cat; ts.forEach(([t,i])=>g.append(new Option(t.q,i))); sel.append(g);
+  }
+  sel.value=topicI;
+}
+/* Atzar sense repeticions: es recorden els temes que ja han eixit fins que s'acaba la categoria (o tota la llista). */
+let eixits=new Set(); try{eixits=new Set(JSON.parse(localStorage.getItem('lliga-eixits')||'[]'))}catch(e){}
+const bossa=()=>{const c=$('#topicCat').value; return TOPICS.map((t,i)=>i).filter(i=>TOPICS[i].cat!==PROPI&&(!c||TOPICS[i].cat===c))};
+function pintaQueden(){const b=bossa(), n=b.filter(i=>!eixits.has(TOPICS[i].q)).length;
+  $('#topicLeft').textContent=n?`Queden ${n} de ${b.length} temes per eixir.`:`Ja han eixit els ${b.length} temes. El pròxim sorteig torna a començar.`}
+$('#topicCat').innerHTML='<option value="">Totes les categories</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+$('#topicCat').onchange=()=>{pintaTemes();pintaQueden()};
 $('#topicSel').onchange=e=>{topicI=+e.target.value;renderTopic()};
-$('#topicRnd').onclick=()=>{let n;do{n=Math.floor(Math.random()*TOPICS.length)}while(n===topicI&&TOPICS.length>1);topicI=n;renderTopic()};
+$('#topicRnd').onclick=()=>{
+  const b=bossa(); let q=b.filter(i=>!eixits.has(TOPICS[i].q));
+  if(!q.length){b.forEach(i=>eixits.delete(TOPICS[i].q)); q=b.filter(i=>i!==topicI)}
+  topicI=q[Math.floor(Math.random()*q.length)]; eixits.add(TOPICS[topicI].q);
+  try{localStorage.setItem('lliga-eixits',JSON.stringify([...eixits]))}catch(e){}
+  pintaTemes(); renderTopic(); pintaQueden();
+};
+$('#topicOwn').onsubmit=e=>{
+  e.preventDefault(); const q=$('#topicOwnTxt').value.replace(/\s+/g,' ').trim(); if(!q)return;
+  let i=TOPICS.findIndex(t=>t.q.toLowerCase()===q.toLowerCase()); if(i<0)i=TOPICS.push({q,lbl:'Tema propi',cat:PROPI})-1;
+  topicI=i; $('#topicOwnTxt').value=''; pintaTemes(); renderTopic();
+};
+pintaTemes(); pintaQueden();
 
 /* ---------- PESTANYES I TEMA ---------- */
 $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));try{localStorage.setItem('lliga-tab',b.dataset.v)}catch(e){}});
