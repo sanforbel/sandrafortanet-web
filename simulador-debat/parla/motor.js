@@ -1,4 +1,4 @@
-/* Motor de correcció i d'anàlisi de la veu. Tot s'executa al dispositiu, llevat de languageTool(), que només rep text. */
+/* Motor de correcció i d'anàlisi de la veu. Tot s'executa al dispositiu. */
 import { PARAULES, PATRONS } from './regles.js';
 const sense = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·'’-]/g, '').normalize('NFC');
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -8,14 +8,13 @@ const RX = PARAULES.map(([a, b, c]) => [new RegExp(`(?<![\\p{L}\\p{N}·-])${esc(
 export function neteja(t) {
   return t.replace(/’/g, "'").replace(/\s+/g, ' ').replace(/([.!?…,;:])(?=\p{L})/gu, '$1 ').replace(/\s+([,.;:!?])/g, '$1').trim();
 }
-/* Retorna [{a, b, orig, sug:[…], tria, cat, msg}] sense solapaments. tria = -1 vol dir «es deixa com estava». */
-export function revisa(text, sp, extra = []) {
+/* Retorna [{a, b, orig, sug:[…], tria, cat}] sense solapaments. tria = -1 vol dir «es deixa com estava». */
+export function revisa(text, sp) {
   const out = [], lliure = (a, b) => !out.some(e => a < e.b && b > e.a);
-  const posa = (a, orig, sug, cat, tria = 0, msg = '') => { const b = a + orig.length; if (orig && lliure(a, b)) out.push({ a, b, orig, sug, tria, cat, msg }); };
+  const posa = (a, orig, sug, cat, tria = 0) => { const b = a + orig.length; if (orig && lliure(a, b)) out.push({ a, b, orig, sug, tria, cat }); };
   for (const [rx, f, cat] of PATRONS) for (const m of text.matchAll(rx)) posa(m.index, m[0], [caixa(m[0], f(m))], cat);
   for (const [rx, b, cat] of RX) for (const m of text.matchAll(rx)) posa(m.index, m[0], [caixa(m[0], b)], cat);
   for (const m of text.matchAll(/(?:^|[.,;:!?]\s+)(pues)(?=[\s,])/giu)) posa(m.index + m[0].length - 4, m[1], [caixa(m[1], 'doncs')], 'cast');
-  for (const e of extra) posa(e.a, e.orig, e.sug, e.cat, e.tria, e.msg);
   if (sp) for (const m of text.matchAll(/[\p{L}·]+(?:['-][\p{L}·]+)*/gu)) {
     const w = m[0], a = m.index; if (!lliure(a, a + w.length)) continue;
     if (sp.ok(w)) {
@@ -33,16 +32,6 @@ export function revisa(text, sp, extra = []) {
 }
 export function aplica(text, errors) {
   let r = '', p = 0; for (const e of errors) { r += text.slice(p, e.a) + (e.tria < 0 ? e.orig : e.sug[e.tria]); p = e.b; } return r + text.slice(p);
-}
-/* Revisió gramatical opcional. S'hi envia NOMÉS el text escrit: mai cap àudio. */
-export async function languageTool(text) {
-  const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
-  try {
-    const r = await fetch('https://api.languagetool.org/v2/check', { method: 'POST', signal: c.signal, credentials: 'omit', referrerPolicy: 'no-referrer', body: new URLSearchParams({ text, language: 'ca-ES-valencia' }) });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return (await r.json()).matches.filter(m => m.replacements.length && !m.rule.id.startsWith('CA_WORD_COHERENCY')).map(m => ({ a: m.offset, orig: text.substr(m.offset, m.length), sug: m.replacements.slice(0, 5).map(x => x.value),
-      cat: 'lt', tria: m.replacements.length > 1 || m.rule.issueType === 'misspelling' || m.rule.issueType === 'style' ? -1 : 0, msg: m.message }));
-  } finally { clearTimeout(t); }
 }
 
 /* ---------- VEU ---------- */

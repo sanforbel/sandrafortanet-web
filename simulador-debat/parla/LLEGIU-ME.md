@@ -10,4 +10,4 @@
 - `ca-valencia.aff` i `ca-valencia.dic`: diccionari valencià de Softcatalà (GPL 2.0 o LGPL 2.1).
 - `ort-wasm-*`: ONNX Runtime Web (MIT).
 
-La veu de l'alumnat es processa només en la memòria del navegador. El fitxer `_headers` de l'arrel impedix que la pàgina connecte amb cap lloc que no siga esta web, Hugging Face (baixada dels models), Google Fonts o LanguageTool (només text i només si l'alumnat marca la casella).
+La veu de l'alumnat es processa només en la memòria del navegador. El fitxer `_headers` de l'arrel impedix que la pàgina connecte amb cap lloc que no siga esta web, Hugging Face (baixada dels models) o Google Fonts.

@@ -63,8 +63,7 @@ export const CATEGORIES = {
   ort: { va: 'Ortografia: la paraula s\'escriu d\'una altra manera.', es: 'Ortografía: la palabra se escribe de otra manera.', en: 'Spelling: the word is written differently.', fr: "Orthographe : le mot s'écrit autrement." },
   gram: { va: 'Gramàtica: la forma o la construcció no és correcta en registre formal.', es: 'Gramática: la forma o la construcción no es correcta en registro formal.', en: 'Grammar: this form is not correct in formal speech.', fr: "Grammaire : cette forme n'est pas correcte en registre soutenu." },
   val: { va: 'No és cap error: hi ha una forma més pròpia del valencià.', es: 'No es un error: hay una forma más propia del valenciano.', en: 'Not a mistake: there is a form more typical of Valencian.', fr: "Ce n'est pas une erreur : il existe une forme plus typique du valencien." },
-  dub: { va: 'No trobe esta paraula al diccionari. És el que volies dir?', es: 'No encuentro esta palabra en el diccionario. ¿Es lo que querías decir?', en: "This word isn't in the dictionary. Is it what you meant?", fr: "Ce mot n'est pas dans le dictionnaire. Est-ce bien ce que tu voulais dire ?" },
-  lt: { va: 'Suggeriment del corrector LanguageTool.', es: 'Sugerencia del corrector LanguageTool.', en: 'Suggestion from the LanguageTool checker.', fr: 'Suggestion du correcteur LanguageTool.' }
+  dub: { va: 'No trobe esta paraula al diccionari. És el que volies dir?', es: 'No encuentro esta palabra en el diccionario. ¿Es lo que querías decir?', en: "This word isn't in the dictionary. Is it what you meant?", fr: "Ce mot n'est pas dans le dictionnaire. Est-ce bien ce que tu voulais dire ?" }
 };
 
 /* Frases d'ajuda per a cada torn: [valencià, castellà, anglés, francés]. */

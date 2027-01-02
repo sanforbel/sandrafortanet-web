@@ -105,11 +105,12 @@ td input[type=range]{width:100%;accent-color:var(--k)}
 .check input{width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:2px}
 /* Parla i corregix */
 [hidden]{display:none!important}
+#v-parla{counter-reset:pas} .xs{counter-increment:pas} .xs::before{content:counter(pas) " · "} #xG:has(#xSpeak[hidden]){grid-template-columns:1fr}
 .xmsg{font-weight:700;min-height:24px;margin-top:10px} progress{width:100%;height:14px;accent-color:var(--gold)}
 #xFinal{font-size:20px;line-height:1.9;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .xm{border:0;background:transparent;padding:0 3px;border-radius:5px;font-weight:700;border-bottom:3px solid var(--ec)}
 .xm.x-ort,.xm.x-gram{background:color-mix(in srgb,var(--ec) 12%,transparent)} .xm.x-cast{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold)}
-.xm.x-val{background:color-mix(in srgb,var(--green) 14%,transparent);border-color:var(--green)} .xm.x-dub,.xm.x-lt{background:color-mix(in srgb,var(--violet) 12%,transparent);border-color:var(--violet)}
+.xm.x-val{background:color-mix(in srgb,var(--green) 14%,transparent);border-color:var(--green)} .xm.x-dub{background:color-mix(in srgb,var(--violet) 12%,transparent);border-color:var(--violet)}
 .xm.no{background:transparent;border-bottom-style:dotted} .xn{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700}
 #xPlot{width:100%;height:120px;margin-top:12px;border-radius:12px;background:var(--soft)} #xFr{list-style:none;padding:0} .xg{font-size:19px;margin-bottom:10px} .xg i{color:var(--ec);font-weight:800;font-style:normal;padding:0 3px} .mini:disabled{opacity:.45}
 footer{margin-top:26px;text-align:center;font-size:13px;color:var(--ink2)}
@@ -217,9 +218,10 @@ body.proj .clock{font-size:min(26vw,300px)}
 <!-- 3 PARLA I CORREGIX -->
 <section class="view" id="v-parla">
   <div class="row" style="justify-content:flex-end;margin-bottom:12px"><label class="row" style="font-weight:700">🌍 <span lang="ca-valencia">Explicacions en</span> <select id="xLang" class="pill"><option value="va">Valencià</option><option value="es">Castellano</option><option value="en">English</option><option value="fr">Français</option></select></label></div>
-  <div class="g2">
-    <div class="card">
-      <h2>1 · <span data-t18="t1"></span></h2><p class="d" data-t18="d1"></p>
+  <div class="row" style="margin-bottom:14px"><b data-t18="mq"></b><div class="seg" id="xMode"><button data-m="veu" data-t18="mv"></button><button data-m="text" data-t18="me2"></button></div></div>
+  <div class="g2" id="xG">
+    <div class="card" id="xSpeak">
+      <h2 class="xs"><span data-t18="t1"></span></h2><p class="d" data-t18="d1"></p>
       <div class="note" data-t18="priv"></div>
       <div class="row" style="margin-top:14px"><button class="btn" id="xRec" data-t18="rec"></button><button class="btn alt" id="xDel" data-t18="del"></button></div>
       <div class="xmsg" id="xMsg" role="status"></div><progress id="xBar" max="1" hidden></progress>
@@ -233,13 +235,12 @@ body.proj .clock{font-size:min(26vw,300px)}
     </div>
   </div>
   <div class="card" id="xStep2" style="margin-top:16px">
-    <h2>2 · <span data-t18="t2"></span></h2><p class="d" data-t18="d2"></p>
+    <h2 class="xs"><span id="xT2"></span></h2><p class="d" id="xD2"></p>
     <textarea id="xText" lang="ca-valencia" spellcheck="false" aria-label="Text de la intervenció" style="min-height:150px"></textarea>
-    <label class="row" style="margin:10px 0;flex-wrap:nowrap;align-items:flex-start;font-size:15px"><input type="checkbox" id="xLT" style="width:20px;height:20px;flex:none"> <span data-t18="lt"></span></label>
-    <div class="row"><button class="btn" id="xFix" data-t18="fix"></button><span class="xmsg" id="xMsg2" role="status"></span></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="xFix" data-t18="fix"></button><span class="xmsg" id="xMsg2" role="status"></span></div>
   </div>
   <div class="card" id="xOut" style="margin-top:16px" hidden>
-    <h2>3 · <span data-t18="t3"></span></h2><p class="d" data-t18="d3"></p>
+    <h2 class="xs"><span data-t18="t3"></span></h2><p class="d" data-t18="d3"></p>
     <div id="xFinal" lang="ca-valencia"></div><div class="note" id="xWhy" hidden></div>
     <p class="d" id="xNone" style="margin-top:12px" data-t18="none"></p>
     <div class="row" style="margin-top:12px"><button class="btn alt" id="xCopy" data-t18="copy"></button></div>
@@ -250,7 +251,7 @@ body.proj .clock{font-size:min(26vw,300px)}
     <div class="g3" id="xStats"></div><canvas id="xPlot" aria-hidden="true"></canvas><p class="d" data-t18="legend"></p>
   </div>
   <div class="card" id="xRep" style="margin-top:16px" hidden>
-    <h2>4 · <span data-t18="t5"></span></h2><p class="d" data-t18="d5"></p>
+    <h2 class="xs"><span data-t18="t5"></span></h2><p class="d" data-t18="d5"></p>
     <div class="row"><label class="row" style="font-weight:700"><span data-t18="voice"></span> <select id="xVoice" class="pill"><option value="6">Gina</option><option value="7">Lluc</option><option value="9">Berta</option><option value="8">Arnau</option></select></label>
       <label class="row" style="font-weight:600"><input type="checkbox" id="xSlow" style="width:20px;height:20px"> <span data-t18="slow"></span></label></div>
     <p class="d" style="margin-top:10px"><span data-t18="vnote"></span> <span data-t18="vfirst"></span></p>
