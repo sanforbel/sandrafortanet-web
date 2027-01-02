@@ -1,6 +1,7 @@
 /* REGLES DE CORRECCIÓ DEL SIMULADOR (fitxer pensat perquè una docent el puga llegir i ampliar)
    Cada línia: [què busca, què proposa, categoria].
    - 'cast'  = castellanisme o calc: es corregix.
+   - 'col'   = forma que el DNV marca com a col·loquial: en un debat formal, millor l'altra.
    - 'ort'   = error d'ortografia freqüent: es corregix.
    - 'gram'  = error gramatical: es corregix.
    - 'val'   = NO és cap error: forma admesa per l'AVL, però n'hi ha una de més pròpia del valencià.
@@ -23,7 +24,7 @@ export const PARAULES = [
   ['verdad', 'veritat', 'cast'], ['edad', 'edat', 'cast'], ['jóvenes', 'jóvens', 'cast'], ['jovenes', 'jóvens', 'cast'],
   ['redes sociales', 'xarxes socials', 'cast'], ['redes socials', 'xarxes socials', 'cast'], ['acoso', 'assetjament', 'cast'],
   ['deberes', 'deures', 'cast'], ['tarea', 'tasca', 'cast'], ['tareas', 'tasques', 'cast'], ['desarrollo', 'desenvolupament', 'cast'],
-  ['desarrollar', 'desenvolupar', 'cast'], ['conseguir', 'aconseguir', 'cast'], ['apoiar', 'donar suport a', 'cast'], ['apoyar', 'donar suport a', 'cast'],
+  ['desarrollar', 'desenvolupar', 'cast'], ['conseguir', 'aconseguir', 'col'], ['apoiar', 'donar suport a', 'cast'], ['apoyar', 'donar suport a', 'cast'],
   ['sapigut', 'sabut', 'gram'], ['donar-se compte', "adonar-se'n", 'cast'], ["donar-se conte", "adonar-se'n", 'cast'],
   // Verb haver-hi: en registre formal no concorda
   ['hi han', 'hi ha', 'gram'], ['hi havien', 'hi havia', 'gram'], ['hi hauran', 'hi haurà', 'gram'],
@@ -40,26 +41,31 @@ export const PARAULES = [
 /* Obligació: «tindre que» + infinitiu no és acceptable en valencià (GVB, § 40.2.9): cal «haver de». */
 const TINDRE = { tinc: 'he', tens: 'has', té: 'ha', tenim: 'hem', teniu: 'heu', tenen: 'han', tenia: 'havia', tenies: 'havies', teníem: 'havíem', teníeu: 'havíeu', tenien: 'havien',
   tindré: 'hauré', tindràs: 'hauràs', tindrà: 'haurà', tindrem: 'haurem', tindreu: 'haureu', tindran: 'hauran', tindria: 'hauria', tindries: 'hauries', tindríem: 'hauríem', tindrien: 'haurien', tindre: 'haver', tenir: 'haver' };
-const INF = "(\\p{L}+(?:r|re)(?:-\\p{L}+|['’]\\p{L}+)?)(?![\\p{L}'’-])";
+const INF = "(\\p{L}+(?:r|re)(?:[-'’]\\p{L}+)*)(?![\\p{L}'’-])";
 const B = '(?<![\\p{L}\\p{N}·])', F = '(?![\\p{L}\\p{N}·])';
 const de = inf => /^h?[aeiouàèéíòóú]/i.test(inf) ? "d'" + inf : 'de ' + inf;
-const LEX = Object.fromEntries(PARAULES.filter(r => !/ /.test(r[0])).map(r => [r[0], r[1]]));
-const apos = (art, w) => art + (LEX[w.toLowerCase()] || w);
+const LEX = Object.fromEntries(PARAULES.filter(r => !/ /.test(r[0])).map(r => [r[0], r]));
+// Davant de «hui», «huit», «iogurt»… no s'apostrofa.
+const apos = (art, w) => { const r = (LEX[w.toLowerCase()] || [0, w])[1]; return (/^h?[iu][aeiouàèéíòóú]/i.test(r) ? { "l'": 'el ', "d'": 'de ' }[art] : art) + r; };
+const cat = w => (LEX[w.toLowerCase()] || [0, 0, 'ort'])[2];
 export const PATRONS = [
   [new RegExp(`${B}(té|tenen|tenia|tenien) que vore${F}|${B}(té|tenen|tenia|tenien) que veure${F}`, 'giu'), m => (m[1] || m[2]) + ' a veure', 'cast'],
   [new RegExp(`${B}hi ha que ${INF}`, 'giu'), m => 'cal ' + m[1], 'cast'],
   [new RegExp(`${B}hi havia que ${INF}`, 'giu'), m => 'calia ' + m[1], 'cast'],
   [new RegExp(`${B}(${Object.keys(TINDRE).join('|')}) que ${INF}`, 'giu'), m => TINDRE[m[1].toLowerCase()] + ' ' + de(m[2]), 'cast'],
-  [new RegExp(`${B}lo que${F}`, 'giu'), () => 'el que', 'cast'],
-  [new RegExp(`${B}lo (millor|pitjor|important|principal|mateix|primer|únic|contrari)${F}`, 'giu'), m => ({ millor: 'el millor', pitjor: 'el pitjor', mateix: 'el mateix', primer: 'el primer', únic: "l'únic", important: "l'important", contrari: 'el contrari', principal: 'el principal' })[m[1].toLowerCase()], 'cast'],
+  [new RegExp(`${B}lo que${F}`, 'giu'), () => 'el que', 'col'],
+  [new RegExp(`${B}lo (millor|pitjor|important|principal|mateix|primer|únic|contrari)${F}`, 'giu'), m => ({ millor: 'el millor', pitjor: 'el pitjor', mateix: 'el mateix', primer: 'el primer', únic: "l'únic", important: "l'important", contrari: 'el contrari', principal: 'el principal' })[m[1].toLowerCase()], 'col'],
+  // Contracció: «de el riu» → «del riu»; «de els» → «dels»
+  [new RegExp(`${B}de (els|el(?! (?!h?[iu][aeiouàèéíòóú])h?[aàeèéiíoòóuú]))${F}`, 'giu'), m => 'd' + m[1].toLowerCase(), 'ort'],
   // Apostrofació de l'article i de la preposició «de»
-  [new RegExp(`${B}(el|de) ((?!h?[iu][aeiouàèéíòóú])h?[aàeèéiíoòóuú]\\p{L}+)${F}`, 'giu'), m => apos(m[1].toLowerCase() === 'el' ? "l'" : "d'", m[2]), 'ort'],
-  [new RegExp(`${B}la (h?[aàeèéoòóíú]\\p{L}+)${F}`, 'giu'), m => apos("l'", m[1]), 'ort']
+  [new RegExp(`${B}(el|de) ((?!els?${F})(?!h?[iu][aeiouàèéíòóú])h?[aàeèéiíoòóuú]\\p{L}+)${F}`, 'giu'), m => apos(m[1].toLowerCase() === 'el' ? "l'" : "d'", m[2]), m => cat(m[2])],
+  [new RegExp(`${B}la (h?[aàeèéoòóíú]\\p{L}+)${F}`, 'giu'), m => apos("l'", m[1]), m => cat(m[1])]
 ];
 
 /* Explicacions de cada categoria, en la llengua que tria l'alumnat. */
 export const CATEGORIES = {
   cast: { va: 'Castellanisme: en valencià es diu d\'una altra manera.', es: 'Castellanismo: en valenciano se dice de otra manera.', en: 'Borrowed from Spanish: Valencian uses a different word or structure.', fr: "Calque de l'espagnol : en valencien, on le dit autrement." },
+  col: { va: 'Forma col·loquial: en un debat formal és millor l\'altra.', es: 'Forma coloquial: en un debate formal es mejor la otra.', en: 'Informal: the other form is better in a formal debate.', fr: "Forme familière : dans un débat formel, l'autre est préférable." },
   ort: { va: 'Ortografia: la paraula s\'escriu d\'una altra manera.', es: 'Ortografía: la palabra se escribe de otra manera.', en: 'Spelling: the word is written differently.', fr: "Orthographe : le mot s'écrit autrement." },
   gram: { va: 'Gramàtica: la forma o la construcció no és correcta en registre formal.', es: 'Gramática: la forma o la construcción no es correcta en registro formal.', en: 'Grammar: this form is not correct in formal speech.', fr: "Grammaire : cette forme n'est pas correcte en registre soutenu." },
   val: { va: 'No és cap error: hi ha una forma més pròpia del valencià.', es: 'No es un error: hay una forma más propia del valenciano.', en: 'Not a mistake: there is a form more typical of Valencian.', fr: "Ce n'est pas une erreur : il existe une forme plus typique du valencien." },

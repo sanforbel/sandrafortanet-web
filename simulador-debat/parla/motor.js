@@ -12,7 +12,7 @@ export function neteja(t) {
 export function revisa(text, sp) {
   const out = [], lliure = (a, b) => !out.some(e => a < e.b && b > e.a);
   const posa = (a, orig, sug, cat, tria = 0) => { const b = a + orig.length; if (orig && lliure(a, b)) out.push({ a, b, orig, sug, tria, cat }); };
-  for (const [rx, f, cat] of PATRONS) for (const m of text.matchAll(rx)) posa(m.index, m[0], [caixa(m[0], f(m))], cat);
+  for (const [rx, f, cat] of PATRONS) for (const m of text.matchAll(rx)) posa(m.index, m[0], [caixa(m[0], f(m))], typeof cat === 'function' ? cat(m) : cat);
   for (const [rx, b, cat] of RX) for (const m of text.matchAll(rx)) posa(m.index, m[0], [caixa(m[0], b)], cat);
   for (const m of text.matchAll(/(?:^|[.,;:!?]\s+)(pues)(?=[\s,])/giu)) posa(m.index + m[0].length - 4, m[1], [caixa(m[1], 'doncs')], 'cast');
   if (sp) for (const m of text.matchAll(/[\p{L}·]+(?:['-][\p{L}·]+)*/gu)) {
@@ -24,7 +24,7 @@ export function revisa(text, sp) {
     }
     if (/^\p{Lu}{2,}$/u.test(w)) continue;                                            // sigles
     if (/^(?:\p{L}')?\p{Lu}/u.test(w) && a > 0 && !/[.!?…]\s*$/.test(text.slice(0, a))) continue; // noms propis
-    const s = sp.suggest(w).filter(x => x.length > 1 || w.length < 3).slice(0, 5), iguals = s.filter(x => sense(x) === sense(w));
+    const s = sp.suggest(w).filter(x => (x.length > 1 || w.length < 3) && (!x.includes('-') || w.includes('-'))).slice(0, 5), iguals = s.filter(x => sense(x) === sense(w));
     if (iguals.length === 1) posa(a, w, [iguals[0], ...s.filter(x => x !== iguals[0])], 'ort');
     else posa(a, w, s, 'dub', -1);
   }
