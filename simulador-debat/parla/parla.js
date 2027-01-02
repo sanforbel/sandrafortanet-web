@@ -4,10 +4,14 @@ const BASE = new URL('./', import.meta.url).href, $ = s => document.querySelecto
 const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 
+/* La part de veu (gravar, transcriure, «Com ho has dit» i la veu Matxa) està amagada des del 2 de gener de 2027.
+   Per a recuperar-la: VEU = true, els llocs de Hugging Face en connect-src (fitxer _headers) i els crèdits del peu. */
+const VEU = false;
+
 /* ---------- TEXTOS DE LA INTERFÍCIE ---------- */
 const T = {
   va: {
-    mv: '🎙 Parlar', me2: '⌨️ Escriure', mq: 'Com vols començar?', t2e: 'Escriu el text', d2e: 'Escriu la teua intervenció sense gravar res. El text tampoc no ix d\'este dispositiu.', phe: 'Escriu ací la teua intervenció…',
+    mv: '🎙 Parlar', me2: '⌨️ Escriure', mq: 'Com vols començar?', t2e: 'Escriu el text', d2e: 'Escriu la teua intervenció en valencià com sàpies: equivocar-se forma part de l\'aprenentatge.', dades: '<b>🔒 No escrigues noms ni dades personals,</b> ni teues ni d\'altres persones. El text es corregeix dins del navegador: no s\'envia ni es guarda enlloc.', phe: 'Escriu ací la teua intervenció…',
     noDic: 'El diccionari no s\'ha carregat: només s\'han aplicat les regles bàsiques.', t1: 'Parla', d1: 'És voluntari. Parla en valencià com sàpies: equivocar-se forma part de l\'aprenentatge.',
     priv: '<b>🔒 La teua veu no ix d\'este dispositiu.</b> El text es transcriu ací mateix, dins del navegador. No es guarda enlloc, no s\'envia a ningú i cap IA s\'entrena amb la teua veu. Quan tanques la pàgina, la gravació desapareix.',
     rec: '🎙 Comença a parlar', stop: '■ Ja he acabat', del: '🗑 Esborra-ho tot', trans: '✍️ Passa-ho a text', first: 'La primera vegada es baixa el programa que transcriu (uns 250 MB). Fes-ho amb wifi. Després queda guardat al navegador.',
@@ -15,7 +19,7 @@ const T = {
     empty: 'No s\'ha sentit cap veu. Acosta\'t al micròfon i torna-ho a provar.', err: 'No ha funcionat. Pots escriure el text a mà i continuar igualment.',
     t2: 'Comprova el text', d2: 'El programa s\'equivoca en algunes paraules. Canvia el que no hages dit. També pots escriure ací directament, sense gravar.', ph: 'Ací apareixerà el que has dit…',
     fix: '✅ Corregeix el text', fixing: 'Corregint…',
-    t3: 'El teu text corregit', d3: 'Toca una paraula marcada per a saber per què canvia o per a deixar-la com estava.', none: 'No he trobat cap error. Recorda que un programa no els detecta tots.', copy: '📋 Copia el text', copied: 'Copiat!', was: 'Has dit', keep: 'Deixa-ho com estava',
+    t3: 'El teu text corregit', d3: 'Toca una paraula marcada per a saber per què canvia o per a deixar-la com estava.', none: 'No he trobat cap error. Recorda que un programa no els detecta tots.', copy: '📋 Copia el text', copied: 'Copiat!', was: VEU ? 'Has dit' : 'Has escrit', keep: 'Deixa-ho com estava',
     warn: 'Correcció automàtica orientativa, basada en la normativa de l\'AVL. Pot passar per alt errors o equivocar-se: davant del dubte, consulta el <a href="https://www.avl.gva.es/lexicval/" target="_blank" rel="noopener">Diccionari normatiu valencià</a> o pregunta a la teua professora o al teu professor.',
     t4: 'Com ho has dit', d4: 'Dades calculades al teu dispositiu. Són orientatives: no són cap nota.', speed: 'Velocitat', wpm: 'paraules/min', pauses: 'Pauses', long: 'llargues', mel: 'Entonació', st: 'semitons', legend: 'Blau: intensitat de la veu. Groc: melodia. Verd: pauses.',
     sSlow: 'Vas a poc a poc. Està bé per a entendre\'t; prova de lligar més les paraules de cada grup.', sOk: 'Bona velocitat: se\'t pot seguir bé.', sFast: 'Vas de pressa. Respira després de cada idea.',
@@ -25,7 +29,7 @@ const T = {
     again: '🔁 Torna a gravar la intervenció sencera', help: 'Frases que t\'ajuden', slow: 'A poc a poc'
   },
   es: {
-    mv: '🎙 Hablar', me2: '⌨️ Escribir', mq: '¿Cómo quieres empezar?', t2e: 'Escribe el texto', d2e: 'Escribe tu intervención sin grabar nada. El texto tampoco sale de este dispositivo.', phe: 'Escribe aquí tu intervención…',
+    mv: '🎙 Hablar', me2: '⌨️ Escribir', mq: '¿Cómo quieres empezar?', t2e: 'Escribe el texto', d2e: 'Escribe tu intervención en valenciano como sepas: equivocarse forma parte del aprendizaje.', dades: '<b>🔒 No escribas nombres ni datos personales,</b> ni tuyos ni de otras personas. El texto se corrige dentro del navegador: no se envía ni se guarda en ningún sitio.', phe: 'Escribe aquí tu intervención…',
     noDic: 'El diccionario no se ha cargado: solo se han aplicado las reglas básicas.', t1: 'Habla', d1: 'Es voluntario. Habla en valenciano como sepas: equivocarse forma parte del aprendizaje.',
     priv: '<b>🔒 Tu voz no sale de este dispositivo.</b> El texto se transcribe aquí mismo, dentro del navegador. No se guarda en ningún sitio, no se envía a nadie y ninguna IA se entrena con tu voz. Cuando cierres la página, la grabación desaparece.',
     rec: '🎙 Empieza a hablar', stop: '■ Ya he terminado', del: '🗑 Bórralo todo', trans: '✍️ Pásalo a texto', first: 'La primera vez se descarga el programa que transcribe (unos 250 MB). Hazlo con wifi. Después queda guardado en el navegador.',
@@ -33,7 +37,7 @@ const T = {
     empty: 'No se ha oído ninguna voz. Acércate al micrófono y vuelve a probar.', err: 'No ha funcionado. Puedes escribir el texto a mano y continuar igualmente.',
     t2: 'Comprueba el texto', d2: 'El programa se equivoca en algunas palabras. Cambia lo que no hayas dicho. También puedes escribir aquí directamente, sin grabar.', ph: 'Aquí aparecerá lo que has dicho…',
     fix: '✅ Corrige el texto', fixing: 'Corrigiendo…',
-    t3: 'Tu texto corregido', d3: 'Toca una palabra marcada para saber por qué cambia o para dejarla como estaba.', none: 'No he encontrado errores. Recuerda que un programa no los detecta todos.', copy: '📋 Copia el texto', copied: '¡Copiado!', was: 'Has dicho', keep: 'Déjalo como estaba',
+    t3: 'Tu texto corregido', d3: 'Toca una palabra marcada para saber por qué cambia o para dejarla como estaba.', none: 'No he encontrado errores. Recuerda que un programa no los detecta todos.', copy: '📋 Copia el texto', copied: '¡Copiado!', was: VEU ? 'Has dicho' : 'Has escrito', keep: 'Déjalo como estaba',
     warn: 'Corrección automática orientativa, basada en la normativa de la AVL. Puede pasar por alto errores o equivocarse: ante la duda, consulta el <a href="https://www.avl.gva.es/lexicval/" target="_blank" rel="noopener">Diccionari normatiu valencià</a> o pregunta a tu profesora o a tu profesor.',
     t4: 'Cómo lo has dicho', d4: 'Datos calculados en tu dispositivo. Son orientativos: no son una nota.', speed: 'Velocidad', wpm: 'palabras/min', pauses: 'Pausas', long: 'largas', mel: 'Entonación', st: 'semitonos', legend: 'Azul: intensidad de la voz. Amarillo: melodía. Verde: pausas.',
     sSlow: 'Vas despacio. Está bien para que se te entienda; prueba a unir más las palabras de cada grupo.', sOk: 'Buena velocidad: se te puede seguir bien.', sFast: 'Vas deprisa. Respira después de cada idea.',
@@ -43,7 +47,7 @@ const T = {
     again: '🔁 Vuelve a grabar la intervención entera', help: 'Frases que te ayudan', slow: 'Despacio'
   },
   en: {
-    mv: '🎙 Speak', me2: '⌨️ Write', mq: 'How do you want to start?', t2e: 'Write your text', d2e: 'Write your speech without recording anything. Your text stays on this device too.', phe: 'Write your speech here…',
+    mv: '🎙 Speak', me2: '⌨️ Write', mq: 'How do you want to start?', t2e: 'Write your text', d2e: 'Write your speech in Valencian as best you can: making mistakes is part of learning.', dades: '<b>🔒 Do not write names or personal data,</b> yours or anyone else\'s. The text is corrected inside the browser: it is not sent or saved anywhere.', phe: 'Write your speech here…',
     noDic: 'The dictionary did not load: only the basic rules were applied.', t1: 'Speak', d1: 'This is optional. Speak Valencian as best you can: making mistakes is part of learning.',
     priv: '<b>🔒 Your voice never leaves this device.</b> It is turned into text right here, in your browser. It is not stored or sent anywhere, and no AI is trained on your voice. When you close the page, the recording is gone.',
     rec: '🎙 Start speaking', stop: '■ I have finished', del: '🗑 Delete everything', trans: '✍️ Turn it into text', first: 'The first time, the transcription program is downloaded (about 250 MB). Use wifi. After that it stays in your browser.',
@@ -51,7 +55,7 @@ const T = {
     empty: 'No voice was heard. Move closer to the microphone and try again.', err: 'That did not work. You can type the text and carry on.',
     t2: 'Check the text', d2: 'The program gets some words wrong. Change anything you did not say. You can also type here without recording.', ph: 'What you said will appear here…',
     fix: '✅ Correct the text', fixing: 'Correcting…',
-    t3: 'Your corrected text', d3: 'Tap a marked word to see why it changes, or to keep it as it was.', none: 'I found no mistakes. Remember that a program cannot find them all.', copy: '📋 Copy the text', copied: 'Copied!', was: 'You said', keep: 'Keep it as it was',
+    t3: 'Your corrected text', d3: 'Tap a marked word to see why it changes, or to keep it as it was.', none: 'I found no mistakes. Remember that a program cannot find them all.', copy: '📋 Copy the text', copied: 'Copied!', was: VEU ? 'You said' : 'You wrote', keep: 'Keep it as it was',
     warn: 'This automatic correction is a guide based on the AVL standard. It can miss mistakes or be wrong: if in doubt, check the <a href="https://www.avl.gva.es/lexicval/" target="_blank" rel="noopener">Diccionari normatiu valencià</a> or ask your teacher.',
     t4: 'How you said it', d4: 'Worked out on your device. This is a guide, not a mark.', speed: 'Speed', wpm: 'words/min', pauses: 'Pauses', long: 'long', mel: 'Intonation', st: 'semitones', legend: 'Blue: loudness. Yellow: melody. Green: pauses.',
     sSlow: 'You speak slowly. That makes you easy to understand; try linking the words in each group more.', sOk: 'Good speed: you are easy to follow.', sFast: 'You speak fast. Breathe after each idea.',
@@ -61,7 +65,7 @@ const T = {
     again: '🔁 Record the whole speech again', help: 'Useful phrases', slow: 'Slowly'
   },
   fr: {
-    mv: '🎙 Parler', me2: '⌨️ Écrire', mq: 'Comment veux-tu commencer ?', t2e: 'Écris le texte', d2e: 'Écris ton intervention sans rien enregistrer. Le texte ne quitte pas non plus cet appareil.', phe: 'Écris ton intervention ici…',
+    mv: '🎙 Parler', me2: '⌨️ Écrire', mq: 'Comment veux-tu commencer ?', t2e: 'Écris le texte', d2e: 'Écris ton intervention en valencien comme tu sais : se tromper fait partie de l\'apprentissage.', dades: '<b>🔒 N\'écris ni noms ni données personnelles,</b> ni les tiens ni ceux d\'autres personnes. Le texte est corrigé dans le navigateur : il n\'est ni envoyé ni enregistré.', phe: 'Écris ton intervention ici…',
     noDic: 'Le dictionnaire ne s\'est pas chargé : seules les règles de base ont été appliquées.', t1: 'Parle', d1: "C'est facultatif. Parle en valencien comme tu peux : se tromper fait partie de l'apprentissage.",
     priv: "<b>🔒 Ta voix ne quitte pas cet appareil.</b> Elle est transcrite ici même, dans le navigateur. Elle n'est ni conservée ni envoyée, et aucune IA n'est entraînée avec ta voix. Quand tu fermes la page, l'enregistrement disparaît.",
     rec: '🎙 Commence à parler', stop: "■ J'ai fini", del: '🗑 Tout effacer', trans: '✍️ Transcrire', first: 'La première fois, le programme de transcription est téléchargé (environ 250 Mo). Utilise le wifi. Ensuite, il reste dans le navigateur.',
@@ -69,7 +73,7 @@ const T = {
     empty: "Aucune voix n'a été détectée. Rapproche-toi du micro et réessaie.", err: "Cela n'a pas fonctionné. Tu peux écrire le texte et continuer.",
     t2: 'Vérifie le texte', d2: "Le programme se trompe sur certains mots. Change ce que tu n'as pas dit. Tu peux aussi écrire ici directement, sans enregistrer.", ph: 'Ce que tu as dit apparaîtra ici…',
     fix: '✅ Corriger le texte', fixing: 'Correction…',
-    t3: 'Ton texte corrigé', d3: "Touche un mot marqué pour savoir pourquoi il change ou pour le laisser comme avant.", none: "Je n'ai trouvé aucune erreur. Un programme ne les détecte pas toutes.", copy: '📋 Copier le texte', copied: 'Copié !', was: 'Tu as dit', keep: 'Laisser comme avant',
+    t3: 'Ton texte corrigé', d3: "Touche un mot marqué pour savoir pourquoi il change ou pour le laisser comme avant.", none: "Je n'ai trouvé aucune erreur. Un programme ne les détecte pas toutes.", copy: '📋 Copier le texte', copied: 'Copié !', was: VEU ? 'Tu as dit' : 'Tu as écrit', keep: 'Laisser comme avant',
     warn: "Correction automatique indicative, fondée sur la norme de l'AVL. Elle peut manquer des erreurs ou se tromper : en cas de doute, consulte le <a href=\"https://www.avl.gva.es/lexicval/\" target=\"_blank\" rel=\"noopener\">Diccionari normatiu valencià</a> ou demande à ton enseignant ou enseignante.",
     t4: "Comment tu l'as dit", d4: "Calculé sur ton appareil. C'est une indication, pas une note.", speed: 'Vitesse', wpm: 'mots/min', pauses: 'Pauses', long: 'longues', mel: 'Intonation', st: 'demi-tons', legend: 'Bleu : intensité. Jaune : mélodie. Vert : pauses.',
     sSlow: 'Tu parles lentement. On te comprend bien ; essaie de mieux lier les mots de chaque groupe.', sOk: 'Bonne vitesse : on te suit bien.', sFast: 'Tu parles vite. Respire après chaque idée.',
@@ -84,13 +88,13 @@ let L = 'va'; try { const g = localStorage.getItem('lliga-parla-llengua'); if (T
 const t = k => T[L][k];
 
 /* ---------- PARLAR O ESCRIURE ---------- */
-let mode = 'veu'; try { if (localStorage.getItem('lliga-parla-mode') === 'text') mode = 'text'; } catch (e) {}
+let mode = VEU ? 'veu' : 'text'; if (VEU) try { if (localStorage.getItem('lliga-parla-mode') === 'text') mode = 'text'; } catch (e) {}
 function pintaMode() {
   const e = mode === 'text'; $$('#xMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
   $('#xSpeak').hidden = e; $('#xT2').textContent = t(e ? 't2e' : 't2'); $('#xD2').textContent = t(e ? 'd2e' : 'd2');
   $('#xText').placeholder = t(e ? 'phe' : 'ph'); $('#xAgain').hidden = e; if (e) $('#xCom').hidden = true;
 }
-function posaMode(m) { if (pres) return; mode = m; try { localStorage.setItem('lliga-parla-mode', m); } catch (e) {} pintaMode(); pintaCom(); }
+function posaMode(m) { if (pres || !VEU) return; mode = m; try { localStorage.setItem('lliga-parla-mode', m); } catch (e) {} pintaMode(); pintaCom(); }
 
 /* ---------- ESTAT: només en memòria ---------- */
 let pres = null, clip = null, mostres = null, info = null, text = '', errors = [], obert = -1, asr = null, tts = null, torn = 'exp', veu = 6, lent = false, sp = null, feina = 0;
@@ -187,6 +191,7 @@ function pintaCom() {
 /* ---------- REPETIX ---------- */
 let frases = [], grav = null, son = new Audio();
 function pintaRep() {
+  if (!VEU) return;
   frases = grups(aplica(text, errors)); $('#xRep').hidden = !frases.length;
   $('#xFr').innerHTML = frases.map((f, i) => `<li class="arg" data-i="${i}"><div class="xg" lang="ca-valencia">${f.g.map((x, k) => h(x) + (k < f.g.length - 1 ? ' <i>|</i> ' : ' <i>‖</i>')).join('')}</div>
     <div class="row"><button class="mini" data-a="hear">${t('hear')}</button><button class="mini" data-a="me">${t('me')}</button><button class="mini" data-a="mine" ${meues.has(f.frase) ? '' : 'hidden'}>${t('mine')}</button></div></li>`).join('');
@@ -232,7 +237,8 @@ function llengua() {
 $('#xLang').value = L; $('#xLang').onchange = e => { L = e.target.value; try { localStorage.setItem('lliga-parla-llengua', L); } catch (x) {} llengua(); };
 $$('#xTorn button').forEach(b => b.onclick = () => { torn = b.dataset.t; pintaFrases(); });
 $$('#xMode button').forEach(b => { b.onclick = () => posaMode(b.dataset.m); });
+$('#xTria').hidden = !VEU;
 llengua();
 
 /* Des de «Practica un torn»: reaprofita una gravació que ja s'ha fet. */
-window.parlaDesDe = async url => { document.querySelector('.tab[data-v="parla"]').click(); posaMode('veu'); await posaClip(await (await fetch(url)).blob()); };
+if (VEU) window.parlaDesDe = async url => { document.querySelector('.tab[data-v="parla"]').click(); posaMode('veu'); await posaClip(await (await fetch(url)).blob()); };
