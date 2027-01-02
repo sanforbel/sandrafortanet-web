@@ -28,7 +28,10 @@ h1 span{color:var(--gold)}
 .topic .q{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3.2vw,32px);font-weight:900;flex:1;min-width:240px}
 .topic small{display:block;font:800 12px Inter;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
 .topic select{background:transparent;border:2px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 10px;color:inherit;max-width:100%}
-.topic select option{color:#14213d}
+.topic select option,.topic select optgroup{color:#14213d}
+#topicOwn{flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px} #topicOwn label{font-weight:700}
+#topicOwn input{flex:1;min-width:200px;background:transparent;border:2px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 10px;color:inherit;font:inherit} #topicOwn input::placeholder{color:inherit;opacity:.75}
+#topicOwn .pill{background:transparent;color:inherit;border-color:rgba(255,255,255,.35)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tab{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 16px;font-weight:800}
 .tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#14213d}
@@ -103,6 +106,16 @@ td input[type=range]{width:100%;accent-color:var(--k)}
 .mini{border:2px solid var(--line);background:transparent;border-radius:10px;padding:5px 10px;font-size:14px;font-weight:600;text-decoration:none;color:inherit}
 .check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
 .check input{width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:2px}
+/* Parla i corregeix */
+[hidden]{display:none!important}
+#v-parla{counter-reset:pas} .xs{counter-increment:pas} .xs::before{content:counter(pas) " · "} #xG:has(#xSpeak[hidden]){grid-template-columns:1fr}
+.xmsg{font-weight:700;min-height:24px;margin-top:10px} progress{width:100%;height:14px;accent-color:var(--gold)}
+#xFinal{font-size:20px;line-height:1.9;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.xm{border:0;background:transparent;padding:0 3px;border-radius:5px;font-weight:700;border-bottom:3px solid var(--ec)}
+.xm.x-ort,.xm.x-gram{background:color-mix(in srgb,var(--ec) 12%,transparent)} .xm.x-cast,.xm.x-col{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold)}
+.xm.x-val{background:color-mix(in srgb,var(--green) 14%,transparent);border-color:var(--green)} .xm.x-dub{background:color-mix(in srgb,var(--violet) 12%,transparent);border-color:var(--violet)}
+.xm.no{background:transparent;border-bottom-style:dotted} .xn{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700}
+#xPlot{width:100%;height:120px;margin-top:12px;border-radius:12px;background:var(--soft)} #xFr{list-style:none;padding:0} .xg{font-size:19px;margin-bottom:10px} .xg i{color:var(--ec);font-weight:800;font-style:normal;padding:0 3px} .mini:disabled{opacity:.45}
 footer{margin-top:26px;text-align:center;font-size:13px;color:var(--ink2)}
 footer a{color:inherit}
 body.proj header,body.proj .tabs,body.proj footer,body.proj .hideproj{display:none}
@@ -123,15 +136,18 @@ body.proj .clock{font-size:min(26vw,300px)}
 
 <section class="topic">
   <div class="q"><small id="topicLbl">Tema oficial 2027</small><span id="topicTxt">La IA perjudica l'aprenentatge?</span></div>
+  <select id="topicCat" aria-label="Tria una categoria"></select>
   <select id="topicSel" aria-label="Tria un tema"></select>
   <button class="pill" id="topicRnd" style="background:transparent;color:inherit;border-color:rgba(255,255,255,.35)">🎲 Tema a l'atzar</button>
+  <form id="topicOwn"><label for="topicOwnTxt">Tema propi</label><input id="topicOwnTxt" maxlength="160" placeholder="Escriu ací un altre tema…" autocomplete="off"><button class="pill">Usa este tema</button><span id="topicLeft" aria-live="polite"></span></form>
 </section>
 
 <nav class="tabs" role="tablist">
   <button class="tab" role="tab" aria-selected="true" data-v="prep">1 · Prepara</button>
   <button class="tab" role="tab" aria-selected="false" data-v="prac">2 · Practica un torn</button>
-  <button class="tab" role="tab" aria-selected="false" data-v="full">3 · Debat complet</button>
-  <button class="tab" role="tab" aria-selected="false" data-v="jury">4 · Jurat</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="parla">3 · Escriu i corregeix</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="full">4 · Debat complet</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="jury">5 · Jurat</button>
   <button class="tab" role="tab" aria-selected="false" data-v="rules">Normes clau</button>
 </nav>
 
@@ -204,7 +220,54 @@ body.proj .clock{font-size:min(26vw,300px)}
   </div>
 </section>
 
-<!-- 3 DEBAT COMPLET -->
+<!-- 3 ESCRIU I CORREGEIX (la part de veu està amagada: vegeu VEU en parla/parla.js) -->
+<section class="view" id="v-parla">
+  <div class="row" style="justify-content:flex-end;margin-bottom:12px"><label class="row" style="font-weight:700">🌍 <span lang="ca-valencia">Explicacions en</span> <select id="xLang" class="pill"><option value="va">Valencià</option><option value="es">Castellano</option><option value="en">English</option><option value="fr">Français</option></select></label></div>
+  <div class="row" id="xTria" style="margin-bottom:14px" hidden><b data-t18="mq"></b><div class="seg" id="xMode"><button data-m="veu" data-t18="mv"></button><button data-m="text" data-t18="me2"></button></div></div>
+  <div class="g2" id="xG">
+    <div class="card" id="xSpeak" hidden>
+      <h2 class="xs"><span data-t18="t1"></span></h2><p class="d" data-t18="d1"></p>
+      <div class="note" data-t18="priv"></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="xRec" data-t18="rec"></button></div>
+      <div class="xmsg" id="xMsg" role="status"></div><progress id="xBar" max="1" hidden></progress>
+      <div id="xClip" hidden><audio id="xAudio" controls style="width:100%"></audio>
+        <div class="row" style="margin-top:10px"><button class="btn" id="xTrans" data-t18="trans"></button></div><p class="d" style="margin-top:10px" data-t18="first"></p></div>
+    </div>
+    <div class="card">
+      <h2 data-t18="help"></h2>
+      <div class="seg" id="xTorn" lang="ca-valencia"><button data-t="exp">Exposició</button><button data-t="ref">Refutació</button><button data-t="con">Conclusió</button></div>
+      <ul class="steps" id="xPhr" style="margin-top:12px"></ul>
+    </div>
+  </div>
+  <div class="card" id="xStep2" style="margin-top:16px">
+    <h2 class="xs"><span id="xT2"></span></h2><p class="d" id="xD2"></p>
+    <div class="note" data-t18="dades" style="margin-bottom:12px"></div>
+    <textarea id="xText" lang="ca-valencia" spellcheck="false" aria-label="Text de la intervenció" style="min-height:150px"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="xFix" data-t18="fix"></button><button class="btn alt" id="xDel" data-t18="del"></button><span class="xmsg" id="xMsg2" role="status"></span></div>
+  </div>
+  <div class="card" id="xOut" style="margin-top:16px" hidden>
+    <h2 class="xs"><span data-t18="t3"></span></h2><p class="d" data-t18="d3"></p>
+    <div id="xFinal" lang="ca-valencia"></div><div class="note" id="xWhy" hidden></div>
+    <p class="d" id="xNone" style="margin-top:12px" data-t18="none"></p>
+    <div class="row" style="margin-top:12px"><button class="btn alt" id="xCopy" data-t18="copy"></button></div>
+    <p class="d" style="margin-top:12px" data-t18="warn"></p>
+  </div>
+  <div class="card" id="xCom" style="margin-top:16px" hidden>
+    <h2>🎚 <span data-t18="t4"></span></h2><p class="d" data-t18="d4"></p>
+    <div class="g3" id="xStats"></div><canvas id="xPlot" aria-hidden="true"></canvas><p class="d" data-t18="legend"></p>
+  </div>
+  <div class="card" id="xRep" style="margin-top:16px" hidden>
+    <h2 class="xs"><span data-t18="t5"></span></h2><p class="d" data-t18="d5"></p>
+    <div class="row"><label class="row" style="font-weight:700"><span data-t18="voice"></span> <select id="xVoice" class="pill"><option value="6">Gina</option><option value="7">Lluc</option><option value="9">Berta</option><option value="8">Arnau</option></select></label>
+      <label class="row" style="font-weight:600"><input type="checkbox" id="xSlow" style="width:20px;height:20px"> <span data-t18="slow"></span></label></div>
+    <p class="d" style="margin-top:10px"><span data-t18="vnote"></span> <span data-t18="vfirst"></span></p>
+    <div class="xmsg" id="xMsg5" role="status"></div><progress id="xBar5" max="1" hidden></progress>
+    <ul id="xFr"></ul>
+    <button class="btn" id="xAgain" data-t18="again"></button>
+  </div>
+</section>
+
+<!-- 4 DEBAT COMPLET -->
 <section class="view" id="v-full">
   <div class="g2 full">
     <div class="card hideproj">
@@ -238,7 +301,7 @@ body.proj .clock{font-size:min(26vw,300px)}
   </div>
 </section>
 
-<!-- 4 JURAT -->
+<!-- 5 JURAT -->
 <section class="view" id="v-jury">
   <div class="card">
     <h2>Fitxa del jurat</h2>
@@ -267,12 +330,12 @@ body.proj .clock{font-size:min(26vw,300px)}
     </div>
     <div class="card check">
       <h2>Llista per al dia del debat</h2>
-      <label><input type="checkbox"> Mínim <b>3 oradors</b> diferents a taula, i l'equip amb diversitat de gènere.</label>
-      <label><input type="checkbox"> El capità o capitana lliura al jurat la <b>fitxa amb l'ordre dels oradors</b>.</label>
-      <label><input type="checkbox"> Tenim a mà la <b>prova de cada dada</b>: si l'altre equip la demana, cal ensenyar-la al moment.</label>
-      <label><input type="checkbox"> Entre nosaltres, <b>només notes escrites</b>: no es pot parlar a taula.</label>
-      <label><input type="checkbox"> Els dispositius, només per a mostrar material, <b>mai per a comunicar-se</b>.</label>
-      <label><input type="checkbox"> Hem preparat <b>les dos postures</b>: la posició se sorteja.</label>
+      <label><input type="checkbox"><span>Mínim <b>3 oradors</b> diferents a taula, i l'equip amb diversitat de gènere.</span></label>
+      <label><input type="checkbox"><span>El capità o capitana lliura al jurat la <b>fitxa amb l'ordre dels oradors</b>.</span></label>
+      <label><input type="checkbox"><span>Tenim a mà la <b>prova de cada dada</b>: si l'altre equip la demana, cal ensenyar-la al moment.</span></label>
+      <label><input type="checkbox"><span>Entre nosaltres, <b>només notes escrites</b>: no es pot parlar a taula.</span></label>
+      <label><input type="checkbox"><span>Els dispositius, només per a mostrar material, <b>mai per a comunicar-se</b>.</span></label>
+      <label><input type="checkbox"><span>Hem preparat <b>les dues postures</b>: la posició se sorteja.</span></label>
     </div>
     <div class="card">
       <h2>Penalitzacions</h2>
@@ -286,7 +349,7 @@ body.proj .clock{font-size:min(26vw,300px)}
   </div>
 </section>
 
-<footer>Una eina de <a href="https://sandrafortanet.netlify.app/" target="_blank" rel="noopener">Sandra Fortanet</a> · CC BY-NC-SA 4.0 · Millorada amb ajuda d'IA (Claude) · No és una eina oficial de la Xarxa Vives</footer>
+<footer>Una eina de <a href="https://sandrafortanet.netlify.app/" target="_blank" rel="noopener">Sandra Fortanet</a> · CC BY-NC-SA 4.0 · Millorada amb ajuda d'IA (Claude) · No és una eina oficial de la Xarxa Vives<br>Ortografia: diccionari valencià de <a href="https://www.softcatala.org/" target="_blank" rel="noopener">Softcatalà</a></footer>
 </div>
 
 <script>
@@ -319,24 +382,84 @@ const TOPICS=[
  {q:"Hauria de ser obligatori el servei comunitari a l'ESO?",lbl:"Tema d'assaig"},
  {q:"La setmana laboral de quatre dies és viable?",lbl:"Tema d'assaig"}
 ];
+TOPICS.forEach(t=>t.cat='Lliga de debat');
+/* Temes per categories: per a afegir-ne, escriu una línia nova dins de la categoria. */
+const PER_CATEGORIA={
+ "Escola":[
+  "S'haurien d'eliminar els deures?",
+  "El mòbil ha d'estar prohibit també a l'hora del pati?",
+  "Les notes numèriques haurien de desaparéixer?",
+  "L'uniforme escolar afavorix la igualtat?",
+  "Les classes haurien de començar a les deu?",
+  "L'oratòria hauria de ser una assignatura obligatòria?"],
+ "Tecnologia":[
+  "Hauria d'estar prohibit tindre xarxes socials abans dels 16 anys?",
+  "Els influenciadors són un bon model per als jóvens?",
+  "Els videojocs ajuden a aprendre?",
+  "Una obra feta amb IA és art?",
+  "Les famílies haurien de poder mirar el mòbil dels fills?",
+  "Confiem massa en la tecnologia?"],
+ "Societat i medi ambient":[
+  "El voluntariat hauria de ser obligatori per a l'alumnat?",
+  "El transport públic hauria de ser gratuït per a tothom?",
+  "S'haurien de tancar els zoològics?",
+  "El turisme beneficia els pobles?",
+  "S'hauria de prohibir la moda ràpida?",
+  "Els esportistes d'elit cobren massa?"],
+ "Ràpids i divertits":[
+  "La pizza amb pinya hauria d'estar prohibida?",
+  "És millor la platja que la muntanya?",
+  "Els gats són millors que els gossos?",
+  "És millor el llibre que la pel·lícula?",
+  "Ens hauríem de poder teletransportar a classe?",
+  "El dilluns hauria de ser festiu?"]
+};
+for(const [cat,qs] of Object.entries(PER_CATEGORIA)) qs.forEach(q=>TOPICS.push({q,lbl:cat,cat}));
+const CATS=[...new Set(TOPICS.map(t=>t.cat))], PROPI='Temes propis';
 const GENERIC_DEFS=[["Paraules clau","Quines paraules de la pregunta poden entendre's de més d'una manera? Defineix-les."],["Abast","De qui parlem, on i quan? Tot el món, Espanya, el teu centre?"],["Criteri","Què hauria de passar per a dir que la resposta és «sí»? Pacteu-ho al principi."]];
 let topicI=0;
 function renderTopic(){
-  const t=TOPICS[topicI];
+  const t=TOPICS[topicI], clau=t.cat===PROPI?'propi-'+encodeURIComponent(t.q).replace(/'/g,'%27'):topicI;
   $('#topicTxt').textContent=t.q; $('#topicLbl').textContent=t.lbl; $('#topicSel').value=topicI;
   const box=(side,title,list)=>`<h3>${title}</h3>`+(list?list.map(a=>`<div class="arg"><b>${a[0]}</b>${a[1]}<div class="ev">Busca evidència: ${a[2]}</div></div>`).join(''):
     `<p class="d">Per a este tema no hi ha línies preparades. Fes una pluja d'idees en equip: escriu tres arguments i, per a cadascun, quina prova necessites.</p>`+
-    [1,2,3].map(i=>`<div class="arg"><b>Argument ${i}</b><textarea data-k="${side}${i}-${topicI}" placeholder="Idea + quina evidència la demostra" style="min-height:60px"></textarea></div>`).join(''));
+    [1,2,3].map(i=>`<div class="arg"><b>Argument ${i}</b><textarea data-k="${side}${i}-${clau}" placeholder="Idea + quina evidència la demostra" style="min-height:60px"></textarea></div>`).join(''));
   $('#afBox').innerHTML=box('af','A favor (sí)',t.af);
   $('#ecBox').innerHTML=box('ec','En contra (no)',t.ec);
-  $('#prepNote').innerHTML=t.af?'<b>Són punts de partida, no arguments acabats.</b> El reglament obliga a tindre la prova de cada dada que digueu: busqueu fonts fiables, apunteu d\'on trau cada dada i prepareu les dos postures, perquè la posició se sorteja.':
-    '<b>Prepareu les dos postures:</b> la posició se sorteja abans del debat. Apunteu la font de cada dada: l\'altre equip vos la pot demanar.';
+  $('#prepNote').innerHTML=t.af?'<b>Són punts de partida, no arguments acabats.</b> El reglament obliga a tindre la prova de cada dada que digueu: busqueu fonts fiables, apunteu d\'on trau cada dada i prepareu les dues postures, perquè la posició se sorteja.':
+    '<b>Prepareu les dues postures:</b> la posició se sorteja abans del debat. Apunteu la font de cada dada: l\'altre equip vos la pot demanar.';
   $('#defs').innerHTML=(t.defs||GENERIC_DEFS).map((d,i)=>`<li><b class="n">${i+1}</b><div><b>${d[0]}.</b> ${d[1]}</div></li>`).join('');
   $$('#v-prep textarea[data-k]').forEach(ta=>{try{ta.value=localStorage.getItem('lliga-'+ta.dataset.k)||''}catch(e){} ta.oninput=()=>{try{localStorage.setItem('lliga-'+ta.dataset.k,ta.value)}catch(e){}}});
 }
-$('#topicSel').innerHTML=TOPICS.map((t,i)=>`<option value="${i}">${t.q}</option>`).join('');
+function pintaTemes(){
+  const sel=$('#topicSel'), c=$('#topicCat').value; sel.textContent='';
+  for(const cat of [...CATS,PROPI]){
+    const ts=TOPICS.map((t,i)=>[t,i]).filter(([t,i])=>t.cat===cat&&(!c||c===cat||cat===PROPI||i===topicI)); if(!ts.length)continue;
+    const g=document.createElement('optgroup'); g.label=cat; ts.forEach(([t,i])=>g.append(new Option(t.q,i))); sel.append(g);
+  }
+  sel.value=topicI;
+}
+/* Atzar sense repeticions: es recorden els temes que ja han eixit fins que s'acaba la categoria (o tota la llista). */
+let eixits=new Set(); try{eixits=new Set(JSON.parse(localStorage.getItem('lliga-eixits')||'[]'))}catch(e){}
+const bossa=()=>{const c=$('#topicCat').value; return TOPICS.map((t,i)=>i).filter(i=>TOPICS[i].cat!==PROPI&&(!c||TOPICS[i].cat===c))};
+function pintaQueden(){const b=bossa(), n=b.filter(i=>!eixits.has(TOPICS[i].q)).length;
+  $('#topicLeft').textContent=n?`Queden ${n} de ${b.length} temes per eixir.`:`Ja han eixit els ${b.length} temes. El pròxim sorteig torna a començar.`}
+$('#topicCat').innerHTML='<option value="">Totes les categories</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+$('#topicCat').onchange=()=>{pintaTemes();pintaQueden()};
 $('#topicSel').onchange=e=>{topicI=+e.target.value;renderTopic()};
-$('#topicRnd').onclick=()=>{let n;do{n=Math.floor(Math.random()*TOPICS.length)}while(n===topicI&&TOPICS.length>1);topicI=n;renderTopic()};
+$('#topicRnd').onclick=()=>{
+  const b=bossa(); let q=b.filter(i=>!eixits.has(TOPICS[i].q));
+  if(!q.length){b.forEach(i=>eixits.delete(TOPICS[i].q)); q=b.filter(i=>i!==topicI)}
+  topicI=q[Math.floor(Math.random()*q.length)]; eixits.add(TOPICS[topicI].q);
+  try{localStorage.setItem('lliga-eixits',JSON.stringify([...eixits]))}catch(e){}
+  pintaTemes(); renderTopic(); pintaQueden();
+};
+$('#topicOwn').onsubmit=e=>{
+  e.preventDefault(); const q=$('#topicOwnTxt').value.replace(/\s+/g,' ').trim(); if(!q)return;
+  let i=TOPICS.findIndex(t=>t.q.toLowerCase()===q.toLowerCase()); if(i<0)i=TOPICS.push({q,lbl:'Tema propi',cat:PROPI})-1;
+  topicI=i; $('#topicOwnTxt').value=''; pintaTemes(); renderTopic();
+};
+pintaTemes(); pintaQueden();
 
 /* ---------- PESTANYES I TEMA ---------- */
 $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));try{localStorage.setItem('lliga-tab',b.dataset.v)}catch(e){}});
@@ -410,8 +533,9 @@ const rec={on:false,mr:null,chunks:[],stream:null,list:[],t0:0,
     this.mr.start();this.on=true;this.t0=performance.now()},
   stop(){if(this.mr&&this.mr.state!=='inactive')this.mr.stop();this.on=false},
   render(){$('#pTakes').innerHTML=this.list.map((t,i)=>`<li><div class="row" style="justify-content:space-between;font-weight:700"><span>🎙 ${t.lbl}</span><span>${fmt(t.secs)}</span></div><audio controls src="${t.url}"></audio>
-    <div class="row"><a class="mini" href="${t.url}" download="debat-${t.n}.${t.ext}">⬇ Baixa</a><button class="mini" data-i="${i}">🗑 Esborra</button></div></li>`).join('');
-    $$('#pTakes button[data-i]').forEach(b=>b.onclick=()=>{const t=this.list.splice(+b.dataset.i,1)[0];URL.revokeObjectURL(t.url);this.render()})}};
+    <div class="row"><a class="mini" href="${t.url}" download="debat-${t.n}.${t.ext}">⬇ Baixa</a><button class="mini" data-x="${i}" hidden>✍️ Passa-ho a text i corregeix-ho</button><button class="mini" data-i="${i}">🗑 Esborra</button></div></li>`).join('');
+    $$('#pTakes button[data-i]').forEach(b=>b.onclick=()=>{const t=this.list.splice(+b.dataset.i,1)[0];URL.revokeObjectURL(t.url);this.render()});
+    $$('#pTakes button[data-x]').forEach(b=>b.onclick=()=>window.parlaDesDe&&window.parlaDesDe(this.list[+b.dataset.x].url))}};
 
 /* ---------- 3 · DEBAT COMPLET ---------- */
 let opener='AF', fi=0, fMade=0, fAns=0, fIiv=null, fIleft=0;
@@ -485,5 +609,6 @@ try{ if(localStorage.getItem('lliga-theme')==='dark')setTheme(true); const n=loc
 renderTopic(); pSetup(); fLoad(); renderJury(); $('#pNotes').oninput();
 try{const tb=localStorage.getItem('lliga-tab'); if(tb){const b=$(`.tab[data-v="${tb}"]`); b&&b.click()}}catch(e){}
 </script>
+<script type="module" src="parla/parla.js"></script>
 </body>
 </html>

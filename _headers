@@ -1,2 +1,10 @@
 /resso/*
   Permissions-Policy: microphone=(self), autoplay=(self)
+
+# Simulador de debat: el navegador només pot connectar amb estos llocs. Així es garantix que
+# el text i la veu de l'alumnat no es puguen enviar enlloc més.
+/simulador-debat/*
+  Permissions-Policy: microphone=(self), autoplay=(self)
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'
