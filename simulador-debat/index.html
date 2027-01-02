@@ -112,9 +112,9 @@ td input[type=range]{width:100%;accent-color:var(--k)}
 .xmsg{font-weight:700;min-height:24px;margin-top:10px} progress{width:100%;height:14px;accent-color:var(--gold)}
 #xFinal{font-size:20px;line-height:1.9;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .xm{border:0;background:transparent;padding:0 3px;border-radius:5px;font-weight:700;border-bottom:3px solid var(--ec)}
-.xm.x-ort,.xm.x-gram{background:color-mix(in srgb,var(--ec) 12%,transparent)} .xm.x-cast,.xm.x-col{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold)}
+.xm.x-ort,.xm.x-gram,.xm.x-gen{background:color-mix(in srgb,var(--ec) 12%,transparent)} .xm.x-cast,.xm.x-col{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold)}
 .xm.x-val{background:color-mix(in srgb,var(--green) 14%,transparent);border-color:var(--green)} .xm.x-dub{background:color-mix(in srgb,var(--violet) 12%,transparent);border-color:var(--violet)}
-.xm.no{background:transparent;border-bottom-style:dotted} .xn{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700}
+.xm.no{background:transparent;border-bottom-style:dotted} .xm.x-rev{background:color-mix(in srgb,var(--violet) 14%,transparent);border-color:var(--violet);border-bottom-style:dashed} .xn{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700}
 #xPlot{width:100%;height:120px;margin-top:12px;border-radius:12px;background:var(--soft)} #xFr{list-style:none;padding:0} .xg{font-size:19px;margin-bottom:10px} .xg i{color:var(--ec);font-weight:800;font-style:normal;padding:0 3px} .mini:disabled{opacity:.45}
 footer{margin-top:26px;text-align:center;font-size:13px;color:var(--ink2)}
 footer a{color:inherit}
@@ -248,7 +248,9 @@ body.proj .clock{font-size:min(26vw,300px)}
   <div class="card" id="xOut" style="margin-top:16px" hidden>
     <h2 class="xs"><span data-t18="t3"></span></h2><p class="d" data-t18="d3"></p>
     <div id="xFinal" lang="ca-valencia"></div><div class="note" id="xWhy" hidden></div>
+    <div class="note" id="xRev" style="margin-top:12px" role="status" hidden></div>
     <p class="d" id="xNone" style="margin-top:12px" data-t18="none"></p>
+    <p id="xSense" style="margin-top:12px">⚠️ <b data-t18="sense"></b></p>
     <div class="row" style="margin-top:12px"><button class="btn alt" id="xCopy" data-t18="copy"></button></div>
     <p class="d" style="margin-top:12px" data-t18="warn"></p>
   </div>
