@@ -1,4 +1,4 @@
-# Parla i corregix: peces i llicències
+# Parla i corregeix: peces i llicències
 
 - `regles.js`: regles de correcció, explicacions en quatre llengües i frases d'ajuda. És el fitxer que convé revisar i ampliar.
 - `motor.js`: correcció, pauses, entonació i preparació del text per a la veu.

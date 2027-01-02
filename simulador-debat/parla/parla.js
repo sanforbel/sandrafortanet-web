@@ -14,7 +14,7 @@ const T = {
     load: 'Baixant el programa…', prep: 'Preparant el programa…', listen: 'Escoltant la teua gravació… Pot tardar uns minuts.', max: 'Has arribat al màxim de 5 minuts.', nomic: 'No s\'ha pogut accedir al micròfon. Revisa els permisos del navegador.',
     empty: 'No s\'ha sentit cap veu. Acosta\'t al micròfon i torna-ho a provar.', err: 'No ha funcionat. Pots escriure el text a mà i continuar igualment.',
     t2: 'Comprova el text', d2: 'El programa s\'equivoca en algunes paraules. Canvia el que no hages dit. També pots escriure ací directament, sense gravar.', ph: 'Ací apareixerà el que has dit…',
-    fix: '✅ Corregix el text', fixing: 'Corregint…',
+    fix: '✅ Corregeix el text', fixing: 'Corregint…',
     t3: 'El teu text corregit', d3: 'Toca una paraula marcada per a saber per què canvia o per a deixar-la com estava.', none: 'No he trobat cap error. Recorda que un programa no els detecta tots.', copy: '📋 Copia el text', copied: 'Copiat!', was: 'Has dit', keep: 'Deixa-ho com estava',
     warn: 'Correcció automàtica orientativa, basada en la normativa de l\'AVL. Pot passar per alt errors o equivocar-se: davant del dubte, consulta el <a href="https://www.avl.gva.es/lexicval/" target="_blank" rel="noopener">Diccionari normatiu valencià</a> o pregunta a la teua professora o al teu professor.',
     t4: 'Com ho has dit', d4: 'Dades calculades al teu dispositiu. Són orientatives: no són cap nota.', speed: 'Velocitat', wpm: 'paraules/min', pauses: 'Pauses', long: 'llargues', mel: 'Entonació', st: 'semitons', legend: 'Blau: intensitat de la veu. Groc: melodia. Verd: pauses.',

@@ -1,9 +1,9 @@
 /* REGLES DE CORRECCIÓ DEL SIMULADOR (fitxer pensat perquè una docent el puga llegir i ampliar)
    Cada línia: [què busca, què proposa, categoria].
-   - 'cast'  = castellanisme o calc: es corregix.
+   - 'cast'  = castellanisme o calc: es corregeix.
    - 'col'   = forma que el DNV marca com a col·loquial: en un debat formal, millor l'altra.
-   - 'ort'   = error d'ortografia freqüent: es corregix.
-   - 'gram'  = error gramatical: es corregix.
+   - 'ort'   = error d'ortografia freqüent: es corregeix.
+   - 'gram'  = error gramatical: es corregeix.
    - 'val'   = NO és cap error: forma admesa per l'AVL, però n'hi ha una de més pròpia del valencià.
    Una paraula o expressió es busca sencera i sense distingir majúscules. */
 export const PARAULES = [
