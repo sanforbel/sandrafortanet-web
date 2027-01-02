@@ -329,12 +329,12 @@ body.proj .clock{font-size:min(26vw,300px)}
     </div>
     <div class="card check">
       <h2>Llista per al dia del debat</h2>
-      <label><input type="checkbox"> Mínim <b>3 oradors</b> diferents a taula, i l'equip amb diversitat de gènere.</label>
-      <label><input type="checkbox"> El capità o capitana lliura al jurat la <b>fitxa amb l'ordre dels oradors</b>.</label>
-      <label><input type="checkbox"> Tenim a mà la <b>prova de cada dada</b>: si l'altre equip la demana, cal ensenyar-la al moment.</label>
-      <label><input type="checkbox"> Entre nosaltres, <b>només notes escrites</b>: no es pot parlar a taula.</label>
-      <label><input type="checkbox"> Els dispositius, només per a mostrar material, <b>mai per a comunicar-se</b>.</label>
-      <label><input type="checkbox"> Hem preparat <b>les dos postures</b>: la posició se sorteja.</label>
+      <label><input type="checkbox"><span>Mínim <b>3 oradors</b> diferents a taula, i l'equip amb diversitat de gènere.</span></label>
+      <label><input type="checkbox"><span>El capità o capitana lliura al jurat la <b>fitxa amb l'ordre dels oradors</b>.</span></label>
+      <label><input type="checkbox"><span>Tenim a mà la <b>prova de cada dada</b>: si l'altre equip la demana, cal ensenyar-la al moment.</span></label>
+      <label><input type="checkbox"><span>Entre nosaltres, <b>només notes escrites</b>: no es pot parlar a taula.</span></label>
+      <label><input type="checkbox"><span>Els dispositius, només per a mostrar material, <b>mai per a comunicar-se</b>.</span></label>
+      <label><input type="checkbox"><span>Hem preparat <b>les dues postures</b>: la posició se sorteja.</span></label>
     </div>
     <div class="card">
       <h2>Penalitzacions</h2>
@@ -425,8 +425,8 @@ function renderTopic(){
     [1,2,3].map(i=>`<div class="arg"><b>Argument ${i}</b><textarea data-k="${side}${i}-${clau}" placeholder="Idea + quina evidència la demostra" style="min-height:60px"></textarea></div>`).join(''));
   $('#afBox').innerHTML=box('af','A favor (sí)',t.af);
   $('#ecBox').innerHTML=box('ec','En contra (no)',t.ec);
-  $('#prepNote').innerHTML=t.af?'<b>Són punts de partida, no arguments acabats.</b> El reglament obliga a tindre la prova de cada dada que digueu: busqueu fonts fiables, apunteu d\'on trau cada dada i prepareu les dos postures, perquè la posició se sorteja.':
-    '<b>Prepareu les dos postures:</b> la posició se sorteja abans del debat. Apunteu la font de cada dada: l\'altre equip vos la pot demanar.';
+  $('#prepNote').innerHTML=t.af?'<b>Són punts de partida, no arguments acabats.</b> El reglament obliga a tindre la prova de cada dada que digueu: busqueu fonts fiables, apunteu d\'on trau cada dada i prepareu les dues postures, perquè la posició se sorteja.':
+    '<b>Prepareu les dues postures:</b> la posició se sorteja abans del debat. Apunteu la font de cada dada: l\'altre equip vos la pot demanar.';
   $('#defs').innerHTML=(t.defs||GENERIC_DEFS).map((d,i)=>`<li><b class="n">${i+1}</b><div><b>${d[0]}.</b> ${d[1]}</div></li>`).join('');
   $$('#v-prep textarea[data-k]').forEach(ta=>{try{ta.value=localStorage.getItem('lliga-'+ta.dataset.k)||''}catch(e){} ta.oninput=()=>{try{localStorage.setItem('lliga-'+ta.dataset.k,ta.value)}catch(e){}}});
 }
