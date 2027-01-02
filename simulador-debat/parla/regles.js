@@ -29,7 +29,7 @@ export const PARAULES = [
   // Verb haver-hi: en registre formal no concorda
   ['hi han', 'hi ha', 'gram'], ['hi havien', 'hi havia', 'gram'], ['hi hauran', 'hi haurà', 'gram'],
   // Formes admeses, però amb una alternativa més pròpia del valencià
-  ['avui', 'hui', 'val'], ['vuit', 'huit', 'val'], ['aquest', 'este', 'val'], ['aquesta', 'esta', 'val'], ['aquests', 'estos', 'val'], ['aquestes', 'estes', 'val'],
+  ['avui', 'hui', 'val'], ['vuit', 'huit', 'val'],
   ['meva', 'meua', 'val'], ['meves', 'meues', 'val'], ['teva', 'teua', 'val'], ['teves', 'teues', 'val'], ['seva', 'seua', 'val'], ['seves', 'seues', 'val'],
   ['tenir', 'tindre', 'val'], ['venir', 'vindre', 'val'],
   ['penso', 'pense', 'val'], ['parlo', 'parle', 'val'], ['defenso', 'defense', 'val'], ['considero', 'considere', 'val'], ['opino', 'opine', 'val'],
