@@ -103,6 +103,15 @@ td input[type=range]{width:100%;accent-color:var(--k)}
 .mini{border:2px solid var(--line);background:transparent;border-radius:10px;padding:5px 10px;font-size:14px;font-weight:600;text-decoration:none;color:inherit}
 .check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
 .check input{width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:2px}
+/* Parla i corregix */
+[hidden]{display:none!important}
+.xmsg{font-weight:700;min-height:24px;margin-top:10px} progress{width:100%;height:14px;accent-color:var(--gold)}
+#xFinal{font-size:20px;line-height:1.9;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.xm{border:0;background:transparent;padding:0 3px;border-radius:5px;font-weight:700;border-bottom:3px solid var(--ec)}
+.xm.x-ort,.xm.x-gram{background:color-mix(in srgb,var(--ec) 12%,transparent)} .xm.x-cast{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold)}
+.xm.x-val{background:color-mix(in srgb,var(--green) 14%,transparent);border-color:var(--green)} .xm.x-dub,.xm.x-lt{background:color-mix(in srgb,var(--violet) 12%,transparent);border-color:var(--violet)}
+.xm.no{background:transparent;border-bottom-style:dotted} .xn{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700}
+#xPlot{width:100%;height:120px;margin-top:12px;border-radius:12px;background:var(--soft)} #xFr{list-style:none;padding:0} .xg{font-size:19px;margin-bottom:10px} .xg i{color:var(--ec);font-weight:800;font-style:normal;padding:0 3px} .mini:disabled{opacity:.45}
 footer{margin-top:26px;text-align:center;font-size:13px;color:var(--ink2)}
 footer a{color:inherit}
 body.proj header,body.proj .tabs,body.proj footer,body.proj .hideproj{display:none}
@@ -130,8 +139,9 @@ body.proj .clock{font-size:min(26vw,300px)}
 <nav class="tabs" role="tablist">
   <button class="tab" role="tab" aria-selected="true" data-v="prep">1 · Prepara</button>
   <button class="tab" role="tab" aria-selected="false" data-v="prac">2 · Practica un torn</button>
-  <button class="tab" role="tab" aria-selected="false" data-v="full">3 · Debat complet</button>
-  <button class="tab" role="tab" aria-selected="false" data-v="jury">4 · Jurat</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="parla">3 · Parla i corregix</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="full">4 · Debat complet</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="jury">5 · Jurat</button>
   <button class="tab" role="tab" aria-selected="false" data-v="rules">Normes clau</button>
 </nav>
 
@@ -204,7 +214,53 @@ body.proj .clock{font-size:min(26vw,300px)}
   </div>
 </section>
 
-<!-- 3 DEBAT COMPLET -->
+<!-- 3 PARLA I CORREGIX -->
+<section class="view" id="v-parla">
+  <div class="row" style="justify-content:flex-end;margin-bottom:12px"><label class="row" style="font-weight:700">🌍 <span lang="ca-valencia">Explicacions en</span> <select id="xLang" class="pill"><option value="va">Valencià</option><option value="es">Castellano</option><option value="en">English</option><option value="fr">Français</option></select></label></div>
+  <div class="g2">
+    <div class="card">
+      <h2>1 · <span data-t18="t1"></span></h2><p class="d" data-t18="d1"></p>
+      <div class="note" data-t18="priv"></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="xRec" data-t18="rec"></button><button class="btn alt" id="xDel" data-t18="del"></button></div>
+      <div class="xmsg" id="xMsg" role="status"></div><progress id="xBar" max="1" hidden></progress>
+      <div id="xClip" hidden><audio id="xAudio" controls style="width:100%"></audio>
+        <div class="row" style="margin-top:10px"><button class="btn" id="xTrans" data-t18="trans"></button></div><p class="d" style="margin-top:10px" data-t18="first"></p></div>
+    </div>
+    <div class="card">
+      <h2 data-t18="help"></h2>
+      <div class="seg" id="xTorn" lang="ca-valencia"><button data-t="exp">Exposició</button><button data-t="ref">Refutació</button><button data-t="con">Conclusió</button></div>
+      <ul class="steps" id="xPhr" style="margin-top:12px"></ul>
+    </div>
+  </div>
+  <div class="card" id="xStep2" style="margin-top:16px">
+    <h2>2 · <span data-t18="t2"></span></h2><p class="d" data-t18="d2"></p>
+    <textarea id="xText" lang="ca-valencia" spellcheck="false" aria-label="Text de la intervenció" style="min-height:150px"></textarea>
+    <label class="row" style="margin:10px 0;flex-wrap:nowrap;align-items:flex-start;font-size:15px"><input type="checkbox" id="xLT" style="width:20px;height:20px;flex:none"> <span data-t18="lt"></span></label>
+    <div class="row"><button class="btn" id="xFix" data-t18="fix"></button><span class="xmsg" id="xMsg2" role="status"></span></div>
+  </div>
+  <div class="card" id="xOut" style="margin-top:16px" hidden>
+    <h2>3 · <span data-t18="t3"></span></h2><p class="d" data-t18="d3"></p>
+    <div id="xFinal" lang="ca-valencia"></div><div class="note" id="xWhy" hidden></div>
+    <p class="d" id="xNone" style="margin-top:12px" data-t18="none"></p>
+    <div class="row" style="margin-top:12px"><button class="btn alt" id="xCopy" data-t18="copy"></button></div>
+    <p class="d" style="margin-top:12px" data-t18="warn"></p>
+  </div>
+  <div class="card" id="xCom" style="margin-top:16px" hidden>
+    <h2>🎚 <span data-t18="t4"></span></h2><p class="d" data-t18="d4"></p>
+    <div class="g3" id="xStats"></div><canvas id="xPlot" aria-hidden="true"></canvas><p class="d" data-t18="legend"></p>
+  </div>
+  <div class="card" id="xRep" style="margin-top:16px" hidden>
+    <h2>4 · <span data-t18="t5"></span></h2><p class="d" data-t18="d5"></p>
+    <div class="row"><label class="row" style="font-weight:700"><span data-t18="voice"></span> <select id="xVoice" class="pill"><option value="6">Gina</option><option value="7">Lluc</option><option value="9">Berta</option><option value="8">Arnau</option></select></label>
+      <label class="row" style="font-weight:600"><input type="checkbox" id="xSlow" style="width:20px;height:20px"> <span data-t18="slow"></span></label></div>
+    <p class="d" style="margin-top:10px"><span data-t18="vnote"></span> <span data-t18="vfirst"></span></p>
+    <div class="xmsg" id="xMsg5" role="status"></div><progress id="xBar5" max="1" hidden></progress>
+    <ul id="xFr"></ul>
+    <button class="btn" id="xAgain" data-t18="again"></button>
+  </div>
+</section>
+
+<!-- 4 DEBAT COMPLET -->
 <section class="view" id="v-full">
   <div class="g2 full">
     <div class="card hideproj">
@@ -238,7 +294,7 @@ body.proj .clock{font-size:min(26vw,300px)}
   </div>
 </section>
 
-<!-- 4 JURAT -->
+<!-- 5 JURAT -->
 <section class="view" id="v-jury">
   <div class="card">
     <h2>Fitxa del jurat</h2>
@@ -286,7 +342,7 @@ body.proj .clock{font-size:min(26vw,300px)}
   </div>
 </section>
 
-<footer>Una eina de <a href="https://sandrafortanet.netlify.app/" target="_blank" rel="noopener">Sandra Fortanet</a> · CC BY-NC-SA 4.0 · Millorada amb ajuda d'IA (Claude) · No és una eina oficial de la Xarxa Vives</footer>
+<footer>Una eina de <a href="https://sandrafortanet.netlify.app/" target="_blank" rel="noopener">Sandra Fortanet</a> · CC BY-NC-SA 4.0 · Millorada amb ajuda d'IA (Claude) · No és una eina oficial de la Xarxa Vives<br>Transcripció: <a href="https://huggingface.co/onnx-community/whisper-small" target="_blank" rel="noopener">Whisper</a> · Ortografia: diccionari valencià de <a href="https://www.softcatala.org/" target="_blank" rel="noopener">Softcatalà</a> · Veu: <a href="https://huggingface.co/BSC-LT/matxa-tts-v2-ca-multiaccent-graphemes" target="_blank" rel="noopener">Matxa-TTS v2</a>, del Barcelona Supercomputing Center (<a href="https://huggingface.co/BSC-LT/matxa-tts-v2-ca-multiaccent-graphemes/blob/main/LICENSE.md" target="_blank" rel="noopener">només per a usos no comercials</a>)</footer>
 </div>
 
 <script>
@@ -410,8 +466,9 @@ const rec={on:false,mr:null,chunks:[],stream:null,list:[],t0:0,
     this.mr.start();this.on=true;this.t0=performance.now()},
   stop(){if(this.mr&&this.mr.state!=='inactive')this.mr.stop();this.on=false},
   render(){$('#pTakes').innerHTML=this.list.map((t,i)=>`<li><div class="row" style="justify-content:space-between;font-weight:700"><span>🎙 ${t.lbl}</span><span>${fmt(t.secs)}</span></div><audio controls src="${t.url}"></audio>
-    <div class="row"><a class="mini" href="${t.url}" download="debat-${t.n}.${t.ext}">⬇ Baixa</a><button class="mini" data-i="${i}">🗑 Esborra</button></div></li>`).join('');
-    $$('#pTakes button[data-i]').forEach(b=>b.onclick=()=>{const t=this.list.splice(+b.dataset.i,1)[0];URL.revokeObjectURL(t.url);this.render()})}};
+    <div class="row"><a class="mini" href="${t.url}" download="debat-${t.n}.${t.ext}">⬇ Baixa</a><button class="mini" data-x="${i}">✍️ Passa-ho a text i corregix-ho</button><button class="mini" data-i="${i}">🗑 Esborra</button></div></li>`).join('');
+    $$('#pTakes button[data-i]').forEach(b=>b.onclick=()=>{const t=this.list.splice(+b.dataset.i,1)[0];URL.revokeObjectURL(t.url);this.render()});
+    $$('#pTakes button[data-x]').forEach(b=>b.onclick=()=>window.parlaDesDe&&window.parlaDesDe(this.list[+b.dataset.x].url))}};
 
 /* ---------- 3 · DEBAT COMPLET ---------- */
 let opener='AF', fi=0, fMade=0, fAns=0, fIiv=null, fIleft=0;
@@ -485,5 +542,6 @@ try{ if(localStorage.getItem('lliga-theme')==='dark')setTheme(true); const n=loc
 renderTopic(); pSetup(); fLoad(); renderJury(); $('#pNotes').oninput();
 try{const tb=localStorage.getItem('lliga-tab'); if(tb){const b=$(`.tab[data-v="${tb}"]`); b&&b.click()}}catch(e){}
 </script>
+<script type="module" src="parla/parla.js"></script>
 </body>
 </html>
